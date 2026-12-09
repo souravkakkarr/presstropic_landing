@@ -1,0 +1,53 @@
+# CLAUDE.md — presstropic.com (the public website)
+
+Read this first in any chat about the website. Owner: Sourav Kakkar (Presstropic Solutions).
+Language on the site, in code and in comments: English only (chat can be Hinglish).
+
+## What this is
+A static site: plain HTML, CSS and JS, no build step. Pages: `index.html` (home), `erp/`,
+`shopfloor/`, `crm/`, `privacy.html`, `terms.html`, `delete-account.html`. Shared styles and script:
+`assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles
+inline. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
+
+## Deploy
+Served by nginx on the owner's DigitalOcean server, behind Cloudflare
+(`deploy/nginx-landing-snippet.conf`: `/assets/` is noindex; `/deploy/` and `.md`, `.py`, `.sh`,
+`.env`, `.conf` files return 404, so this file is never public).
+After a change is merged on GitHub: `git pull` in the site folder on the server, then purge the
+Cloudflare cache. No other step.
+
+## How changes arrive
+- One branch, `main`, protected: every change is a pull request that the owner reviews and merges.
+  Claude never pushes to `main`.
+- **This repo is PUBLIC.** Never commit secrets, keys, passwords, private business data or
+  customer data. Contact details shown on the site are public by design.
+
+## Standing rules
+1. **The site follows the products.** Every product delivery (ERP web, ERP Android app, ShopFloor
+   app, CRM) that changes what a customer can do also updates this site in the same chat, as its own
+   pull request: feature lists, platform badges (Web / Android), FAQs, the JSON-LD on the page
+   (`SoftwareApplication`, `FAQPage`: keep it in step with the visible text) and the sitemap
+   `lastmod`.
+2. **Privacy policy = what the apps really do.** It must match the apps' Google Play Data safety
+   forms: what each app collects, its permissions, third parties (today: DigitalOcean, Cloudflare,
+   Google Firebase Cloud Messaging for the ERP app's push). Check the app code before writing a claim.
+   When it changes, update "Last updated" and keep the numbered sections, the table of contents and
+   every "see section N" reference in step.
+3. **Hidden placeholders only.** Details not decided yet (the registered business name, address)
+   go in as HTML comments or `style="display:none"` blocks, never as visible "[ADDRESS]" text. The
+   footer's address block is one: fill it and remove `display:none` once the details are final.
+   The same legal name, address, email and phone must then appear identically everywhere (site,
+   D&B / D-U-N-S, Google Play), written exactly the same way.
+4. Footer Legal links on every page: Privacy Policy, T&C of Services, Account deletion.
+5. Demo data only in screenshots, videos and mockups (e.g. "ACME PACKAGING"), never real customers.
+6. Motion stays light: animate only transform and opacity, never read a size after a write in a
+   loop, and respect `prefers-reduced-motion` (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47).
+
+## Contacts used on the site
+sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
+founder@ (hidden), phones +91 99900 50560 / 50561. All @presstropic.com.
+
+## Planned (Dec 2026)
+1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): PR #1.
+2. Real product visuals: screenshots of a demo company in laptop / phone / tablet frames.
+3. Short product videos and light scroll motion.
