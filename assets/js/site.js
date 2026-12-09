@@ -154,6 +154,33 @@
     scaleMock();
   })();
 
+  /* ── Device screens (.fit-box) ─────────────────────────────────────────
+     A screen is drawn at its real size (data-w x data-h) inside .fit-in and
+     scaled to the width of its box. All widths are read first, then all
+     scales written, so the browser lays out once per resize. */
+  (function () {
+    var boxes = [].slice.call(document.querySelectorAll('.fit-box'));
+    if (!boxes.length) return;
+    boxes.forEach(function (box) {
+      var W = +box.dataset.w, H = +box.dataset.h, inner = box.querySelector('.fit-in');
+      box.style.aspectRatio = W + ' / ' + H;
+      inner.style.width = W + 'px';
+      inner.style.height = H + 'px';
+    });
+    var queued = false;
+    function fit() {
+      queued = false;
+      var widths = boxes.map(function (b) { return b.clientWidth; });
+      boxes.forEach(function (b, i) {
+        b.querySelector('.fit-in').style.transform = 'scale(' + (widths[i] / +b.dataset.w) + ')';
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(fit); } }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(queue); boxes.forEach(function (b) { ro.observe(b); }); }
+    else window.addEventListener('resize', queue);
+    fit();
+  })();
+
   /* ── Module slider (ERP page) ──────────────────────────────────────────
      Advances every 5s. Once someone steers with a chevron or a dot, the dwell
      relaxes to 15s. Pauses on hover and while the tab is hidden; does not

@@ -526,38 +526,125 @@
   .hp-chip img{width:26px;height:26px;border-radius:7px}
   .hp-chip .badge{margin-left:2px}
 
-  /* platform visual: one order travelling across the three apps */
-  .pv{padding:24px 24px 20px}
-  .pv-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
-  .pv-app{border:1px solid var(--line);border-radius:12px;padding:14px 12px 12px;background:var(--paper);position:relative;
-    animation:pvOn 9s linear infinite;animation-delay:calc(var(--i) * 3s)}
-  .pv-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-  .pv-h img{width:24px;height:24px;border-radius:6px}
-  .pv-h b{font-size:12px;font-weight:700;letter-spacing:.02em}
-  .pv-h .badge{margin-left:auto;font-size:8.5px;padding:2px 6px}
-  .pv-line{height:7px;border-radius:4px;background:var(--line);margin-bottom:7px}
-  .pv-line.w60{width:60%}.pv-line.w80{width:80%}.pv-line.w40{width:40%}
-  .pv-card{margin-top:10px;border:1px solid var(--line-2);border-radius:8px;padding:8px 9px;background:var(--white);font-size:10.5px;line-height:1.35}
-  .pv-card b{display:block;font-size:10.5px;font-weight:700;color:var(--ink)}
-  .pv-card span{color:var(--ink-3)}
-  .pv-card .pv-st{display:inline-block;margin-top:5px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
-  .pv-db{margin-top:16px;display:flex;align-items:center;gap:12px;border:1px dashed var(--line-2);border-radius:10px;padding:11px 14px;font-size:12px;color:var(--ink-2)}
-  .pv-db .db-ico{width:30px;height:30px;border-radius:8px;background:var(--black);display:flex;align-items:center;justify-content:center;flex:0 0 30px}
-  .pv-db .db-ico span{width:16px;height:16px;background:var(--gold-bright);-webkit-mask:url(/assets/icons/database.svg) center/contain no-repeat;mask:url(/assets/icons/database.svg) center/contain no-repeat}
-  .pv-db b{color:var(--ink)}
-  .pv-links{position:absolute;left:0;right:0;top:50%;height:0;pointer-events:none}
-  @keyframes pvOn{
-    0%{border-color:var(--line);box-shadow:none;background:var(--paper)}
-    3%,30%{border-color:var(--gold-deep);box-shadow:0 0 0 5px rgba(154,116,0,.12);background:var(--white)}
-    36%,100%{border-color:var(--line);box-shadow:none;background:var(--paper)}
+  /* ── device stage: laptop (web ERP), tablet (ShopFloor), phone (ERP app) ──
+     Each screen is drawn at its real size inside .fit-in and scaled down to its
+     .fit-box by site.js (one read pass, then one write pass). Motion: transform
+     and opacity only, off for prefers-reduced-motion. */
+  .hero-home{overflow-x:clip}
+  .hero-home .hero-grid{grid-template-columns:.92fr 1.08fr}
+  .stage{position:relative;aspect-ratio:100/88;width:100%;margin-block:10px 18px}
+  .dv{position:absolute}
+  .fit-box{position:relative;overflow:hidden;width:100%}
+  .fit-in{position:absolute;top:0;left:0;transform-origin:0 0;border:0;display:block}
+  iframe.fit-in{pointer-events:none;background:#fbfaf7}
+  .dv-tag{position:absolute;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-2);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+    box-shadow:0 8px 18px -12px rgba(20,20,20,.35)}
+
+  .dv-laptop{left:6%;top:0;width:90%}
+  .lt-lid{background:#161616;border-radius:14px 14px 4px 4px;padding:2.4% 2.4% 2.6%;box-shadow:0 34px 70px -40px rgba(20,20,20,.6)}
+  .lt-lid .fit-box{border-radius:3px}
+  .lt-base{height:13px;margin:0 -7%;border-radius:2px 2px 12px 12px;background:linear-gradient(#d9d6cf,#b9b5ac);position:relative}
+  .lt-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:5px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:#a8a49b}
+  .dv-laptop .dv-tag{top:-13px;left:4%}
+
+  .dv-tablet{left:0;bottom:0;width:47%}
+  .tb-frame{background:#111;border-radius:18px;padding:3.2%;box-shadow:0 30px 60px -30px rgba(20,20,20,.6)}
+  .tb-frame .fit-box{border-radius:9px}
+  .tb-frame .tab-screen{aspect-ratio:auto}
+  .dv-tablet .dv-tag{bottom:-13px;left:10%}
+
+  .dv-phone{right:0;bottom:3%;width:25%}
+  .ph-frame{background:#111;border-radius:28px;padding:6%;box-shadow:0 30px 60px -28px rgba(20,20,20,.65)}
+  .ph-frame .fit-box{border-radius:20px}
+  .dv-phone .dv-tag{top:-13px;right:-4%}
+
+  /* entrance: the three devices settle in one after another */
+  .stage .dv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .stage.in .dv{opacity:1;transform:none}
+  .stage.in .dv-tablet{transition-delay:.18s}
+  .stage.in .dv-phone{transition-delay:.36s}
+  .stage.reveal,.stage.reveal.in{transform:none;opacity:1}
+
+  /* the ERP Android app, light theme (colours from the app's Theme.kt) */
+  .app{width:300px;height:640px;background:#fbfaf7;color:#1a1a1a;display:flex;flex-direction:column;font-size:12px;overflow:hidden}
+  .app svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .app .cap{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#6b6b6b;display:flex;align-items:center;gap:6px}
+  .app .cap i{width:7px;height:7px;border-radius:50%}
+  .app-status{display:flex;justify-content:space-between;align-items:center;padding:9px 18px 2px;font-size:11px;font-weight:700}
+  .app-status .sb-r{display:flex;gap:3px}
+  .app-status .sb-r i{width:4px;height:9px;border-radius:1px;background:#1a1a1a}
+  .app-status .sb-r i:first-child{height:6px;margin-top:3px}
+  .app-top{display:flex;align-items:center;gap:14px;padding:10px 18px 12px;border-bottom:1px solid #e4e0d6;color:#6b6b6b}
+  .app-top div{flex:1;min-width:0}
+  .app-top b{display:block;font-size:14.5px;font-weight:800;letter-spacing:.05em;color:#1a1a1a}
+  .app-top small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.08em}
+  .app-top .bell{position:relative;color:#1a1a1a;display:flex}
+  .app-top .bell em{position:absolute;top:-6px;right:-7px;min-width:15px;height:15px;border-radius:8px;background:#dc2626;color:#fff;
+    font-style:normal;font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px}
+  .app-body{flex:1;padding:14px 14px 0;overflow:hidden}
+  .app-name{font-size:21px;font-weight:800;margin:2px 0 12px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .kpi{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:11px 12px}
+  .kpi b{display:block;font-size:25px;font-weight:800;margin:8px 0 2px;letter-spacing:-.01em}
+  .kpi small{font-size:8px;font-weight:700;letter-spacing:.07em;color:#6b6b6b}
+  .panel{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:12px 12px 6px}
+  .panel .cap{margin-bottom:6px}
+  .pl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 8px;padding:5px 0}
+  .pl .pill{justify-self:start;font-size:8px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:999px}
+  .pl b{font-size:12.5px;font-weight:800}
+  .pl .bar{grid-column:1/-1;height:4px;border-radius:2px;background:#efebe1;overflow:hidden}
+  .pl .bar i{display:block;height:100%;border-radius:2px}
+  .app-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e4e0d6;background:#fff;padding:8px 4px 14px}
+  .app-nav span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;font-weight:800;letter-spacing:.06em;color:#9a9a9a}
+  .app-nav span.on{color:#1a1a1a}
+  .app-nav span.on svg{color:#9a7400}
+  .push{position:absolute;left:10px;right:10px;top:30px;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.97);
+    border:1px solid #e4e0d6;border-radius:16px;padding:11px 12px;box-shadow:0 16px 30px -14px rgba(20,20,20,.45);
+    opacity:0;transform:translateY(-130%);animation:pushIn 9s cubic-bezier(.2,.7,.2,1) 2.2s infinite}
+  .push img{width:26px;height:26px;border-radius:7px;flex:0 0 26px}
+  .push small{display:block;font-size:9px;color:#6b6b6b;font-weight:600}
+  .push b{display:block;font-size:11px;font-weight:800;letter-spacing:.04em;margin:1px 0}
+  .push span{display:block;font-size:10.5px;line-height:1.35;color:#3a3a3a}
+  @keyframes pushIn{
+    0%{opacity:0;transform:translateY(-130%)}
+    6%,52%{opacity:1;transform:none}
+    60%,100%{opacity:0;transform:translateY(-130%)}
   }
-  @media(prefers-reduced-motion:reduce){.pv-app{animation:none}}
+  /* single phone beside text (ERP page) and the Alerts screen */
+  .phone-solo{width:min(300px,72%);margin-inline:auto}
+  .dark .ph-frame{background:#3a3a38;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 40px 80px -30px rgba(0,0,0,.9)}
+  #android .sec-title{margin-bottom:14px}
+  .app .chips{display:flex;gap:6px;margin-bottom:12px;overflow:hidden}
+  .app .chips span{font-size:8.5px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid #e4e0d6;color:#6b6b6b;white-space:nowrap;background:#fff}
+  .app .chips span.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
+  .al{background:#fff;border:1px solid #e4e0d6;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .al.unread{border-left:3px solid #c9a200}
+  .al-h{display:flex;align-items:center;gap:8px;color:#9a9a9a}
+  .al-h svg{width:13px;height:13px;margin-left:auto}
+  .al-cat{font-size:8px;font-weight:800;letter-spacing:.08em;color:#9a7400}
+  .al-t{font-size:8px;font-weight:700;letter-spacing:.06em}
+  .al b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin:4px 0 3px}
+  .al p{font-size:10.5px;line-height:1.4;color:#3a3a3a;margin:0}
+  .al-actions{display:flex;gap:8px;margin-top:4px}
+  .al-actions span{flex:1;text-align:center;font-size:9px;font-weight:800;letter-spacing:.07em;padding:9px 0;border-radius:10px;border:1px solid #e4e0d6;background:#fff}
+  @media(prefers-reduced-motion:reduce){
+    .stage .dv{opacity:1;transform:none;transition:none}
+    .push{animation:none;opacity:1;transform:none}
+  }
+  @media(max-width:900px){
+    .hero-home .hero-grid{grid-template-columns:1fr}
+    .stage{max-width:620px;margin-inline:auto}
+  }
   @media(max-width:520px){
-    .pv{padding:16px 14px}
-    .pv-apps{gap:8px}
-    .pv-app{padding:10px 8px}
-    .pv-h .badge{display:none}
-    .pv-card{font-size:9.5px}
+    .stage{aspect-ratio:100/82}
+    .dv-laptop{left:6%;width:88%}
+    .dv-tablet{width:52%}
+    .dv-phone{width:30%;bottom:0}
+    .dv-tag{font-size:9.5px;padding:4px 8px}
+    .tb-frame{border-radius:12px}
+    .ph-frame{border-radius:20px}
+    .ph-frame .fit-box{border-radius:14px}
   }
 
   /* proof strip under the hero */
@@ -723,12 +810,13 @@
   .band-sec{padding:0 0 80px}
 
   /* other products strip on product pages */
-  .others{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:760px){.others{grid-template-columns:1fr}}
+  .others{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  @media(max-width:760px){.others{grid-template-columns:minmax(0,1fr)}}
+  .other>div{min-width:0}
   .other{display:flex;align-items:center;gap:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--white);transition:border-color .16s,transform .16s}
   .other:hover{border-color:var(--gold);transform:translateY(-2px)}
   .other img{width:52px;height:52px;border-radius:12px;flex:0 0 52px}
-  .other b{display:flex;align-items:center;gap:8px;font-size:16px}
+  .other b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:16px}
   .other span{font-size:13.5px;color:var(--ink-3)}
   .other .arr{margin-left:auto;font-size:20px;color:var(--gold-deep)}
   .om-ico{width:13px;height:13px;flex:0 0 13px;background:var(--gold-deep);-webkit-mask:url(/assets/icons/location.svg) center/contain no-repeat;mask:url(/assets/icons/location.svg) center/contain no-repeat}
