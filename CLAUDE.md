@@ -55,4 +55,5 @@ founder@ (hidden), phones +91 99900 50560 / 50561. All @presstropic.com.
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
 2. Product visuals in laptop / tablet / phone frames: home hero and ERP Android section done.
-3. Short product videos and light scroll motion.
+3. Light motion: done (live tablet counter, platform line, hero parallax; site.js "Light motion").
+4. Short screen recordings of the real apps (demo company), once the owner records them.

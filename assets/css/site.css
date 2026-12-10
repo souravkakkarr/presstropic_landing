@@ -565,6 +565,7 @@
   .stage.in .dv-tablet{transition-delay:.18s}
   .stage.in .dv-phone{transition-delay:.36s}
   .stage.reveal,.stage.reveal.in{transform:none;opacity:1}
+  .stage.settled .dv{transition:none;transform:translate3d(0,var(--py,0px),0)}
 
   /* the ERP Android app, light theme (colours from the app's Theme.kt) */
   .app{width:300px;height:640px;background:#fbfaf7;color:#1a1a1a;display:flex;flex-direction:column;font-size:12px;overflow:hidden}
@@ -680,7 +681,19 @@
 
   /* ── platform flow: which app does what ─────────────────────────────── */
   .pf{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
-  .pf::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line-2)}
+  .pf::before,.pf::after{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line-2)}
+  /* the gold line runs along the steps once, and each step lights as it arrives */
+  .pf::after{background:var(--gold-deep);transform-origin:0 50%;transform:scaleX(0);transition:transform 2.6s cubic-bezier(.45,0,.2,1) .2s}
+  .pf.in::after{transform:none}
+  .pf-ico::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gold-deep);opacity:0;transform:scale(.8);
+    transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .pf.in .pf-ico::after{opacity:1;transform:none}
+  .pf.in .pf-step:nth-child(2) .pf-ico::after{transition-delay:.75s}
+  .pf.in .pf-step:nth-child(3) .pf-ico::after{transition-delay:1.35s}
+  .pf.in .pf-step:nth-child(4) .pf-ico::after{transition-delay:1.95s}
+  .pf.in .pf-step:nth-child(5) .pf-ico::after{transition-delay:2.55s}
+  .pf.in .pf-step:nth-child(1) .pf-ico::after{transition-delay:.2s}
+  @media(prefers-reduced-motion:reduce){.pf::after,.pf-ico::after{transition:none}}
   .pf-step{position:relative;text-align:center;padding:0 10px}
   .pf-ico{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;background:var(--white);border:1px solid var(--line-2);
     display:flex;align-items:center;justify-content:center;position:relative}
@@ -692,7 +705,8 @@
   .app-tag img{width:16px;height:16px;border-radius:4px}
   @media(max-width:900px){
     .pf{grid-template-columns:1fr;gap:22px}
-    .pf::before{left:27px;right:auto;top:10px;bottom:10px;width:2px;height:auto}
+    .pf::before,.pf::after{left:27px;right:auto;top:10px;bottom:10px;width:2px;height:auto}
+    .pf::after{transform-origin:50% 0;transform:scaleY(0)}
     .pf-step{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;text-align:left;padding:0}
     .pf-ico{grid-row:1/4;margin:0}
     .pf-step p{margin:0 0 6px;max-width:none}
@@ -761,9 +775,14 @@
   .run-card .rc-l{font-size:8.5px;letter-spacing:.1em;font-weight:700;color:var(--ink-3)}
   .run-card .rc-v{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:2px 0 8px}
   .run-card .rc-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:10px}
-  .run-card .rc-bar i{display:block;height:100%;width:62%;background:var(--gold-deep);animation:rcFill 6s ease-in-out infinite alternate}
-  @keyframes rcFill{from{width:38%}to{width:78%}}
-  @media(prefers-reduced-motion:reduce){.run-card .rc-bar i{animation:none}}
+  .run-card .rc-n{font-weight:inherit}
+  /* the bar is full width and scaled, so filling it never changes layout */
+  .run-card .rc-bar i{display:block;height:100%;width:100%;background:var(--gold-deep);transform-origin:0 50%;
+    transform:scaleX(var(--p,.62));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .run-card .rc-btn span.p{transition:opacity .3s}
+  .run-card.done .rc-btn span.p{animation:rcTap 1.1s ease-in-out 2}
+  @keyframes rcTap{50%{opacity:.45}}
+  @media(prefers-reduced-motion:reduce){.run-card .rc-bar i{transition:none}.run-card.done .rc-btn span.p{animation:none}}
   .run-card .rc-btn{margin-top:auto;display:flex;gap:6px}
   .run-card .rc-btn span{flex:1;text-align:center;font-size:9px;font-weight:700;letter-spacing:.06em;padding:8px 4px;border-radius:8px;border:1px solid var(--line-2)}
   .run-card .rc-btn span.p{background:var(--ink);color:#fff;border-color:var(--ink)}

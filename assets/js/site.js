@@ -181,6 +181,69 @@
     fit();
   })();
 
+  /* ── Light motion: live tablet counter, platform line, hero parallax ────
+     Only transform and opacity change on screen (plus one number's text).
+     Nothing runs while it is off screen, and nothing at all for people who
+     asked their device for reduced motion. */
+  (function () {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = function (el, onIn, onOut, opts) {
+      if (!('IntersectionObserver' in window)) { onIn(); return; }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) onIn(); else if (onOut) onOut(); });
+      }, opts || { threshold: 0.25 }).observe(el);
+    };
+
+    /* the platform steps: the gold line runs once when the section shows */
+    document.querySelectorAll('.pf[data-reveal-self]').forEach(function (pf) {
+      if (still) { pf.classList.add('in'); return; }
+      seen(pf, function () { pf.classList.add('in'); });
+    });
+
+    /* the tablet's "produced so far" climbs to the target, the operator taps
+       MARK COMPLETE, and it starts again */
+    var fmt = function (n) { return n.toLocaleString('en-IN'); };
+    document.querySelectorAll('.run-card[data-live]').forEach(function (card) {
+      var start = +card.dataset.done, total = +card.dataset.total;
+      var num = card.querySelector('.rc-n'), bar = card.querySelector('.rc-bar i');
+      var done = start, timer = null, step = Math.round(total / 60 / 10) * 10 || 10;
+      var paint = function () { num.textContent = fmt(done); bar.style.setProperty('--p', (done / total).toFixed(3)); };
+      paint();
+      if (still) return;
+      var tick = function () {
+        if (done >= total) {
+          card.classList.add('done');
+          timer = setTimeout(function () { card.classList.remove('done'); done = start; paint(); timer = setTimeout(tick, 900); }, 2600);
+          return;
+        }
+        done = Math.min(total, done + step); paint();
+        timer = setTimeout(tick, 380);
+      };
+      seen(card, function () { if (!timer && !document.hidden) timer = setTimeout(tick, 600); },
+               function () { clearTimeout(timer); timer = null; });
+    });
+
+    /* hero devices drift at slightly different speeds while scrolling */
+    var stage = document.querySelector('.stage');
+    if (stage && !still && window.matchMedia('(min-width: 901px)').matches) {
+      var dvs = [].slice.call(stage.querySelectorAll('.dv'));
+      var speed = { 'dv-laptop': 0, 'dv-tablet': -0.06, 'dv-phone': -0.12 };
+      var rates = dvs.map(function (d) { return speed[d.classList[1]] || 0; });
+      var on = false, queued = false;
+      var frame = function () {
+        queued = false;
+        var y = Math.min(window.scrollY, 700);                 /* read once */
+        dvs.forEach(function (d, i) { d.style.setProperty('--py', (y * rates[i]).toFixed(1) + 'px'); }); /* then write */
+      };
+      window.addEventListener('scroll', function () { if (on && !queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+      var settle = function () {
+        if (!stage.classList.contains('in')) { setTimeout(settle, 300); return; }
+        setTimeout(function () { stage.classList.add('settled'); on = true; frame(); }, 1300);
+      };
+      settle();
+    }
+  })();
+
   /* ── Module slider (ERP page) ──────────────────────────────────────────
      Advances every 5s. Once someone steers with a chevron or a dot, the dwell
      relaxes to 15s. Pauses on hover and while the tab is hidden; does not
