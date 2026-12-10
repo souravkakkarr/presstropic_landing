@@ -534,11 +534,11 @@
     <div class="g-layout">
     <aside class="g-side" aria-label="Guides"><h4>Getting started</h4><ol><li><a href="/docs/erp/sign-in/">Sign in to the ERP</a></li><li><a href="/docs/erp/add-a-user/">Add a user and set what they can do</a></li></ol><h4>Jobs (JobBuddy)</h4><ol><li><a href="/docs/erp/create-job-card/">Create a job card</a></li></ol><h4>Paper and store stock</h4><ol><li><a href="/docs/erp/paper-inward/" class="on">Book paper in</a></li></ol></aside>
     <div>
-      <div class="g-video"><video id="gVideo" controls preload="metadata" playsinline poster="/assets/docs/paper-inward/paper-inward-04.jpg">
-        <source src="/assets/docs/paper-inward/paper-inward.mp4" type="video/mp4"></video></div>
+      <div class="g-video"><video id="gVideo" data-voiced="1" data-base="/assets/docs/paper-inward/paper-inward" controls preload="metadata" playsinline poster="/assets/docs/paper-inward/paper-inward-04.jpg">
+        <source src="/assets/docs/paper-inward/paper-inward.en.mp4" type="video/mp4"></video></div>
       <div class="g-bar"><div class="g-lang" role="group" aria-label="Caption language">
         <button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">Hinglish</button></div>
-        <span>50 s video &middot; 6 steps &middot; recorded on the real Presstropic ERP with a demo company</span></div>
+        <span>77 s video with voice-over &middot; 6 steps &middot; recorded on the real Presstropic ERP with a demo company</span></div>
       <ol class="g-steps">
       <li><p data-hi="Add Paper Inward. Date aaj ki hai; sirf tab badlo jab paper kisi aur din aaya ho.">Add Paper Inward. The date is today&#x27;s; change it only if the paper came on another day.</p>
         <img src="/assets/docs/paper-inward/paper-inward-01.jpg" width="1280" height="800" loading="lazy" alt="Step 1: Add Paper Inward. The date is today&#x27;s; change it only if the paper came on another day."></li>
@@ -556,7 +556,7 @@
       <nav class="g-next"><a href="/docs/erp/create-job-card/">&larr; Create a job card</a><span></span></nav>
     </div>
     </div>
-    <script type="application/json" id="gCues">{"duration": 50.2, "cues": [{"t": 0.0, "en": "Paper comes in through PaperBuddy. Open it from the home screen.", "hi": "Paper PaperBuddy se andar aata hai. Home screen se PaperBuddy kholo."}, {"t": 7.11, "en": "Add Paper Inward. The date is today's; change it only if the paper came on another day.", "hi": "Add Paper Inward. Date aaj ki hai; sirf tab badlo jab paper kisi aur din aaya ho."}, {"t": 15.21, "en": "Pick the party whose paper this is, and the supplier it came from.", "hi": "Woh party chuno jiska yeh paper hai, aur supplier jahan se aaya."}, {"t": 28.19, "en": "One line per stock key: paper type, GSM, size and sheets. The weight works itself out.", "hi": "Har stock key ki ek line: paper type, GSM, size aur sheets. Weight apne aap nikal aata hai."}, {"t": 33.82, "en": "Type the rate per kg and the amount fills in. Bundles and units are there if the paper came packed.", "hi": "Rate per kg daalo, amount khud bhar jayega. Paper packed aaya ho toh bundles aur units bhi bhar sakte ho."}, {"t": 39.25, "en": "Saved. Every line gets its own Paper Inward ID, and the stock is ready to issue to jobs.", "hi": "Save ho gaya. Har line ko apni Paper Inward ID milti hai, aur stock jobs ko issue karne ke liye taiyaar hai."}, {"t": 45.67, "en": "View entry opens it in the Paper Inward Register, where you can print or edit it later.", "hi": "View entry use Paper Inward Register mein kholta hai, jahan baad mein print ya edit kar sakte ho."}]}</script>
+    <script type="application/json" id="gCues">{"duration": 77.3, "cues": [{"t": 0.0, "en": "Paper comes in through PaperBuddy. Open it from the home screen.", "hi": "Paper PaperBuddy se andar aata hai. Home screen se PaperBuddy kholo."}, {"t": 10.13, "en": "Add Paper Inward. The date is today's; change it only if the paper came on another day.", "hi": "Add Paper Inward. Date aaj ki hai; sirf tab badlo jab paper kisi aur din aaya ho."}, {"t": 22.03, "en": "Pick the party whose paper this is, and the supplier it came from.", "hi": "Woh party chuno jiska yeh paper hai, aur supplier jahan se aaya."}, {"t": 37.5, "en": "One line per stock key: paper type, GSM, size and sheets. The weight works itself out.", "hi": "Har stock key ki ek line: paper type, GSM, size aur sheets. Weight apne aap nikal aata hai."}, {"t": 47.03, "en": "Type the rate per kg and the amount fills in. Bundles and units are there if the paper came packed.", "hi": "Rate per kg daalo, amount khud bhar jayega. Paper packed aaya ho toh bundles aur units bhi bhar sakte ho."}, {"t": 57.12, "en": "Saved. Every line gets its own Paper Inward ID, and the stock is ready to issue to jobs.", "hi": "Save ho gaya. Har line ko apni Paper Inward ID milti hai, aur stock jobs ko issue karne ke liye taiyaar hai."}, {"t": 68.6, "en": "View entry opens it in the Paper Inward Register, where you can print or edit it later.", "hi": "View entry use Paper Inward Register mein kholta hai, jahan baad mein print ya edit kar sakte ho."}]}</script>
   </div>
 </section>
 
@@ -675,6 +675,18 @@
     tracks.en.mode = lang === 'en' ? 'showing' : 'hidden';
     tracks.hi.mode = lang === 'hi' ? 'showing' : 'hidden';
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    if (v.dataset.voiced) {                       /* swap to the narrated copy in that language */
+      var want = v.dataset.base + '.' + lang + '.mp4';
+      if (v.currentSrc.indexOf(want) === -1) {
+        var t = v.currentTime, playing = !v.paused;
+        v.src = want; v.load();
+        v.addEventListener('loadedmetadata', function once() {
+          v.removeEventListener('loadedmetadata', once);
+          if (t) v.currentTime = t;
+          if (playing) v.play();
+        });
+      }
+    }
     document.querySelectorAll('[data-hi]').forEach(function (p) {
       if (!p.dataset.en) p.dataset.en = p.textContent;
       p.textContent = lang === 'hi' ? p.dataset.hi : p.dataset.en;
