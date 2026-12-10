@@ -40,7 +40,12 @@ Cloudflare cache. No other step.
    D&B / D-U-N-S, Google Play), written exactly the same way.
 4. Footer Legal links on every page: Privacy Policy, T&C of Services, Account deletion.
 5. Demo data only in screenshots, videos and mockups (e.g. "ACME PACKAGING"), never real customers.
-6. Motion stays light: animate only transform and opacity, never read a size after a write in a
+6. Device visuals are HTML copies of the real screens, filled with demo data: the home hero
+   `.stage` (laptop = `assets/mockup/live_floor.html`, tablet = ShopFloor, phone = ERP app home)
+   and the ERP page `#android` (ERP app Alerts). Colours and labels come from the apps
+   (`Theme.kt`, the screens' captions). When an app's look or wording changes, update them too.
+   Screens are scaled by `.fit-box` in `site.js`; bump `?v=` on site.css / site.js when they change.
+7. Motion stays light: animate only transform and opacity, never read a size after a write in a
    loop, and respect `prefers-reduced-motion` (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47).
 
 ## Contacts used on the site
@@ -48,6 +53,6 @@ sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion 
 founder@ (hidden), phones +91 99900 50560 / 50561. All @presstropic.com.
 
 ## Planned (Dec 2026)
-1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): PR #1.
-2. Real product visuals: screenshots of a demo company in laptop / phone / tablet frames.
+1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
+2. Product visuals in laptop / tablet / phone frames: home hero and ERP Android section done.
 3. Short product videos and light scroll motion.
