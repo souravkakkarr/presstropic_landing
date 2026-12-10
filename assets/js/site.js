@@ -356,18 +356,40 @@
     });
   })();
 
-  /* ── Phone field: country flag, dial code and live formatting ──────────*/
+  /* ── Phone field: country flag, dial code and live formatting ──────────
+     The library is about 300 KB, so it is fetched only when the form comes
+     within ~900px of the screen (or the field is focused), not on page load. */
   (function () {
     var input = document.getElementById('phone');
-    if (!input || !window.intlTelInput) return;
-    window.__iti = window.intlTelInput(input, {
-      initialCountry: 'in',
-      separateDialCode: true,
-      formatOnDisplay: true,
-      nationalMode: false,
-      countryOrder: ['in', 'ae', 'us', 'gb', 'np', 'bd', 'pk', 'lk', 'sg'],
-      loadUtils: function () { return Promise.resolve(); }
-    });
+    if (!input) return;
+    var started = false;
+    function setup() {
+      window.__iti = window.intlTelInput(input, {
+        initialCountry: 'in',
+        separateDialCode: true,
+        formatOnDisplay: true,
+        nationalMode: false,
+        countryOrder: ['in', 'ae', 'us', 'gb', 'np', 'bd', 'pk', 'lk', 'sg'],
+        loadUtils: function () { return Promise.resolve(); }
+      });
+    }
+    function load() {
+      if (started) return;
+      started = true;
+      if (window.intlTelInput) { setup(); return; }
+      var s = document.createElement('script');
+      s.src = '/assets/intl-tel-input/js/intlTelInputWithUtils.min.js';
+      s.async = true;
+      s.onload = setup;
+      document.head.appendChild(s);
+    }
+    input.addEventListener('focus', load, { once: true });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { io.disconnect(); load(); }
+      }, { rootMargin: '900px 0px' });
+      io.observe(input);
+    } else load();
   })();
 
   /* ── Inquiry form ──────────────────────────────────────────────────────

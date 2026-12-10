@@ -5,14 +5,17 @@ Language on the site, in code and in comments: English only (chat can be Hinglis
 
 ## What this is
 A static site: plain HTML, CSS and JS, no build step. Pages: `index.html` (home), `erp/`,
-`shopfloor/`, `crm/`, `privacy.html`, `terms.html`, `delete-account.html`. Shared styles and script:
+`shopfloor/`, `crm/`, `privacy.html`, `terms.html`, `delete-account.html`, `404.html` (all links in
+it are absolute, because nginx serves it at any missing address). Shared styles and script:
 `assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles
 inline. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
 
 ## Deploy
 Served by nginx on the owner's DigitalOcean server, behind Cloudflare
 (`deploy/nginx-landing-snippet.conf`: `/assets/` is noindex; `/deploy/` and `.md`, `.py`, `.sh`,
-`.env`, `.conf` files return 404, so this file is never public).
+`.env`, `.conf`, `.yml` files and every dot-folder such as `.git/` return 404, so this file is never
+public; `error_page 404 /404.html`). A change to that snippet must be pasted into the server's nginx
+config by hand, then `sudo nginx -t` and `sudo systemctl reload nginx`.
 After a change is merged on GitHub: `git pull` in the site folder on the server, then purge the
 Cloudflare cache. No other step.
 
@@ -50,7 +53,10 @@ Cloudflare cache. No other step.
 
 ## Contacts used on the site
 sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
-founder@ (hidden), phones +91 99900 50560 / 50561. All @presstropic.com.
+founder@ (hidden), phones +91 99900 50560 (sales, also in the JSON-LD) / 50561 (support).
+All @presstropic.com. These two are the official numbers (owner's decision, Dec 2026): use them
+exactly as written on Google Play and D-U-N-S too. The WhatsApp button (`.wa-btn`, bottom of each
+product page) stays `hidden` until the owner decides to turn it on.
 
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
