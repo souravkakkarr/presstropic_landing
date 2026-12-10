@@ -681,7 +681,8 @@
 
   /* ── platform flow: which app does what ─────────────────────────────── */
   .pf{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
-  .pf::before,.pf::after{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line-2)}
+  .pf::before,.pf::after{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line-2);z-index:0}
+  /* the circles sit above both lines, so the line only shows between them */
   /* the gold line runs along the steps once, and each step lights as it arrives */
   .pf::after{background:var(--gold-deep);transform-origin:0 50%;transform:scaleX(0);transition:transform 2.6s cubic-bezier(.45,0,.2,1) .2s}
   .pf.in::after{transform:none}
@@ -696,7 +697,7 @@
   @media(prefers-reduced-motion:reduce){.pf::after,.pf-ico::after{transition:none}}
   .pf-step{position:relative;text-align:center;padding:0 10px}
   .pf-ico{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;background:var(--white);border:1px solid var(--line-2);
-    display:flex;align-items:center;justify-content:center;position:relative}
+    display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
   .pf-ico span{width:24px;height:24px;background:var(--gold-deep);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
   .pf-step h4{font-size:15px;font-weight:700;margin-bottom:6px}
   .pf-step p{font-size:13px;color:var(--ink-3);max-width:24ch;margin:0 auto 10px}
