@@ -392,6 +392,14 @@
     } else load();
   })();
 
+  /* ── WhatsApp button steps aside while the demo form is on screen ──────*/
+  (function () {
+    var wa = document.querySelector('.wa-btn'), form = document.getElementById('inquiryForm');
+    if (!wa || !form || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { wa.classList.toggle('away', es[0].isIntersecting); })
+      .observe(form);
+  })();
+
   /* ── Inquiry form ──────────────────────────────────────────────────────
      Submits in the background and shows a blocking overlay on success, so no
      query parameter ever lands in the address bar. */
