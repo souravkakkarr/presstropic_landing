@@ -534,11 +534,11 @@
     <div class="g-layout">
     <aside class="g-side" aria-label="Guides"><h4>Getting started</h4><ol><li><a href="/docs/erp/sign-in/" class="on">Sign in to the ERP</a></li><li><a href="/docs/erp/add-a-user/">Add a user and set what they can do</a></li></ol><h4>Jobs (JobBuddy)</h4><ol><li><a href="/docs/erp/create-job-card/">Create a job card</a></li></ol><h4>Paper and store stock</h4><ol><li><a href="/docs/erp/paper-inward/">Book paper in</a></li></ol></aside>
     <div>
-      <div class="g-video"><video id="gVideo" controls preload="metadata" playsinline poster="/assets/docs/sign-in/sign-in-05.jpg">
-        <source src="/assets/docs/sign-in/sign-in.mp4" type="video/mp4"></video></div>
+      <div class="g-video"><video id="gVideo" data-voiced="1" data-base="/assets/docs/sign-in/sign-in" controls preload="metadata" playsinline poster="/assets/docs/sign-in/sign-in-05.jpg">
+        <source src="/assets/docs/sign-in/sign-in.en.mp4" type="video/mp4"></video></div>
       <div class="g-bar"><div class="g-lang" role="group" aria-label="Caption language">
         <button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">Hinglish</button></div>
-        <span>46 s video &middot; 8 steps &middot; recorded on the real Presstropic ERP with a demo company</span></div>
+        <span>70 s video with voice-over &middot; 8 steps &middot; recorded on the real Presstropic ERP with a demo company</span></div>
       <ol class="g-steps">
       <li><p data-hi="erp.presstropic.com kholo. Pehle apni company mein sign in karo.">Open erp.presstropic.com. First, sign in to your company.</p>
         <img src="/assets/docs/sign-in/sign-in-01.jpg" width="1280" height="800" loading="lazy" alt="Step 1: Open erp.presstropic.com. First, sign in to your company."></li>
@@ -560,7 +560,7 @@
       <nav class="g-next"><span></span><a href="/docs/erp/add-a-user/">Add a user and set what they can do &rarr;</a></nav>
     </div>
     </div>
-    <script type="application/json" id="gCues">{"duration": 46.2, "cues": [{"t": 0.0, "en": "Open erp.presstropic.com. First, sign in to your company.", "hi": "erp.presstropic.com kholo. Pehle apni company mein sign in karo."}, {"t": 9.64, "en": "Enter the company email and company password. Your company's owner gives you these.", "hi": "Company ka email aur company password daalo. Yeh aapke company owner dete hain."}, {"t": 13.06, "en": "Keep this ticked on your own computer, so it stays signed in to the company for 30 days.", "hi": "Apne computer par yeh tick rehne do, taaki 30 din tak company sign in rahe."}, {"t": 17.94, "en": "The first time a computer signs in, give it a name, like Front office PC.", "hi": "Pehli baar sign in par computer ka naam rakho, jaise Front office PC."}, {"t": 22.2, "en": "The name shows in Company Security, so the owner can spot an unknown device.", "hi": "Yeh naam Company Security mein dikhta hai, taaki owner anjaan device pakad sake."}, {"t": 26.89, "en": "Now sign in as yourself, with your own username and password.", "hi": "Ab apne khud ke username aur password se sign in karo."}, {"t": 36.32, "en": "Pick the financial year to work in. The current one is already chosen.", "hi": "Jis financial year mein kaam karna hai, woh chuno. Current year pehle se selected hai."}, {"t": 41.39, "en": "You're in. Every module of the Buddy Suite starts from this home screen.", "hi": "Aap andar aa gaye. Buddy Suite ke saare modules isi home screen se shuru hote hain."}]}</script>
+    <script type="application/json" id="gCues">{"duration": 69.8, "cues": [{"t": 0.0, "en": "Open erp.presstropic.com. First, sign in to your company.", "hi": "erp.presstropic.com kholo. Pehle apni company mein sign in karo."}, {"t": 12.34, "en": "Enter the company email and company password. Your company's owner gives you these.", "hi": "Company ka email aur company password daalo. Yeh aapke company owner dete hain."}, {"t": 19.4, "en": "Keep this ticked on your own computer, so it stays signed in to the company for 30 days.", "hi": "Apne computer par yeh tick rehne do, taaki 30 din tak company sign in rahe."}, {"t": 27.73, "en": "The first time a computer signs in, give it a name, like Front office PC.", "hi": "Pehli baar sign in par computer ka naam rakho, jaise Front office PC."}, {"t": 35.07, "en": "The name shows in Company Security, so the owner can spot an unknown device.", "hi": "Yeh naam Company Security mein dikhta hai, taaki owner anjaan device pakad sake."}, {"t": 42.94, "en": "Now sign in as yourself, with your own username and password.", "hi": "Ab apne khud ke username aur password se sign in karo."}, {"t": 53.56, "en": "Pick the financial year to work in. The current one is already chosen.", "hi": "Jis financial year mein kaam karna hai, woh chuno. Current year pehle se selected hai."}, {"t": 62.21, "en": "You're in. Every module of the Buddy Suite starts from this home screen.", "hi": "Aap andar aa gaye. Buddy Suite ke saare modules isi home screen se shuru hote hain."}]}</script>
   </div>
 </section>
 
@@ -679,6 +679,18 @@
     tracks.en.mode = lang === 'en' ? 'showing' : 'hidden';
     tracks.hi.mode = lang === 'hi' ? 'showing' : 'hidden';
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    if (v.dataset.voiced) {                       /* swap to the narrated copy in that language */
+      var want = v.dataset.base + '.' + lang + '.mp4';
+      if (v.currentSrc.indexOf(want) === -1) {
+        var t = v.currentTime, playing = !v.paused;
+        v.src = want; v.load();
+        v.addEventListener('loadedmetadata', function once() {
+          v.removeEventListener('loadedmetadata', once);
+          if (t) v.currentTime = t;
+          if (playing) v.play();
+        });
+      }
+    }
     document.querySelectorAll('[data-hi]').forEach(function (p) {
       if (!p.dataset.en) p.dataset.en = p.textContent;
       p.textContent = lang === 'hi' ? p.dataset.hi : p.dataset.en;

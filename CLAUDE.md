@@ -9,8 +9,9 @@ A static site: plain HTML, CSS and JS, no build step. Pages: `index.html` (home)
 `privacy/`, `terms/` and `account-deletion/` (moved from `/privacy.html`, `/terms.html`,
 `/delete-account.html` in Dec 2026; those three old files are now tiny forwarding pages, and nginx
 sends a 301 before them). Pages under `docs/` and `404.html` use absolute links only.
-ERP training guides live in `docs/erp/<slug>/` with their media in `assets/docs/<slug>/` (an MP4,
-one JPG per step). They are recorded on the real ERP running a demo company (ACME PACKAGING) and
+ERP training guides live in `docs/erp/<slug>/` with their media in `assets/docs/<slug>/` (two MP4s,
+`<slug>.en.mp4` and `<slug>.hi.mp4`, same picture with an English or Hinglish AI voice-over; one JPG
+per step). Voices: Kokoro `am_fenrir` (English, male) and `hf_alpha` (Hinglish, female). They are recorded on the real ERP running a demo company (ACME PACKAGING) and
 built by a script outside this repo; the captions (English + Hinglish) are inside each page, so no
 .vtt files are needed. Re-record a guide when the screen it shows changes. Shared styles and script:
 `assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles

@@ -534,11 +534,11 @@
     <div class="g-layout">
     <aside class="g-side" aria-label="Guides"><h4>Getting started</h4><ol><li><a href="/docs/erp/sign-in/">Sign in to the ERP</a></li><li><a href="/docs/erp/add-a-user/" class="on">Add a user and set what they can do</a></li></ol><h4>Jobs (JobBuddy)</h4><ol><li><a href="/docs/erp/create-job-card/">Create a job card</a></li></ol><h4>Paper and store stock</h4><ol><li><a href="/docs/erp/paper-inward/">Book paper in</a></li></ol></aside>
     <div>
-      <div class="g-video"><video id="gVideo" controls preload="metadata" playsinline poster="/assets/docs/add-a-user/add-a-user-04.jpg">
-        <source src="/assets/docs/add-a-user/add-a-user.mp4" type="video/mp4"></video></div>
+      <div class="g-video"><video id="gVideo" data-voiced="1" data-base="/assets/docs/add-a-user/add-a-user" controls preload="metadata" playsinline poster="/assets/docs/add-a-user/add-a-user-04.jpg">
+        <source src="/assets/docs/add-a-user/add-a-user.en.mp4" type="video/mp4"></video></div>
       <div class="g-bar"><div class="g-lang" role="group" aria-label="Caption language">
         <button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">Hinglish</button></div>
-        <span>42 s video &middot; 6 steps &middot; recorded on the real Presstropic ERP with a demo company</span></div>
+        <span>65 s video with voice-over &middot; 6 steps &middot; recorded on the real Presstropic ERP with a demo company</span></div>
       <ol class="g-steps">
       <li><p data-hi="Users sirf company ka owner add kar sakta hai. Home screen se Admin Controls kholo.">Only the company&#x27;s owner can add users. Open Admin Controls from the home screen.</p>
         <img src="/assets/docs/add-a-user/add-a-user-01.jpg" width="1280" height="800" loading="lazy" alt="Step 1: Only the company&#x27;s owner can add users. Open Admin Controls from the home screen."></li>
@@ -556,7 +556,7 @@
       <nav class="g-next"><a href="/docs/erp/sign-in/">&larr; Sign in to the ERP</a><a href="/docs/erp/create-job-card/">Create a job card &rarr;</a></nav>
     </div>
     </div>
-    <script type="application/json" id="gCues">{"duration": 42.3, "cues": [{"t": 0.0, "en": "Only the company's owner can add users. Open Admin Controls from the home screen.", "hi": "Users sirf company ka owner add kar sakta hai. Home screen se Admin Controls kholo."}, {"t": 6.73, "en": "User Control lists everyone who can sign in. Click Create new user.", "hi": "User Control mein sabhi sign in karne wale log dikhte hain. Create new user dabao."}, {"t": 16.14, "en": "Enter the person's name and pick a role. Store Keeper runs StoreBuddy and PaperBuddy.", "hi": "Naam daalo aur role chuno. Store Keeper StoreBuddy aur PaperBuddy chalata hai."}, {"t": 25.44, "en": "Give a username and a first password. With this ticked, she sets her own password at first sign-in.", "hi": "Username aur pehla password do. Yeh tick hai toh pehli baar sign in par woh apna password khud banayegi."}, {"t": 30.52, "en": "The role fills these permissions. You can still change any screen for this one person.", "hi": "Role yeh permissions khud bhar deta hai. Phir bhi kisi bhi screen ko sirf is insaan ke liye badal sakte ho."}, {"t": 37.52, "en": "Done. Priya can now sign in with PRIYA@ACME and sees only the screens her role allows.", "hi": "Ho gaya. Priya ab PRIYA@ACME se sign in kar sakti hai aur sirf apne role ki screens dekhegi."}]}</script>
+    <script type="application/json" id="gCues">{"duration": 64.7, "cues": [{"t": 0.0, "en": "Only the company's owner can add users. Open Admin Controls from the home screen.", "hi": "Users sirf company ka owner add kar sakta hai. Home screen se Admin Controls kholo."}, {"t": 11.25, "en": "User Control lists everyone who can sign in. Click Create new user.", "hi": "User Control mein sabhi sign in karne wale log dikhte hain. Create new user dabao."}, {"t": 23.47, "en": "Enter the person's name and pick a role. Store Keeper runs StoreBuddy and PaperBuddy.", "hi": "Naam daalo aur role chuno. Store Keeper StoreBuddy aur PaperBuddy chalata hai."}, {"t": 34.98, "en": "Give a username and a first password. With this ticked, she sets her own password at first sign-in.", "hi": "Username aur pehla password do. Yeh tick hai toh pehli baar sign in par woh apna password khud banayegi."}, {"t": 44.9, "en": "The role fills these permissions. You can still change any screen for this one person.", "hi": "Role yeh permissions khud bhar deta hai. Phir bhi kisi bhi screen ko sirf is insaan ke liye badal sakte ho."}, {"t": 55.97, "en": "Done. Priya can now sign in with PRIYA@ACME and sees only the screens her role allows.", "hi": "Ho gaya. Priya ab PRIYA@ACME se sign in kar sakti hai aur sirf apne role ki screens dekhegi."}]}</script>
   </div>
 </section>
 
@@ -675,6 +675,18 @@
     tracks.en.mode = lang === 'en' ? 'showing' : 'hidden';
     tracks.hi.mode = lang === 'hi' ? 'showing' : 'hidden';
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    if (v.dataset.voiced) {                       /* swap to the narrated copy in that language */
+      var want = v.dataset.base + '.' + lang + '.mp4';
+      if (v.currentSrc.indexOf(want) === -1) {
+        var t = v.currentTime, playing = !v.paused;
+        v.src = want; v.load();
+        v.addEventListener('loadedmetadata', function once() {
+          v.removeEventListener('loadedmetadata', once);
+          if (t) v.currentTime = t;
+          if (playing) v.play();
+        });
+      }
+    }
     document.querySelectorAll('[data-hi]').forEach(function (p) {
       if (!p.dataset.en) p.dataset.en = p.textContent;
       p.textContent = lang === 'hi' ? p.dataset.hi : p.dataset.en;
