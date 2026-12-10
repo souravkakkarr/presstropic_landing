@@ -56,7 +56,7 @@ sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion 
 founder@ (hidden), phones +91 99900 50560 (sales, also in the JSON-LD) / 50561 (support).
 All @presstropic.com. These two are the official numbers (owner's decision, Dec 2026): use them
 exactly as written on Google Play and D-U-N-S too. The WhatsApp button (`.wa-btn`, bottom-right
-of each product page) opens a chat with the sales number 919990050560.
+of each product page) opens a chat with 919990050561, the number that has WhatsApp (not 50560).
 
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
