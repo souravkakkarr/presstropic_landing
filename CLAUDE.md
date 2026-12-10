@@ -20,8 +20,8 @@ After a change is merged on GitHub: `git pull` in the site folder on the server,
 Cloudflare cache. No other step.
 
 ## How changes arrive
-- One branch, `main`, protected: every change is a pull request that the owner reviews and merges.
-  Claude never pushes to `main`.
+- One branch, `main`: every change is a pull request. Claude never pushes to `main` directly; it may
+  merge its own pull request when the owner asks for that in the chat, after its checks pass.
 - **This repo is PUBLIC.** Never commit secrets, keys, passwords, private business data or
   customer data. Contact details shown on the site are public by design.
 
@@ -55,8 +55,8 @@ Cloudflare cache. No other step.
 sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
 founder@ (hidden), phones +91 99900 50560 (sales, also in the JSON-LD) / 50561 (support).
 All @presstropic.com. These two are the official numbers (owner's decision, Dec 2026): use them
-exactly as written on Google Play and D-U-N-S too. The WhatsApp button (`.wa-btn`, bottom of each
-product page) stays `hidden` until the owner decides to turn it on.
+exactly as written on Google Play and D-U-N-S too. The WhatsApp button (`.wa-btn`, bottom-right
+of each product page) opens a chat with the sales number 919990050560.
 
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.

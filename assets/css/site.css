@@ -842,10 +842,13 @@
   .om-ico{width:13px;height:13px;flex:0 0 13px;background:var(--gold-deep);-webkit-mask:url(/assets/icons/location.svg) center/contain no-repeat;mask:url(/assets/icons/location.svg) center/contain no-repeat}
 
   /* WhatsApp chat button (hidden in the HTML until there is a business number) */
-  .wa-btn{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:9px;padding:12px 18px 12px 14px;
+  .wa-btn{position:fixed;right:20px;bottom:20px;z-index:48;display:flex;align-items:center;gap:9px;padding:12px 18px 12px 14px;
     border-radius:999px;background:#1a1a1a;color:#fff;font-weight:700;font-size:14px;text-decoration:none;
     box-shadow:0 14px 30px -12px rgba(20,20,20,.55);transition:transform .2s}
   .wa-btn[hidden]{display:none}
+  /* steps aside while the demo form is on screen, so it never covers "Send request" */
+  .wa-btn{transition:transform .25s,opacity .25s}
+  .wa-btn.away{opacity:0;transform:translateY(16px);pointer-events:none}
   .wa-btn:hover{transform:translateY(-2px)}
   .wa-btn svg{width:20px;height:20px;fill:none;stroke:#25d366;stroke-width:2;stroke-linejoin:round}
   @media(max-width:520px){.wa-btn span{display:none}.wa-btn{padding:13px}}
