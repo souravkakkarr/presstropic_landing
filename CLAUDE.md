@@ -5,8 +5,10 @@ Language on the site, in code and in comments: English only (chat can be Hinglis
 
 ## What this is
 A static site: plain HTML, CSS and JS, no build step. Pages: `index.html` (home), `erp/`,
-`shopfloor/`, `crm/`, `privacy.html`, `terms.html`, `delete-account.html`, `404.html` (all links in
-it are absolute, because nginx serves it at any missing address). Shared styles and script:
+`shopfloor/`, `crm/`, `404.html`, and the docs under `docs/`: `docs/` (hub), `docs/legal/` with
+`privacy/`, `terms/` and `account-deletion/` (moved from `/privacy.html`, `/terms.html`,
+`/delete-account.html` in Dec 2026; those three old files are now tiny forwarding pages, and nginx
+sends a 301 before them). Pages under `docs/` and `404.html` use absolute links only. Shared styles and script:
 `assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles
 inline. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
 
@@ -41,7 +43,8 @@ Cloudflare cache. No other step.
    footer's address block is one: fill it and remove `display:none` once the details are final.
    The same legal name, address, email and phone must then appear identically everywhere (site,
    D&B / D-U-N-S, Google Play), written exactly the same way.
-4. Footer Legal links on every page: Privacy Policy, T&C of Services, Account deletion.
+4. Footer Legal links on every page: Privacy Policy, T&C of Services, Docs. Account deletion lives
+   in Docs → Legal (Google Play gets `https://presstropic.com/docs/legal/account-deletion/`).
 5. Demo data only in screenshots, videos and mockups (e.g. "ACME PACKAGING"), never real customers.
 6. Device visuals are HTML copies of the real screens, filled with demo data: the home hero
    `.stage` (laptop = `assets/mockup/live_floor.html`, tablet = ShopFloor, phone = ERP app home)
