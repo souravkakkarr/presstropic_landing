@@ -53,10 +53,10 @@ Cloudflare cache. No other step.
 
 ## Contacts used on the site
 sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
-founder@ (hidden). All @presstropic.com.
-No phone number on the site until the owner has a business number: the footer holds a comment
-where it goes, and the WhatsApp button (`.wa-btn`, bottom of each product page) stays `hidden`.
-Never put the owner's personal numbers anywhere in this repo (it is public).
+founder@ (hidden), phones +91 99900 50560 (sales, also in the JSON-LD) / 50561 (support).
+All @presstropic.com. These two are the official numbers (owner's decision, Dec 2026): use them
+exactly as written on Google Play and D-U-N-S too. The WhatsApp button (`.wa-btn`, bottom of each
+product page) stays `hidden` until the owner decides to turn it on.
 
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
