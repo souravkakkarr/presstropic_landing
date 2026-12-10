@@ -8,7 +8,11 @@ A static site: plain HTML, CSS and JS, no build step. Pages: `index.html` (home)
 `shopfloor/`, `crm/`, `404.html`, and the docs under `docs/`: `docs/` (hub), `docs/legal/` with
 `privacy/`, `terms/` and `account-deletion/` (moved from `/privacy.html`, `/terms.html`,
 `/delete-account.html` in Dec 2026; those three old files are now tiny forwarding pages, and nginx
-sends a 301 before them). Pages under `docs/` and `404.html` use absolute links only. Shared styles and script:
+sends a 301 before them). Pages under `docs/` and `404.html` use absolute links only.
+ERP training guides live in `docs/erp/<slug>/` with their media in `assets/docs/<slug>/` (an MP4,
+one JPG per step). They are recorded on the real ERP running a demo company (ACME PACKAGING) and
+built by a script outside this repo; the captions (English + Hinglish) are inside each page, so no
+.vtt files are needed. Re-record a guide when the screen it shows changes. Shared styles and script:
 `assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles
 inline. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
 
