@@ -24,7 +24,9 @@ Served by nginx on the owner's DigitalOcean server, behind Cloudflare
 public; `error_page 404 /404.html`). A change to that snippet must be pasted into the server's nginx
 config by hand, then `sudo nginx -t` and `sudo systemctl reload nginx`.
 After a change is merged on GitHub: `git pull` in the site folder on the server, then purge the
-Cloudflare cache. No other step.
+Cloudflare cache. No other step. Cache headers and gzip live in the nginx snippet (Dec 2026): pages
+are revalidated on every visit, `/assets/` is kept for a week, fonts for a year, so any change to
+site.css / site.js must bump its `?v=`.
 
 ## How changes arrive
 - One branch, `main`: every change is a pull request. Claude never pushes to `main` directly; it may
@@ -40,9 +42,14 @@ Cloudflare cache. No other step.
    `lastmod`.
 2. **Privacy policy = what the apps really do.** It must match the apps' Google Play Data safety
    forms: what each app collects, its permissions, third parties (today: DigitalOcean, Cloudflare,
-   Google Firebase Cloud Messaging for the ERP app's push). Check the app code before writing a claim.
+   Google Firebase Cloud Messaging for the ERP app's push, Brevo for account e-mails and enquiries). Check the app code before writing a claim.
    When it changes, update "Last updated" and keep the numbered sections, the table of contents and
    every "see section N" reference in step.
+   **Consent version:** the enquiry forms (home, erp/, crm/, shopfloor/) send a hidden
+   `consent_version` equal to the later "Last updated" date of the Terms and the Privacy Policy
+   (YYYY-MM-DD). Whenever either legal page changes, bump it on all four pages AND ask the owner to
+   set the same date as `CONSENT_VERSION` in the inquiry service's `.env` on the server (that value
+   is what goes into the enquiry e-mail and the database), then restart `presstropic-inquiry`.
 3. **Hidden placeholders only.** Details not decided yet (the registered business name, address)
    go in as HTML comments or `style="display:none"` blocks, never as visible "[ADDRESS]" text. The
    footer's address block is one: fill it and remove `display:none` once the details are final.

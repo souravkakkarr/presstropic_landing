@@ -495,7 +495,7 @@
     <p class="lede">Presstropic is used to run a printing press. That means we hold your production
       records and, through them, information about your customers. This page sets out plainly what we
       collect, why, how long we keep it, and what you can ask us to do with it.</p>
-    <p class="updated">Last updated: 9 December 2026 &middot; Applies to presstropic.com, erp.presstropic.com (formerly app.presstropic.com) and the Presstropic ERP and ShopFloor Android apps</p>
+    <p class="updated">Last updated: 15 December 2026 &middot; Applies to presstropic.com, erp.presstropic.com (formerly app.presstropic.com) and the Presstropic ERP and ShopFloor Android apps</p>
 
     <div class="legal-layout">
     <aside class="toc" aria-label="On this page">
@@ -670,11 +670,16 @@
       <li><strong>Google (Firebase Cloud Messaging)</strong>, for the Presstropic ERP Android app only,
         which delivers push notifications to phones. Google receives the phone's push token and the
         notification's title and message while delivering it (section 4).</li>
+      <li><strong>Brevo</strong>, which delivers our automatic emails: a link to reset the company
+        password, and a notice when the company password or sign-in email is changed, all sent to the
+        company sign-in email (and, for an email change, to the old address too). Brevo also delivers
+        the enquiries you send through this website to our team. Brevo receives the address the email
+        goes to and the email itself.</li>
     </ul>
     <p>Everything your browser loads from the app and from this website — pages, fonts, scripts and
       images — is served by us through DigitalOcean and Cloudflare. No other company, font service, advertising
-      network or analytics service sees your visit. If we add another provider, such as for account
-      emails or WhatsApp notifications, we will list it here before we start using it.</p>
+      network or analytics service sees your visit. If we add another provider, such as for WhatsApp
+      notifications, we will list it here before we start using it.</p>
     <p>If you install one of our apps from Google Play, Google handles that download under its own
       privacy policy.</p>
     <p>We may disclose data where the law requires it. If we ever receive such a demand and are
@@ -691,6 +696,9 @@
       <li><strong>Enquiries from this website</strong> — up to two years, unless you ask us to delete
         them sooner.</li>
       <li><strong>Data kept on a phone or tablet</strong> by our apps — as set out in section 4.</li>
+      <li><strong>Backup copies</strong> — we keep the newest seven nightly backups, and our hosting
+        provider keeps its own copies of the server for a short time. Data deleted from the app has
+        left every backup within 30 days.</li>
     </ul>
     <p>If your subscription ends, we will make your data available for export for 30 days, and delete
       it after 90 days unless you ask us to keep it longer or to delete it sooner.</p>
@@ -713,7 +721,10 @@
       <li>“Remember this company” works only on the browser where it was set, and stops working if the
         company password changes.</li>
       <li>Access inside your account is limited by per-screen and per-action permissions you control.</li>
-      <li>Backups are taken regularly.</li>
+      <li>The whole database is backed up every night, and every backup is checked by restoring it
+        into a separate test copy before it counts. Each company's data is also kept as its own copy,
+        so one company can be restored without touching any other. Backups stay on our servers and
+        can be read only by the server itself.</li>
     </ul>
     <p>No system is perfectly secure. If a breach ever affects your data, we will tell you what
       happened, what it affected and what we are doing about it, without delay.</p>
