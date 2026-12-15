@@ -39,10 +39,10 @@
 <link rel="stylesheet" href="/assets/intl-tel-input/css/intlTelInput.min.css">
 <style>
   :root{
-    --ink:#141414; --ink-2:#464646; --ink-3:#7a7a7a;
+    --ink:#141414; --ink-2:#464646; --ink-3:#6b6b6b;
     --paper:#fbfaf7; --paper-2:#f4f1ea; --white:#fff;
     --line:rgba(20,20,20,.11); --line-2:rgba(20,20,20,.19);
-    --gold:#c9a200; --gold-deep:#9a7400; --gold-bright:#f5c518;
+    --gold:#c9a200; --gold-deep:#876600; --gold-bright:#f5c518;
     --black:#0d0d0d;
     --r:12px; --maxw:1160px;
   }
@@ -354,6 +354,7 @@
   .legal p{margin:9px 0}
   .legal ul{margin:9px 0 9px 20px}
   .legal li{margin:5px 0}
+  .legal-body p a,.legal-body li a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
   /* Two-column legal layout: sticky "On this page" index on the left that
      stays in view while reading and highlights the section on screen. */
   .legal-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:56px;align-items:start;margin-top:30px}
@@ -478,7 +479,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="/assets/presstropic_solutions_light.svg" alt="Presstropic Solutions"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main">
       <a class="navlink" href="/#products">Modules</a>
       <a class="navlink" href="/#faq">FAQ</a>
       <a class="navlink" href="/#contact">Contact</a>
@@ -487,6 +488,7 @@
     </nav>
   </div>
 </header>
+<main id="main">
 
 <section class="legal">
   <div class="wrap">
@@ -529,7 +531,7 @@
     <h3>Information you give us</h3>
     <ul>
       <li><strong>Enquiries from this website</strong> — name, company, phone number, email, the number
-        of machines you run and any message you write. These go straight to our own server.</li>
+        of machines you run and any message you write. These are stored on our own server and e-mailed to our team (see section 7).</li>
       <li><strong>Your company account</strong> — company name, the company sign-in email and password,
         and your company's time zone.</li>
       <li><strong>User accounts you create</strong> — each person's name, username, role, permissions and
@@ -775,6 +777,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="foot-grid">

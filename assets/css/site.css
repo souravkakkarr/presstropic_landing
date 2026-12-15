@@ -1,8 +1,8 @@
   :root{
-    --ink:#141414; --ink-2:#464646; --ink-3:#7a7a7a;
+    --ink:#141414; --ink-2:#464646; --ink-3:#6b6b6b;
     --paper:#fbfaf7; --paper-2:#f4f1ea; --white:#fff;
     --line:rgba(20,20,20,.11); --line-2:rgba(20,20,20,.19);
-    --gold:#c9a200; --gold-deep:#9a7400; --gold-bright:#f5c518;
+    --gold:#c9a200; --gold-deep:#876600; --gold-bright:#f5c518;
     --black:#0d0d0d;
     --r:12px; --maxw:1160px;
   }
