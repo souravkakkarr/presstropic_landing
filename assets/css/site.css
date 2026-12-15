@@ -929,3 +929,7 @@
   /* skip link: first stop for keyboard users, hidden until focused */
   .skip{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;transition:transform .15s}
   .skip:focus{transform:translateY(72px)}
+
+  /* grid children may shrink below their content (CRM order mock at 320 px) */
+  .hero-grid>*{min-width:0}
+  .om-link,.om-row>*{overflow-wrap:anywhere;min-width:0}
