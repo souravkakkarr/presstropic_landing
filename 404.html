@@ -380,6 +380,8 @@
   .nf-links a{display:inline-block;padding:11px 18px;border:1px solid var(--line-2);border-radius:999px;background:var(--white);
     font-weight:600;color:var(--ink);text-decoration:none;transition:border-color .2s}
   .nf-links a:hover{border-color:var(--gold-deep)}
+  .skip{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;transition:transform .15s}
+  .skip:focus{transform:translateY(72px)}
 </style>
 <!-- Structured data. When you have a registered address, add an "address" block
      (PostalAddress) to the Organization below and to the hidden footer address. -->
@@ -442,6 +444,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="pt-skel" id="ptSkel" aria-hidden="true">
   <div class="sk-head"><div class="sk-wrap sk-nav">
     <div class="sk" style="width:150px;height:26px"></div>
