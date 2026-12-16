@@ -36,8 +36,7 @@
 
 <link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/inter.css">
-<link rel="stylesheet" href="/assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<link rel="stylesheet" href="/assets/css/site.css?v=13">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -152,6 +151,7 @@
 </script>
 </head>
 <body id="top">
+<a class="skip" href="#main">Skip to content</a>
 <div class="pt-skel" id="ptSkel" aria-hidden="true">
   <div class="sk-head"><div class="sk-wrap sk-nav">
     <div class="sk" style="width:150px;height:26px"></div>
@@ -218,7 +218,7 @@
           <a class="dd-item" href="https://shopfloor.presstropic.com" target="_blank" rel="noopener"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor</b><small>shopfloor.presstropic.com</small></span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 </div>
 
-<main>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero p-hero">
@@ -235,7 +235,7 @@
       </div>
       <p class="hero-signin">Using the web version? <a href="https://shopfloor.presstropic.com" target="_blank" rel="noopener">Open ShopFloor →</a></p>
     </div>
-    <div class="reveal" aria-hidden="true">
+    <div class="reveal sf-tablet" aria-hidden="true">
       <div class="tablet">
         <div class="tab-screen">
           <div class="tab-top"><img src="/assets/products/floor_icon.svg" alt=""><b>HEIDELBERG CD 102</b><div class="tt-r"><span>Deepak Verma</span><span class="net off">OFFLINE</span></div></div>
@@ -261,6 +261,9 @@
     </div>
   </div>
 </section>
+
+<!-- Press colour bar: process colours, black tints and the brand gold as a spot colour -->
+<div class="colorbar" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i><i class="sp"></i><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i><i class="sp"></i></div>
 
 <!-- FEATURES -->
 <section class="alt" id="features">
@@ -309,10 +312,10 @@
     <h2 class="sec-title reveal">From tablet on the wall to live floor in four steps.</h2>
     <p class="sec-sub reveal">Set up once, then the floor runs itself.</p>
     <div class="steps">
-      <div class="step reveal"><h4>Sign the company in</h4><p>Once per tablet, with the company email, password and authenticator code.</p></div>
-      <div class="step reveal"><h4>Operator enters PIN</h4><p>Each operator signs in with their own 4-digit PIN at the start of a shift.</p></div>
-      <div class="step reveal"><h4>Pick the machine</h4><p>Today's work for that machine appears, in the order it was scheduled.</p></div>
-      <div class="step reveal"><h4>Start, record, complete</h4><p>Production flows into the job in the ERP — live when online, in order when back online.</p></div>
+      <div class="step reveal"><h3>Sign the company in</h3><p>Once per tablet, with the company email, password and authenticator code.</p></div>
+      <div class="step reveal"><h3>Operator enters PIN</h3><p>Each operator signs in with their own 4-digit PIN at the start of a shift.</p></div>
+      <div class="step reveal"><h3>Pick the machine</h3><p>Today's work for that machine appears, in the order it was scheduled.</p></div>
+      <div class="step reveal"><h3>Start, record, complete</h3><p>Production flows into the job in the ERP — live when online, in order when back online.</p></div>
     </div>
   </div>
 </section>
@@ -389,7 +392,7 @@
         <label class="consent-row"><input type="checkbox" id="accept_privacy" name="accept_privacy" value="yes" required>
           <span>I have read the <a href="/docs/legal/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span></label>
         <!-- Which version of the legal pages was agreed to — keep in sync with "Last updated" on /docs/legal/terms/ and /docs/legal/privacy/ -->
-        <input type="hidden" name="consent_version" value="2026-09-28">
+        <input type="hidden" name="consent_version" value="2026-12-15">
       </div>
       <!-- Anti-spam: page-load time (bots submit in under a second) + optional Cloudflare Turnstile -->
       <input type="hidden" name="started" id="formStarted" value="">
@@ -488,10 +491,12 @@
   </div>
 </div>
 <!-- WhatsApp chat button: opens a chat on the WhatsApp number (+91 99900 50561). -->
-<a class="wa-btn" href="https://wa.me/919990050561?text=Hi%20Presstropic%2C%20I%27d%20like%20a%20demo." target="_blank" rel="noopener" aria-label="Chat with Presstropic on WhatsApp">
+<aside aria-label="WhatsApp chat">
+<a class="wa-btn" href="https://wa.me/919990050561?text=Hi%20Presstropic%2C%20I%27d%20like%20a%20demo." target="_blank" rel="noopener" aria-label="Chat on WhatsApp with Presstropic">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
   <span>Chat on WhatsApp</span>
 </a>
-<script src="/assets/js/site.js?v=6"></script>
+</aside>
+<script src="/assets/js/site.js?v=7" defer></script>
 </body>
 </html>

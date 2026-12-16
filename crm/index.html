@@ -36,8 +36,7 @@
 
 <link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/inter.css">
-<link rel="stylesheet" href="/assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<link rel="stylesheet" href="/assets/css/site.css?v=13">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -138,6 +137,7 @@
 </script>
 </head>
 <body id="top">
+<a class="skip" href="#main">Skip to content</a>
 <div class="pt-skel" id="ptSkel" aria-hidden="true">
   <div class="sk-head"><div class="sk-wrap sk-nav">
     <div class="sk" style="width:150px;height:26px"></div>
@@ -204,7 +204,7 @@
           <a class="dd-item" href="https://shopfloor.presstropic.com" target="_blank" rel="noopener"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor</b><small>shopfloor.presstropic.com</small></span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 </div>
 
-<main>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero p-hero">
@@ -236,6 +236,9 @@
   </div>
 </section>
 
+<!-- Press colour bar: process colours, black tints and the brand gold as a spot colour -->
+<div class="colorbar" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i><i class="sp"></i><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i><i class="sp"></i></div>
+
 <!-- FEATURES -->
 <section class="alt" id="features">
   <div class="wrap">
@@ -258,10 +261,10 @@
     <h2 class="sec-title reveal">From a customer's order to a job card.</h2>
     <p class="sec-sub reveal">Four steps, and nobody types the order twice.</p>
     <div class="steps">
-      <div class="step reveal"><h4>Share your link</h4><p>Send customers your form link, or embed it on your website.</p></div>
-      <div class="step reveal"><h4>Customer orders</h4><p>They fill in the item, quantity and date — no account needed.</p></div>
-      <div class="step reveal"><h4>It lands in the register</h4><p>The order appears in the Order Inward Register for review.</p></div>
-      <div class="step reveal"><h4>Becomes a job</h4><p>Reviewed and turned into a job card in the ERP, details carried over.</p></div>
+      <div class="step reveal"><h3>Share your link</h3><p>Send customers your form link, or embed it on your website.</p></div>
+      <div class="step reveal"><h3>Customer orders</h3><p>They fill in the item, quantity and date — no account needed.</p></div>
+      <div class="step reveal"><h3>It lands in the register</h3><p>The order appears in the Order Inward Register for review.</p></div>
+      <div class="step reveal"><h3>Becomes a job</h3><p>Reviewed and turned into a job card in the ERP, details carried over.</p></div>
     </div>
   </div>
 </section>
@@ -336,7 +339,7 @@
         <label class="consent-row"><input type="checkbox" id="accept_privacy" name="accept_privacy" value="yes" required>
           <span>I have read the <a href="/docs/legal/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span></label>
         <!-- Which version of the legal pages was agreed to — keep in sync with "Last updated" on /docs/legal/terms/ and /docs/legal/privacy/ -->
-        <input type="hidden" name="consent_version" value="2026-09-28">
+        <input type="hidden" name="consent_version" value="2026-12-15">
       </div>
       <!-- Anti-spam: page-load time (bots submit in under a second) + optional Cloudflare Turnstile -->
       <input type="hidden" name="started" id="formStarted" value="">
@@ -435,10 +438,12 @@
   </div>
 </div>
 <!-- WhatsApp chat button: opens a chat on the WhatsApp number (+91 99900 50561). -->
-<a class="wa-btn" href="https://wa.me/919990050561?text=Hi%20Presstropic%2C%20I%27d%20like%20a%20demo." target="_blank" rel="noopener" aria-label="Chat with Presstropic on WhatsApp">
+<aside aria-label="WhatsApp chat">
+<a class="wa-btn" href="https://wa.me/919990050561?text=Hi%20Presstropic%2C%20I%27d%20like%20a%20demo." target="_blank" rel="noopener" aria-label="Chat on WhatsApp with Presstropic">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
   <span>Chat on WhatsApp</span>
 </a>
-<script src="/assets/js/site.js?v=6"></script>
+</aside>
+<script src="/assets/js/site.js?v=7" defer></script>
 </body>
 </html>

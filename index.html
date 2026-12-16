@@ -36,8 +36,7 @@
 
 <link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/inter.css">
-<link rel="stylesheet" href="/assets/intl-tel-input/css/intlTelInput.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<link rel="stylesheet" href="/assets/css/site.css?v=13">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -179,6 +178,7 @@
 </script>
 </head>
 <body id="top">
+<a class="skip" href="#main">Skip to content</a>
 <div class="pt-skel" id="ptSkel" aria-hidden="true">
   <div class="sk-head"><div class="sk-wrap sk-nav">
     <div class="sk" style="width:150px;height:26px"></div>
@@ -245,14 +245,14 @@
           <a class="dd-item" href="https://shopfloor.presstropic.com" target="_blank" rel="noopener"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor</b><small>shopfloor.presstropic.com</small></span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
 </div>
 
-<main>
+<main id="main">
 
 <!-- HERO -->
 <section class="hero hero-home">
   <div class="wrap hero-grid">
     <div class="reveal">
       <div class="eyebrow"><span class="regmark"><span></span></span> The complete platform for printing presses</div>
-      <h1>The whole press, <span class="accent">connected.</span></h1>
+      <h1>The whole press, <span class="accent reg" data-text="connected.">connected.</span></h1>
       <p class="lede">Orders, production, plates, stock and dispatch — run across three apps that share one database, from the office to the shop floor.</p>
       <p class="sub">Presstropic replaces registers, spreadsheets and WhatsApp with one platform, built by people who run a press.</p>
       <div class="hero-cta">
@@ -267,10 +267,11 @@
       </div>
     </div>
     <div class="stage reveal" aria-hidden="true">
+      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
       <div class="dv dv-laptop">
         <div class="lt-lid">
           <div class="fit-box lt-screen" data-w="1280" data-h="800">
-            <iframe class="fit-in" src="/assets/mockup/live_floor.html" title="" tabindex="-1" scrolling="no"></iframe>
+            <iframe class="fit-in" data-src="/assets/mockup/live_floor.html" title="" tabindex="-1" scrolling="no"></iframe>
           </div>
         </div>
         <div class="lt-base"></div>
@@ -342,6 +343,9 @@
     </div>
   </div>
 </section>
+
+<!-- Press colour bar: process colours, black tints and the brand gold as a spot colour -->
+<div class="colorbar" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i><i class="sp"></i><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i><i class="sp"></i></div>
 
 <!-- PROOF -->
 <section class="proof" aria-label="Platform at a glance">
@@ -422,11 +426,11 @@
     <h2 class="sec-title reveal">From order to dispatch, without re-keying a thing.</h2>
     <p class="sec-sub reveal">Each step happens in the app built for the person doing it — and lands in the same record everyone else sees.</p>
     <div class="pf" data-reveal-self>
-      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/create.svg');mask-image:url('/assets/icons/create.svg')"></span></div><h4>Order in</h4><p>Customers send orders on your branded form.</p><span class="app-tag"><img src="/assets/products/crm_icon.svg" alt="">CRM</span></div>
-      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/jobcard.svg');mask-image:url('/assets/icons/jobcard.svg')"></span></div><h4>Job card</h4><p>The order becomes a job with its full process route.</p><span class="app-tag"><img src="/assets/products/erp_icon.svg" alt="">ERP</span></div>
-      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/plate.svg');mask-image:url('/assets/icons/plate.svg')"></span></div><h4>Material &amp; plates</h4><p>Paper and store stock issued, plates found by rack.</p><span class="app-tag"><img src="/assets/products/erp_icon.svg" alt="">ERP</span></div>
-      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/machine.svg');mask-image:url('/assets/icons/machine.svg')"></span></div><h4>On the floor</h4><p>Operators start and complete each process on a tablet.</p><span class="app-tag"><img src="/assets/products/floor_icon.svg" alt="">ShopFloor</span></div>
-      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/dispatched_jobs.svg');mask-image:url('/assets/icons/dispatched_jobs.svg')"></span></div><h4>Dispatched</h4><p>Challan raised, job billed, party ledger updated.</p><span class="app-tag"><img src="/assets/products/erp_icon.svg" alt="">ERP</span></div>
+      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/create.svg');mask-image:url('/assets/icons/create.svg')"></span></div><h3>Order in</h3><p>Customers send orders on your branded form.</p><span class="app-tag"><img src="/assets/products/crm_icon.svg" alt="">CRM</span></div>
+      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/jobcard.svg');mask-image:url('/assets/icons/jobcard.svg')"></span></div><h3>Job card</h3><p>The order becomes a job with its full process route.</p><span class="app-tag"><img src="/assets/products/erp_icon.svg" alt="">ERP</span></div>
+      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/plate.svg');mask-image:url('/assets/icons/plate.svg')"></span></div><h3>Material &amp; plates</h3><p>Paper and store stock issued, plates found by rack.</p><span class="app-tag"><img src="/assets/products/erp_icon.svg" alt="">ERP</span></div>
+      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/machine.svg');mask-image:url('/assets/icons/machine.svg')"></span></div><h3>On the floor</h3><p>Operators start and complete each process on a tablet.</p><span class="app-tag"><img src="/assets/products/floor_icon.svg" alt="">ShopFloor</span></div>
+      <div class="pf-step reveal"><div class="pf-ico"><span style="-webkit-mask-image:url('/assets/icons/dispatched_jobs.svg');mask-image:url('/assets/icons/dispatched_jobs.svg')"></span></div><h3>Dispatched</h3><p>Challan raised, job billed, party ledger updated.</p><span class="app-tag"><img src="/assets/products/erp_icon.svg" alt="">ERP</span></div>
     </div>
   </div>
 </section>
@@ -467,11 +471,11 @@
     <h2 class="sec-title reveal">Built-in governance, not bolted on.</h2>
     <p class="sec-sub reveal">The controls that make one source of truth actually trustworthy — across every app.</p>
     <div class="gov-grid">
-      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/security.svg');mask-image:url('/assets/icons/security.svg')"></span></div><h4>2FA &amp; device control</h4><p>Company login with authenticator-app 2FA, backup codes, and named devices you can revoke on the spot.</p></div>
-      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/activity.svg');mask-image:url('/assets/icons/activity.svg')"></span></div><h4>Activity logs</h4><p>Every create, edit and delete recorded with who and when.</p></div>
-      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/database.svg');mask-image:url('/assets/icons/database.svg')"></span></div><h4>Backups &amp; export</h4><p>Database backups and CSV/Excel export keep data safe and portable.</p></div>
-      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/party.svg');mask-image:url('/assets/icons/party.svg')"></span></div><h4>Roles &amp; access</h4><p>Screen-level permissions so each person sees only what they should.</p></div>
-      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/check.svg');mask-image:url('/assets/icons/check.svg')"></span></div><h4>Separate app logins</h4><p>ERP, ShopFloor and CRM each sign in on their own, so the floor never reaches the office.</p></div>
+      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/security.svg');mask-image:url('/assets/icons/security.svg')"></span></div><h3>2FA &amp; device control</h3><p>Company login with authenticator-app 2FA, backup codes, and named devices you can revoke on the spot.</p></div>
+      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/activity.svg');mask-image:url('/assets/icons/activity.svg')"></span></div><h3>Activity logs</h3><p>Every create, edit and delete recorded with who and when.</p></div>
+      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/database.svg');mask-image:url('/assets/icons/database.svg')"></span></div><h3>Backups &amp; export</h3><p>Database backups and CSV/Excel export keep data safe and portable.</p></div>
+      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/party.svg');mask-image:url('/assets/icons/party.svg')"></span></div><h3>Roles &amp; access</h3><p>Screen-level permissions so each person sees only what they should.</p></div>
+      <div class="gov reveal"><div class="g-ico"><span style="-webkit-mask-image:url('/assets/icons/check.svg');mask-image:url('/assets/icons/check.svg')"></span></div><h3>Separate app logins</h3><p>ERP, ShopFloor and CRM each sign in on their own, so the floor never reaches the office.</p></div>
     </div>
   </div>
 </section>
@@ -537,7 +541,7 @@
         <label class="consent-row"><input type="checkbox" id="accept_privacy" name="accept_privacy" value="yes" required>
           <span>I have read the <a href="/docs/legal/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span></label>
         <!-- Which version of the legal pages was agreed to — keep in sync with "Last updated" on /docs/legal/terms/ and /docs/legal/privacy/ -->
-        <input type="hidden" name="consent_version" value="2026-09-28">
+        <input type="hidden" name="consent_version" value="2026-12-15">
       </div>
       <!-- Anti-spam: page-load time (bots submit in under a second) + optional Cloudflare Turnstile -->
       <input type="hidden" name="started" id="formStarted" value="">
@@ -636,10 +640,12 @@
   </div>
 </div>
 <!-- WhatsApp chat button: opens a chat on the WhatsApp number (+91 99900 50561). -->
-<a class="wa-btn" href="https://wa.me/919990050561?text=Hi%20Presstropic%2C%20I%27d%20like%20a%20demo." target="_blank" rel="noopener" aria-label="Chat with Presstropic on WhatsApp">
+<aside aria-label="WhatsApp chat">
+<a class="wa-btn" href="https://wa.me/919990050561?text=Hi%20Presstropic%2C%20I%27d%20like%20a%20demo." target="_blank" rel="noopener" aria-label="Chat on WhatsApp with Presstropic">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
   <span>Chat on WhatsApp</span>
 </a>
-<script src="/assets/js/site.js?v=6"></script>
+</aside>
+<script src="/assets/js/site.js?v=7" defer></script>
 </body>
 </html>

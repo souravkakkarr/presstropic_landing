@@ -357,7 +357,7 @@
   })();
 
   /* ── Phone field: country flag, dial code and live formatting ──────────
-     The library is about 300 KB, so it is fetched only when the form comes
+     The library (about 300 KB, and its stylesheet) is fetched only when the form comes
      within ~900px of the screen (or the field is focused), not on page load. */
   (function () {
     var input = document.getElementById('phone');
@@ -377,6 +377,13 @@
       if (started) return;
       started = true;
       if (window.intlTelInput) { setup(); return; }
+      if (!document.querySelector('link[data-iti]')) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/assets/intl-tel-input/css/intlTelInput.min.css';
+        css.setAttribute('data-iti', '');
+        document.head.appendChild(css);
+      }
       var s = document.createElement('script');
       s.src = '/assets/intl-tel-input/js/intlTelInputWithUtils.min.js';
       s.async = true;
@@ -491,5 +498,20 @@
         if (btn) { btn.disabled = false; btn.textContent = original; }
       });
     });
+  })();
+
+  /* ── Screens that wait for the page ────────────────────────────────────
+     The hero laptop's live screen is a whole page (with its own stylesheet).
+     It is given its address only after the page itself has finished
+     loading, so the text, buttons and fonts never wait for it. */
+  (function () {
+    function go() {
+      [].forEach.call(document.querySelectorAll('iframe[data-src]'), function (f) {
+        f.src = f.getAttribute('data-src');
+        f.removeAttribute('data-src');
+      });
+    }
+    if (document.readyState === 'complete') setTimeout(go, 0);
+    else window.addEventListener('load', function () { setTimeout(go, 0); });
   })();
 })();

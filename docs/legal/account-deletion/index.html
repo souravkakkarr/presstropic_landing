@@ -39,10 +39,10 @@
 <link rel="stylesheet" href="/assets/intl-tel-input/css/intlTelInput.min.css">
 <style>
   :root{
-    --ink:#141414; --ink-2:#464646; --ink-3:#7a7a7a;
+    --ink:#141414; --ink-2:#464646; --ink-3:#6b6b6b;
     --paper:#fbfaf7; --paper-2:#f4f1ea; --white:#fff;
     --line:rgba(20,20,20,.11); --line-2:rgba(20,20,20,.19);
-    --gold:#c9a200; --gold-deep:#9a7400; --gold-bright:#f5c518;
+    --gold:#c9a200; --gold-deep:#876600; --gold-bright:#f5c518;
     --black:#0d0d0d;
     --r:12px; --maxw:1160px;
   }
@@ -243,7 +243,7 @@
   .foot img{height:26px}
   .foot-links{display:flex;gap:24px;font-size:14px;flex-wrap:wrap}
   .foot-links a:hover{color:var(--gold-bright)}
-  .foot-copy{font-size:12.5px;color:rgba(255,255,255,.42);margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .foot-copy{font-size:12.5px;color:rgba(255,255,255,.56);margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .foot-grid{display:grid;grid-template-columns:1.6fr 1fr .9fr 1.2fr;gap:34px;align-items:start}
   @media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;gap:28px}}
   @media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
@@ -253,7 +253,7 @@
   /* opens-in-a-new-tab marker — same weight as the link text it follows */
   .foot-col a .ext{display:inline-block;vertical-align:-1px;margin-left:6px;opacity:.65}
   .foot-col a:hover .ext{opacity:1}
-  .foot-col .ct-sub{font-size:11.5px;color:rgba(255,255,255,.4);letter-spacing:.02em}
+  .foot-col .ct-sub{font-size:11.5px;color:rgba(255,255,255,.56);letter-spacing:.02em}
   .foot-brand img{height:36px;margin-bottom:14px}
   .foot-brand p{font-size:13.5px;color:rgba(255,255,255,.55);max-width:290px;line-height:1.6}
   .foot-social{display:flex;gap:11px;margin-top:18px;flex-wrap:wrap}
@@ -354,6 +354,7 @@
   .legal p{margin:9px 0}
   .legal ul{margin:9px 0 9px 20px}
   .legal li{margin:5px 0}
+  .legal-body p a,.legal-body li a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
   /* Two-column legal layout: sticky "On this page" index on the left that
      stays in view while reading and highlights the section on screen. */
   .legal-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:56px;align-items:start;margin-top:30px}
@@ -396,6 +397,8 @@
   .crumbs a{color:inherit;text-decoration:none}
   .crumbs a:hover{text-decoration:underline}
   .crumbs span{margin:0 8px;opacity:.5}
+  .skip{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;transition:transform .15s}
+  .skip:focus{transform:translateY(72px)}
 </style>
 <!-- Structured data. When you have a registered address, add an "address" block
      (PostalAddress) to the Organization below and to the hidden footer address. -->
@@ -416,9 +419,9 @@
     transition:opacity .35s ease}
   .pt-skel.out{opacity:0;pointer-events:none}
   .pt-skel .sk{background:#ece7dc;border-radius:8px;position:relative;overflow:hidden}
-  .pt-skel .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:ptSk 1.25s ease-in-out infinite}
-  @keyframes ptSk{to{transform:translateX(100%)}}
+  .pt-skel .sk::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;transform:translateX(-100%);
+    background:rgba(255,255,255,.5);animation:ptSk 1.25s ease-in-out infinite}
+  @keyframes ptSk{to{transform:translateX(250%)}}
   @media(prefers-reduced-motion:reduce){.pt-skel .sk::after{animation:none}}
   .pt-skel .sk-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
   .pt-skel .sk-head{height:70px;border-bottom:1px solid rgba(20,20,20,.08);background:rgba(251,250,247,.9)}
@@ -458,6 +461,7 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="pt-skel" id="ptSkel" aria-hidden="true">
   <div class="sk-head"><div class="sk-wrap sk-nav">
     <div class="sk" style="width:150px;height:26px"></div>
@@ -477,16 +481,18 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="/assets/presstropic_solutions_light.svg" alt="Presstropic Solutions"></a>
-    <nav class="nav-links">
-      <a class="navlink" href="/#products">Modules</a>
-      <a class="navlink" href="/#faq">FAQ</a>
-      <a class="navlink" href="/#contact">Contact</a>
+    <a class="brand" href="/" aria-label="Presstropic Solutions home"><img src="/assets/presstropic_solutions_light.svg" alt="Presstropic Solutions"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="navlink" href="/erp/">ERP</a>
+      <a class="navlink" href="/shopfloor/">ShopFloor</a>
+      <a class="navlink" href="/crm/">CRM</a>
+      <a class="navlink" href="/docs/">Docs</a>
       <a class="btn btn-ghost" href="https://erp.presstropic.com" target="_blank" rel="noopener">Sign In</a>
       <a class="btn btn-gold" href="/#inquiry">Request a demo</a>
     </nav>
   </div>
 </header>
+<main id="main">
 
 <section class="legal">
   <div class="wrap">
@@ -572,6 +578,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -594,10 +601,10 @@
       <div class="foot-col">
         <h4>Explore</h4>
         <div class="foot-links" style="flex-direction:column;gap:0">
-          <a href="/#problem">The problem</a>
-          <a href="/#products">Modules</a>
-          <a href="/#why">Why Presstropic</a>
-          <a href="/#platform">How it works</a>
+          <a href="/erp/">Presstropic ERP</a>
+          <a href="/shopfloor/">ShopFloor app</a>
+          <a href="/crm/">Presstropic CRM</a>
+          <a href="/#platform">The platform</a>
           <a href="/#faq">FAQ</a>
           <a href="/#inquiry">Request a demo</a>
           <a href="https://erp.presstropic.com" target="_blank" rel="noopener">Sign in</a>
