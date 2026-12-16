@@ -45,11 +45,13 @@ site.css / site.js must bump its `?v=`.
    Google Firebase Cloud Messaging for the ERP app's push, Brevo for account e-mails and enquiries). Check the app code before writing a claim.
    When it changes, update "Last updated" and keep the numbered sections, the table of contents and
    every "see section N" reference in step.
-   **Consent version:** the enquiry forms (home, erp/, crm/, shopfloor/) send a hidden
-   `consent_version` equal to the later "Last updated" date of the Terms and the Privacy Policy
-   (YYYY-MM-DD). Whenever either legal page changes, bump it on all four pages AND ask the owner to
-   set the same date as `CONSENT_VERSION` in the inquiry service's `.env` on the server (that value
-   is what goes into the enquiry e-mail and the database), then restart `presstropic-inquiry`.
+   **Legal version (automatic from Dec 2026):** Terms and Privacy each carry
+   `<meta name="legal-version" content="YYYY-MM-DD">` and `Last updated: <time datetime="YYYY-MM-DD">`.
+   When a legal page changes, update both on that page and the hidden `consent_version` in the four
+   enquiry forms (home, erp/, crm/, shopfloor/) to the later of the two dates.
+   `deploy/check_legal_versions.py` (also run by GitHub Actions on every PR) fails if any of them
+   disagree. The inquiry service on the server reads the two meta tags from the site folder itself,
+   so what goes into the enquiry e-mail and the database follows the live pages with no `.env` change.
 3. **Hidden placeholders only.** Details not decided yet (the registered business name, address)
    go in as HTML comments or `style="display:none"` blocks, never as visible "[ADDRESS]" text. The
    footer's address block is one: fill it and remove `display:none` once the details are final.
