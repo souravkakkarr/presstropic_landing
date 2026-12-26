@@ -21,8 +21,11 @@ inline. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
 Served by nginx on the owner's DigitalOcean server, behind Cloudflare
 (`deploy/nginx-landing-snippet.conf`: `/assets/` is noindex; `/deploy/` and `.md`, `.py`, `.sh`,
 `.env`, `.conf`, `.yml` files and every dot-folder such as `.git/` return 404, so this file is never
-public; `error_page 404 /404.html`). A change to that snippet must be pasted into the server's nginx
-config by hand, then `sudo nginx -t` and `sudo systemctl reload nginx`.
+public; `error_page 404 /404.html`). The server's nginx config
+(`/etc/nginx/sites-enabled/presstropic-landing`, backup `/etc/nginx/presstropic-landing.bak-2026-12-16`)
+holds only the `/submit` proxy, the Certbot SSL lines and
+`include /var/www/presstropic-landing/deploy/nginx-landing-snippet.conf;` (since 16 Dec 2026), so a
+snippet change needs only `git pull`, then `sudo nginx -t && sudo systemctl reload nginx`.
 After a change is merged on GitHub: `git pull` in the site folder on the server, then purge the
 Cloudflare cache. No other step. Cache headers and gzip live in the nginx snippet (Dec 2026): pages
 are revalidated on every visit, `/assets/` is kept for a week, fonts for a year, so any change to
