@@ -10,7 +10,7 @@
 <meta name="author" content="Presstropic Solutions">
 <!-- legal-version: the date in "Last updated" (YYYY-MM-DD). The inquiry service reads it to record which
      version a visitor accepted; deploy/check_legal_versions.py keeps it in step. Change both together. -->
-<meta name="legal-version" content="2026-12-15">
+<meta name="legal-version" content="2026-12-26">
 <meta name="theme-color" content="#0d0d0d">
 <meta name="keywords" content="printing press ERP, printing press software, print job management, job card software, plate management, paper stock register, dispatch challan software, printing MIS, print workflow software, press management system, Presstropic">
 
@@ -504,7 +504,7 @@
     <p class="lede">Presstropic is used to run a printing press. That means we hold your production
       records and, through them, information about your customers. This page sets out plainly what we
       collect, why, how long we keep it, and what you can ask us to do with it.</p>
-    <p class="updated">Last updated: <time datetime="2026-12-15">15 December 2026</time> &middot; Applies to presstropic.com, erp.presstropic.com (formerly app.presstropic.com) and the Presstropic ERP and ShopFloor Android apps</p>
+    <p class="updated">Last updated: <time datetime="2026-12-26">26 December 2026</time> &middot; Applies to presstropic.com, erp.presstropic.com (formerly app.presstropic.com) and the Presstropic ERP and ShopFloor Android apps</p>
 
     <div class="legal-layout">
     <aside class="toc" aria-label="On this page">
@@ -569,8 +569,8 @@
     <table class="data-table">
       <thead><tr><th>What</th><th>Why</th><th>How long</th></tr></thead>
       <tbody>
-        <tr><td><strong>Signed-in devices</strong>: network (IP) address, browser and operating system,
-          the device name you gave it, which user last signed in from it, first-seen and last-seen
+        <tr><td><strong>Signed-in devices</strong>: network (IP) address, browser and operating system
+          (for our Android apps: the Android version and the make and model of the phone or tablet), the device name you gave it, which user last signed in from it, first-seen and last-seen
           times, and whether it has been signed out or blocked.</td>
           <td>Lets your owner see every device signed in to the company, sign one out, or block it.</td>
           <td>While your company account is active, unless your owner removes the device sooner.</td></tr>
@@ -584,8 +584,8 @@
           <td>To investigate suspicious access and keep the service secure.</td>
           <td>Kept in the server's system log, which is rotated automatically.</td></tr>
         <tr><td><strong>New-device alerts</strong>: when your company signs in from a device it has not
-          used before, your owner receives an in-app notification with the device type, network address
-          and time.</td>
+          used before, your owner receives an in-app notification with the device type (for our Android apps, its make and model),
+          network address and time.</td>
           <td>So an unexpected sign-in is noticed quickly.</td>
           <td>Until the owner clears the notification.</td></tr>
         <tr><td><strong>Two-step verification</strong>: your authenticator secret, backup codes (stored
@@ -613,6 +613,21 @@
           of signed-in devices (section 3).</td>
           <td>On the device until you sign out or leave the company. On our server as set out in
           section 3.</td></tr>
+        <tr><td><strong>Device details</strong>: the make and model of the phone or tablet (for example
+          “Samsung SM-T225”), its Android version and the version of our app. The app sends them each time it
+          contacts our server. It does not read the serial number, IMEI, phone number or any account on the
+          device.</td>
+          <td>So your owner can tell the signed-in devices apart, sign out the right one, and notice one that
+          does not belong to your press.</td>
+          <td>On our server as part of the signed-in device's entry, as set out in section 3.</td></tr>
+        <tr><td><strong>Saved passwords</strong>, only if you choose: after you sign in, the app can offer to save
+          that sign-in to the password manager you use on the device, such as Google Password Manager, and offer
+          it again at the next sign-in. Passwords you saved for our website in the same account may be offered
+          too.</td>
+          <td>So you do not have to type your password each time. Android asks you before anything is saved or
+          filled in.</td>
+          <td>In your own password manager account, under its provider's terms, until you delete it there. The
+          app does not keep your password on the device.</td></tr>
         <tr><td><strong>Push notifications</strong> (ERP app only): a push token from Google's Firebase
           Cloud Messaging, linked to the user signed in on that phone. Firebase also creates an installation
           identifier for this. A notification carries a short title and message about your records, such
@@ -689,6 +704,9 @@
       images — is served by us through DigitalOcean and Cloudflare. No other company, font service, advertising
       network or analytics service sees your visit. If we add another provider, such as for WhatsApp
       notifications, we will list it here before we start using it.</p>
+    <p>If you save a password to Google Password Manager or another password manager, on a phone or in your
+      browser, that provider stores it for you under its own privacy policy. We do not receive anything
+      from it except the sign-in you choose to use.</p>
     <p>If you install one of our apps from Google Play, Google handles that download under its own
       privacy policy.</p>
     <p>We may disclose data where the law requires it. If we ever receive such a demand and are
