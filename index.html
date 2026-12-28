@@ -33,10 +33,6 @@
 <meta name="twitter:title" content="Presstropic — The complete platform for printing presses">
 <meta name="twitter:description" content="Presstropic is the complete platform for printing presses: an ERP for the office, a ShopFloor tablet app for the production floor and a CRM for customer orders — all on one database.">
 <meta name="twitter:image" content="https://presstropic.com/assets/og-image.png?v=4">
-
-<link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/inter.css">
-<link rel="stylesheet" href="/assets/css/home.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -155,6 +151,9 @@
  ]
 }
 </script>
+<link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/inter.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=14">
 <script>
 /* before the first paint: the visitor's saved theme (light unless they chose dark) */
 (function(){
@@ -166,21 +165,16 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div id="top-edge" aria-hidden="true"></div>
+<!-- The header links only to pages of their own (owner, 28 Dec 2026); sections of a page are not listed here. -->
 <header>
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Presstropic Solutions home"><img class="on-light" src="/assets/presstropic_solutions_light.svg" alt="Presstropic Solutions" width="157" height="36"><img class="on-dark" src="/assets/presstropic_solutions_dark.svg" alt="Presstropic Solutions" width="157" height="36" loading="lazy"></a>
     <nav class="nav-links" aria-label="Main">
-      <div class="nav-dd">
-        <button type="button" class="navlink" aria-expanded="false" aria-haspopup="true">Products <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="dd-panel" role="menu">
-          <a class="dd-item" href="/erp/"><img src="/assets/products/erp_icon.svg" alt=""><span><b>Presstropic ERP <span class="tag">Live</span></b><small>Paper, plates, job cards, store and dispatch for the office.</small></span></a>
-          <a class="dd-item" href="/shopfloor/"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor <span class="tag">Android</span></b><small>The tablet app operators use to run the day's work, online or offline.</small></span></a>
-          <a class="dd-item" href="/crm/"><img src="/assets/products/crm_icon.svg" alt=""><span><b>Presstropic CRM <span class="tag">Coming soon</span></b><small>Branded order forms that turn customer orders into jobs.</small></span></a>
-        </div>
-      </div>
-      <a class="navlink" href="/#platform">How it works</a>
-      <a class="navlink" href="#faq">FAQ</a>
-      <a class="navlink" href="#contact">Contact</a>
+      <a class="navlink" href="/erp/">ERP</a>
+      <a class="navlink" href="/shopfloor/">ShopFloor</a>
+      <a class="navlink" href="/crm/">CRM</a>
+      <a class="navlink" href="/docs/">Docs</a>
+      <a class="navlink" href="/contact/">Contact</a>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4a8.300 8.300 0 1 0 10.200 10.200z"/></svg><svg class="sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.200M12 19v2.200M2.800 12H5M19 12h2.200M5.500 5.500l1.500 1.500M17 17l1.500 1.500M5.500 18.500l1.500-1.500M17 7l1.500-1.500"/></svg></button>
       <div class="nav-dd">
         <button type="button" class="si" aria-expanded="false" aria-haspopup="true">Sign in <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -189,7 +183,7 @@
           <a class="dd-item" href="https://shopfloor.presstropic.com" target="_blank" rel="noopener"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor</b><small>shopfloor.presstropic.com</small></span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <a class="btn btn-gold" href="#inquiry">Request a demo</a>
+      <a class="btn btn-gold" href="/contact/#inquiry">Request a demo</a>
       <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mSheet"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </nav>
   </div>
@@ -199,14 +193,13 @@
           <a class="dd-item" href="/erp/"><img src="/assets/products/erp_icon.svg" alt=""><span><b>Presstropic ERP <span class="tag">Live</span></b><small>Paper, plates, job cards, store and dispatch for the office.</small></span></a>
           <a class="dd-item" href="/shopfloor/"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor <span class="tag">Android</span></b><small>The tablet app operators use to run the day's work, online or offline.</small></span></a>
           <a class="dd-item" href="/crm/"><img src="/assets/products/crm_icon.svg" alt=""><span><b>Presstropic CRM <span class="tag">Coming soon</span></b><small>Branded order forms that turn customer orders into jobs.</small></span></a>
-  <h5>Explore</h5>
-  <a class="m-link" href="/#platform">How it works</a>
-  <a class="m-link" href="#faq">FAQ</a>
-  <a class="m-link" href="#contact">Contact</a>
+  <h5>More</h5>
+  <a class="m-link" href="/docs/">Docs</a>
+  <a class="m-link" href="/contact/">Contact</a>
   <h5>Sign in</h5>
           <a class="dd-item" href="https://erp.presstropic.com" target="_blank" rel="noopener"><img src="/assets/products/erp_icon.svg" alt=""><span><b>Presstropic ERP</b><small>erp.presstropic.com</small></span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
           <a class="dd-item" href="https://shopfloor.presstropic.com" target="_blank" rel="noopener"><img src="/assets/products/floor_icon.svg" alt=""><span><b>ShopFloor</b><small>shopfloor.presstropic.com</small></span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-  <a class="btn btn-gold" href="#inquiry">Request a demo</a>
+  <a class="btn btn-gold" href="/contact/#inquiry">Request a demo</a>
 </div>
 
 <main id="main">
@@ -448,7 +441,6 @@
 </section>
 
 </main>
-
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -474,8 +466,9 @@
           <a href="/shopfloor/">ShopFloor app</a>
           <a href="/crm/">Presstropic CRM</a>
           <a href="/#platform">The platform</a>
-          <a href="#faq">FAQ</a>
-          <a href="#inquiry">Request a demo</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/contact/">Contact</a>
+          <a href="/contact/#inquiry">Request a demo</a>
           <a href="https://erp.presstropic.com" target="_blank" rel="noopener">Sign in</a>
         </div>
       </div>
@@ -514,7 +507,6 @@
     </div>
   </div>
 </footer>
-
 <div class="ov-backdrop" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
   <div class="ov-card">
     <button type="button" class="ov-close-x" id="ovClose" aria-label="Close">×</button>
@@ -540,7 +532,6 @@
   <span>Chat on WhatsApp</span>
 </a>
 </aside>
-<script src="/assets/js/site.js?v=7" defer></script>
-<script src="/assets/js/home.js?v=1" defer></script>
+<script src="/assets/js/site.js?v=8" defer></script>
 </body>
 </html>
