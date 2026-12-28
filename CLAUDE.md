@@ -15,7 +15,10 @@ per step). Voices: Kokoro `am_fenrir` (English, male) and `hf_alpha` (Hinglish, 
 built by a script outside this repo; the captions (English + Hinglish) are inside each page, so no
 .vtt files are needed. Re-record a guide when the screen it shows changes. Shared styles and script:
 `assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles
-inline. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
+inline. **The home page (redesign, 28 Dec 2026) loads `assets/css/home.css` instead of `site.css`,
+plus `site.js` (menus, FAQ, reveal, form) and `assets/js/home.js` (theme switch, offline example).**
+Its pictures are in `assets/home/`, one `_light.webp` and one `_dark.webp` of each; only the shown
+theme is downloaded. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
 
 ## Deploy
 Served by nginx on the owner's DigitalOcean server, behind Cloudflare
@@ -63,13 +66,22 @@ site.css / site.js must bump its `?v=`.
 4. Footer Legal links on every page: Privacy Policy, T&C of Services, Docs. Account deletion lives
    in Docs → Legal (Google Play gets `https://presstropic.com/docs/legal/account-deletion/`).
 5. Demo data only in screenshots, videos and mockups (e.g. "ACME PACKAGING"), never real customers.
-6. Device visuals are HTML copies of the real screens, filled with demo data: the home hero
-   `.stage` (laptop = `assets/mockup/live_floor.html`, tablet = ShopFloor, phone = ERP app home)
-   and the ERP page `#android` (ERP app Alerts). Colours and labels come from the apps
+6. Device visuals show the real screens with demo data. Home page: the laptop, tablet and phones are
+   3D renders (Blender, script outside this repo) in `assets/home/devices|tablet|phones_*.webp`, and
+   the job card, paper stock and dispatch pictures are captures of the web ERP. When a screen changes,
+   capture and render again in **both themes** and bump the `?v=` on those pictures. The ERP page
+   `#android` (ERP app Alerts) is still an HTML copy. Colours and labels come from the apps
    (`Theme.kt`, the screens' captions). When an app's look or wording changes, update them too.
    Screens are scaled by `.fit-box` in `site.js`; bump `?v=` on site.css / site.js when they change.
 7. Motion stays light: animate only transform and opacity, never read a size after a write in a
    loop, and respect `prefers-reduced-motion` (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47).
+
+8. Home page themes: **light is the default**; the header switch saves the choice in the browser
+   (`localStorage` `pt-theme`) and a small script in `<head>` applies it before the first paint. Every
+   colour is a variable at the top of `home.css`, so add new colours there for both themes. The page
+   follows one demo job (Premium tea box 250 g, JOB-00731, ACME PACKAGING, 3,500 sheets): keep its
+   name, number and quantity the same in every picture and text. Demo requests are a plain button
+   (owner's decision: no swipe bar), and the WhatsApp button always stays.
 
 ## Contacts used on the site
 sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
@@ -80,6 +92,7 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
-2. Product visuals in laptop / tablet / phone frames: home hero and ERP Android section done.
-3. Light motion: done (live tablet counter, platform line, hero parallax; site.js "Light motion").
+2. Product visuals in laptop / tablet / phone frames: home page (3D renders) and ERP Android section done.
+3. Light motion: done (home: "connected." comes into register, sections rise in once).
 4. Short screen recordings of the real apps (demo company), once the owner records them.
+5. The new look and the theme switch on the product, docs and 404 pages: not started (home page only).
