@@ -5,7 +5,7 @@ Language on the site, in code and in comments: English only (chat can be Hinglis
 
 ## What this is
 A static site: plain HTML, CSS and JS, no build step. Pages: `index.html` (home), `erp/`,
-`shopfloor/`, `crm/`, `404.html`, and the docs under `docs/`: `docs/` (hub), `docs/legal/` with
+`shopfloor/`, `crm/`, `contact/`, `404.html`, and the docs under `docs/`: `docs/` (hub), `docs/legal/` with
 `privacy/`, `terms/` and `account-deletion/` (moved from `/privacy.html`, `/terms.html`,
 `/delete-account.html` in Dec 2026; those three old files are now tiny forwarding pages, and nginx
 sends a 301 before them). Pages under `docs/` and `404.html` use absolute links only.
@@ -13,12 +13,12 @@ ERP training guides live in `docs/erp/<slug>/` with their media in `assets/docs/
 `<slug>.en.mp4` and `<slug>.hi.mp4`, same picture with an English or Hinglish AI voice-over; one JPG
 per step). Voices: Kokoro `am_fenrir` (English, male) and `hf_alpha` (Hinglish, female). They are recorded on the real ERP running a demo company (ACME PACKAGING) and
 built by a script outside this repo; the captions (English + Hinglish) are inside each page, so no
-.vtt files are needed. Re-record a guide when the screen it shows changes. Shared styles and script:
-`assets/css/site.css`, `assets/js/site.js` (product pages). The legal pages carry their own styles
-inline. **The home page (redesign, 28 Dec 2026) loads `assets/css/home.css` instead of `site.css`,
-plus `site.js` (menus, FAQ, reveal, form) and `assets/js/home.js` (theme switch, offline example).**
-Its pictures are in `assets/home/`, one `_light.webp` and one `_dark.webp` of each; only the shown
-theme is downloaded. `assets/mockup/` holds HTML copies of ERP screens used as illustrations.
+.vtt files are needed. Re-record a guide when the screen it shows changes. Every page uses one stylesheet,
+`assets/css/site.css`, and one script, `assets/js/site.js` (theme, menus, ERP module list, offline
+example, FAQ, legal index, form); a guide page also has its own small video script inline. Header,
+footer, form and WhatsApp button are the same HTML in every page: change them in all pages together.
+Pictures are in `assets/home/`, `assets/erp/` and `assets/shopfloor/`, one `_light.webp` and one
+`_dark.webp` of each; only the shown theme is downloaded.
 
 ## Deploy
 Served by nginx on the owner's DigitalOcean server, behind Cloudflare
@@ -53,8 +53,8 @@ site.css / site.js must bump its `?v=`.
    every "see section N" reference in step.
    **Legal version (automatic from Dec 2026):** Terms and Privacy each carry
    `<meta name="legal-version" content="YYYY-MM-DD">` and `Last updated: <time datetime="YYYY-MM-DD">`.
-   When a legal page changes, update both on that page and the hidden `consent_version` in the four
-   enquiry forms (home, erp/, crm/, shopfloor/) to the later of the two dates.
+   When a legal page changes, update both on that page and the hidden `consent_version` in the five
+   enquiry forms (home, erp/, crm/, shopfloor/, contact/) to the later of the two dates.
    `deploy/check_legal_versions.py` (also run by GitHub Actions on every PR) fails if any of them
    disagree. The inquiry service on the server reads the two meta tags from the site folder itself,
    so what goes into the enquiry e-mail and the database follows the live pages with no `.env` change.
@@ -66,22 +66,23 @@ site.css / site.js must bump its `?v=`.
 4. Footer Legal links on every page: Privacy Policy, T&C of Services, Docs. Account deletion lives
    in Docs → Legal (Google Play gets `https://presstropic.com/docs/legal/account-deletion/`).
 5. Demo data only in screenshots, videos and mockups (e.g. "ACME PACKAGING"), never real customers.
-6. Device visuals show the real screens with demo data. Home page: the laptop, tablet and phones are
-   3D renders (Blender, script outside this repo) in `assets/home/devices|tablet|phones_*.webp`, and
-   the job card, paper stock and dispatch pictures are captures of the web ERP. When a screen changes,
-   capture and render again in **both themes** and bump the `?v=` on those pictures. The ERP page
-   `#android` (ERP app Alerts) is still an HTML copy. Colours and labels come from the apps
-   (`Theme.kt`, the screens' captions). When an app's look or wording changes, update them too.
-   Screens are scaled by `.fit-box` in `site.js`; bump `?v=` on site.css / site.js when they change.
+6. Pictures show the real screens with demo data. Laptops, tablets and phones are 3D renders (Blender,
+   script outside this repo): `assets/home/devices|tablet|phones`, `assets/erp/laptop`,
+   `assets/shopfloor/floor|pin`. The other pictures are captures of the web ERP. When a screen changes,
+   capture and render again in **both themes** and bump the `?v=` on that picture. The guides under
+   `docs/erp/` still show the ERP's look from before 28 Dec 2026 and need recording again.
 7. Motion stays light: animate only transform and opacity, never read a size after a write in a
    loop, and respect `prefers-reduced-motion` (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47).
 
-8. Home page themes: **light is the default**; the header switch saves the choice in the browser
+8. Themes: **light is the default** on every page; the header switch saves the choice in the browser
    (`localStorage` `pt-theme`) and a small script in `<head>` applies it before the first paint. Every
-   colour is a variable at the top of `home.css`, so add new colours there for both themes. The page
+   colour is a variable at the top of `site.css`, so add new colours there for both themes. The home page
    follows one demo job (Premium tea box 250 g, JOB-00731, ACME PACKAGING, 3,500 sheets): keep its
    name, number and quantity the same in every picture and text. Demo requests are a plain button
    (owner's decision: no swipe bar), and the WhatsApp button always stays.
+9. **The header links only to pages of their own** (owner, 28 Dec 2026): ERP, ShopFloor, CRM, Docs,
+   Contact, then the theme switch, Sign in and Request a demo (`/contact/#inquiry`). Sections of a page
+   (FAQ, how it works) are linked from the footer, never from the header.
 
 ## Contacts used on the site
 sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
@@ -95,4 +96,5 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 2. Product visuals in laptop / tablet / phone frames: home page (3D renders) and ERP Android section done.
 3. Light motion: done (home: "connected." comes into register, sections rise in once).
 4. Short screen recordings of the real apps (demo company), once the owner records them.
-5. The new look and the theme switch on the product, docs and 404 pages: not started (home page only).
+5. The new look and the theme switch on every page, and the contact page: done (28 Dec 2026).
+6. Record the four ERP guides again in the ERP's new look: not started.

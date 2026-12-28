@@ -1,9 +1,32 @@
 /* Presstropic website: shared behaviour for every page.
-   Navigation menus, reveal-on-scroll, smooth in-page links, the ERP module
-   slider, screen previews, the FAQ accordion and the inquiry form. */
+   Theme, menus, reveal-on-scroll, smooth in-page links, the ERP's module
+   list, the offline example, the FAQ, the legal pages' index and the form. */
 
 (function () {
   'use strict';
+
+  /* ── Theme ─────────────────────────────────────────────────────────────
+     Light is the default; a visitor's own choice is remembered on their device. */
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    var bar = document.querySelector('meta[name="theme-color"]');
+    function show(dark) {
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      if (bar) bar.content = dark ? '#0d0d0d' : '#fbfaf7';
+      if (btn) { btn.title = dark ? 'Switch to light theme' : 'Switch to dark theme'; btn.setAttribute('aria-label', btn.title); }
+    }
+    show(root.getAttribute('data-theme') === 'dark');
+    if (btn) btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'dark';
+      show(dark);
+      try { localStorage.setItem('pt-theme', dark ? 'dark' : 'light'); } catch (e) { /* private window: this visit only */ }
+    });
+    /* a hairline under the header once the page has moved */
+    var head = document.querySelector('header'), edge = document.getElementById('top-edge');
+    if (head && edge && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { head.classList.toggle('stuck', !es[0].isIntersecting); }).observe(edge);
+    }
+  })();
 
   /* ── Scroll position ───────────────────────────────────────────────────
      A refresh always lands at the top. A visit that arrives with a #section
@@ -42,13 +65,14 @@
   menus.forEach(function (m) {
     var btn = m.querySelector(':scope > button');
     var hoverTimer = null;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     function open() { closeAll(m); m.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
     function close() { m.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (m.classList.contains('open')) close(); else open();
+      /* the mouse has already opened it by hovering, so its click never closes it */
+      if (m.classList.contains('open') && !(fine && e.detail)) close(); else open();
     });
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (fine) {
       m.addEventListener('mouseenter', function () { clearTimeout(hoverTimer); open(); });
       m.addEventListener('mouseleave', function () { hoverTimer = setTimeout(close, 160); });
@@ -111,199 +135,6 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ── Screen previews ───────────────────────────────────────────────────
-     Each preview is the real screen rendered at a fixed desktop width and
-     scaled down to the space it has, so it stays crisp and nothing is cut off.
-     Paired screens share one frame height; the module screens all share the
-     tallest height so the page never jumps as the slider moves. */
-  (function () {
-    if (!document.querySelector('.mock-frame')) return;
-    function fitFrame(frame) {
-      var wrap = frame.parentElement;
-      if (!wrap) return 0;
-      var W = parseInt(frame.dataset.w || 1000, 10);
-      var H = parseInt(frame.dataset.h || 600, 10);
-      frame.style.width = W + 'px';
-      frame.style.height = H + 'px';
-      var s = Math.min(1, wrap.clientWidth / W);
-      frame.style.transform = 'scale(' + s + ')';
-      return H * s;
-    }
-    function scaleMock() {
-      var modFrames = [].slice.call(document.querySelectorAll('#modShots .mock-frame'));
-      var modShared = Math.max.apply(null, modFrames.map(fitFrame).concat(0));
-      document.querySelectorAll('.shots.two').forEach(function (group) {
-        var frames = [].slice.call(group.querySelectorAll('.mock-frame'));
-        var heights = frames.map(fitFrame);
-        var shared = group.classList.contains('mod-pair') ? modShared : Math.max.apply(null, heights.concat(0));
-        frames.forEach(function (frame, i) {
-          frame.parentElement.style.height = shared + 'px';
-          frame.style.top = ((shared - heights[i]) / 2) + 'px';
-        });
-      });
-      document.querySelectorAll('.mock-frame').forEach(function (frame) {
-        if (frame.closest('.shots.two')) return;
-        var h = fitFrame(frame);
-        frame.style.top = '0';
-        frame.parentElement.style.height = h + 'px';
-      });
-    }
-    window.addEventListener('load', scaleMock);
-    window.addEventListener('resize', scaleMock);
-    scaleMock();
-  })();
-
-  /* ── Device screens (.fit-box) ─────────────────────────────────────────
-     A screen is drawn at its real size (data-w x data-h) inside .fit-in and
-     scaled to the width of its box. All widths are read first, then all
-     scales written, so the browser lays out once per resize. */
-  (function () {
-    var boxes = [].slice.call(document.querySelectorAll('.fit-box'));
-    if (!boxes.length) return;
-    boxes.forEach(function (box) {
-      var W = +box.dataset.w, H = +box.dataset.h, inner = box.querySelector('.fit-in');
-      box.style.aspectRatio = W + ' / ' + H;
-      inner.style.width = W + 'px';
-      inner.style.height = H + 'px';
-    });
-    var queued = false;
-    function fit() {
-      queued = false;
-      var widths = boxes.map(function (b) { return b.clientWidth; });
-      boxes.forEach(function (b, i) {
-        b.querySelector('.fit-in').style.transform = 'scale(' + (widths[i] / +b.dataset.w) + ')';
-      });
-    }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(fit); } }
-    if (window.ResizeObserver) { var ro = new ResizeObserver(queue); boxes.forEach(function (b) { ro.observe(b); }); }
-    else window.addEventListener('resize', queue);
-    fit();
-  })();
-
-  /* ── Light motion: live tablet counter, platform line, hero parallax ────
-     Only transform and opacity change on screen (plus one number's text).
-     Nothing runs while it is off screen, and nothing at all for people who
-     asked their device for reduced motion. */
-  (function () {
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var seen = function (el, onIn, onOut, opts) {
-      if (!('IntersectionObserver' in window)) { onIn(); return; }
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) onIn(); else if (onOut) onOut(); });
-      }, opts || { threshold: 0.25 }).observe(el);
-    };
-
-    /* the platform steps: the gold line runs once when the section shows */
-    document.querySelectorAll('.pf[data-reveal-self]').forEach(function (pf) {
-      if (still) { pf.classList.add('in'); return; }
-      seen(pf, function () { pf.classList.add('in'); });
-    });
-
-    /* the tablet's "produced so far" climbs to the target, the operator taps
-       MARK COMPLETE, and it starts again */
-    var fmt = function (n) { return n.toLocaleString('en-IN'); };
-    document.querySelectorAll('.run-card[data-live]').forEach(function (card) {
-      var start = +card.dataset.done, total = +card.dataset.total;
-      var num = card.querySelector('.rc-n'), bar = card.querySelector('.rc-bar i');
-      var done = start, timer = null, step = Math.round(total / 60 / 10) * 10 || 10;
-      var paint = function () { num.textContent = fmt(done); bar.style.setProperty('--p', (done / total).toFixed(3)); };
-      paint();
-      if (still) return;
-      var tick = function () {
-        if (done >= total) {
-          card.classList.add('done');
-          timer = setTimeout(function () { card.classList.remove('done'); done = start; paint(); timer = setTimeout(tick, 900); }, 2600);
-          return;
-        }
-        done = Math.min(total, done + step); paint();
-        timer = setTimeout(tick, 380);
-      };
-      seen(card, function () { if (!timer && !document.hidden) timer = setTimeout(tick, 600); },
-               function () { clearTimeout(timer); timer = null; });
-    });
-
-    /* hero devices drift at slightly different speeds while scrolling */
-    var stage = document.querySelector('.stage');
-    if (stage && !still && window.matchMedia('(min-width: 901px)').matches) {
-      var dvs = [].slice.call(stage.querySelectorAll('.dv'));
-      var speed = { 'dv-laptop': 0, 'dv-tablet': -0.06, 'dv-phone': -0.12 };
-      var rates = dvs.map(function (d) { return speed[d.classList[1]] || 0; });
-      var on = false, queued = false;
-      var frame = function () {
-        queued = false;
-        var y = Math.min(window.scrollY, 700);                 /* read once */
-        dvs.forEach(function (d, i) { d.style.setProperty('--py', (y * rates[i]).toFixed(1) + 'px'); }); /* then write */
-      };
-      window.addEventListener('scroll', function () { if (on && !queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
-      var settle = function () {
-        if (!stage.classList.contains('in')) { setTimeout(settle, 300); return; }
-        setTimeout(function () { stage.classList.add('settled'); on = true; frame(); }, 1300);
-      };
-      settle();
-    }
-  })();
-
-  /* ── Module slider (ERP page) ──────────────────────────────────────────
-     Advances every 5s. Once someone steers with a chevron or a dot, the dwell
-     relaxes to 15s. Pauses on hover and while the tab is hidden; does not
-     animate for anyone who asked for reduced motion. */
-  (function () {
-    var root = document.getElementById('modSlider');
-    if (!root) return;
-    var slides = [].slice.call(root.querySelectorAll('.slide'));
-    var dots = [].slice.call(document.querySelectorAll('#modDots .dot'));
-    var pairs = [].slice.call(document.querySelectorAll('#modShots .mod-pair'));
-    if (slides.length < 2) return;
-    var AUTO = 5000, SLOWED = 15000;
-    var i = 0, delay = AUTO, timer = null, paused = false;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var bar = document.getElementById('modBar');
-    function runBar() {
-      if (!bar) return;
-      bar.style.transition = 'none';
-      bar.style.width = '0';
-      if (still || paused) return;
-      void bar.offsetWidth;
-      bar.style.transition = 'width ' + delay + 'ms linear';
-      bar.style.width = '100%';
-    }
-    function holdBar() {
-      if (!bar) return;
-      var w = getComputedStyle(bar).width;
-      bar.style.transition = 'none';
-      bar.style.width = w;
-    }
-    function show(n) {
-      i = (n + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
-      pairs.forEach(function (p, k) {
-        p.classList.toggle('on', k === i);
-        if (k === i) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
-      });
-    }
-    function schedule() {
-      clearTimeout(timer);
-      if (still || paused) return;
-      runBar();
-      timer = setTimeout(function () { show(i + 1); schedule(); }, delay);
-    }
-    function steer(n) { delay = SLOWED; show(n); schedule(); }
-    root.querySelector('.s-nav.prev').addEventListener('click', function () { steer(i - 1); });
-    root.querySelector('.s-nav.next').addEventListener('click', function () { steer(i + 1); });
-    dots.forEach(function (d) {
-      d.addEventListener('click', function () { steer(parseInt(d.dataset.go, 10)); });
-    });
-    root.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); holdBar(); });
-    root.addEventListener('mouseleave', function () { paused = false; schedule(); });
-    document.addEventListener('visibilitychange', function () {
-      paused = document.hidden;
-      if (paused) { clearTimeout(timer); holdBar(); } else schedule();
-    });
-    show(0);
-    schedule();
-  })();
 
   /* ── FAQ accordion ─────────────────────────────────────────────────────
      Animates <details> open and close; only one answer is open at a time. */
@@ -500,18 +331,58 @@
     });
   })();
 
-  /* ── Screens that wait for the page ────────────────────────────────────
-     The hero laptop's live screen is a whole page (with its own stylesheet).
-     It is given its address only after the page itself has finished
-     loading, so the text, buttons and fonts never wait for it. */
+  /* ── ERP modules: pick one from the list, see its screen ───────────────
+     Without the script every module is simply shown one under the other. */
   (function () {
-    function go() {
-      [].forEach.call(document.querySelectorAll('iframe[data-src]'), function (f) {
-        f.src = f.getAttribute('data-src');
-        f.removeAttribute('data-src');
+    var tabs = [].slice.call(document.querySelectorAll('.mod-tabs [role="tab"]'));
+    if (!tabs.length) return;
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i;
       });
+      if (focus) tabs[i].focus();
+      var row = tabs[i].parentElement;
+      if (row.scrollWidth > row.clientWidth) row.scrollLeft = tabs[i].offsetLeft - row.offsetLeft - 20;
     }
-    if (document.readyState === 'complete') setTimeout(go, 0);
-    else window.addEventListener('load', function () { setTimeout(go, 0); });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
+    pick(0);
+  })();
+
+  /* ── No internet: work waits on the tablet, then goes out ──────────────*/
+  (function () {
+    var cut = document.getElementById('cutNet'), log = document.getElementById('netLog');
+    if (!cut || !log) return;
+    cut.addEventListener('click', function () {
+      var off = log.classList.toggle('off');
+      cut.textContent = off ? 'Bring it back' : 'Cut the internet';
+      log.querySelector('.net').textContent = off ? 'Offline' : 'Online';
+      [].forEach.call(log.querySelectorAll('li .live'), function (s) { s.textContent = off ? 'Waiting' : 'Sent'; });
+    });
+  })();
+
+  /* ── "On this page" on the legal pages: marks the section being read ───*/
+  (function () {
+    var toc = document.querySelector('.toc');
+    if (!toc || !('IntersectionObserver' in window)) return;
+    var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var queued = false;
+    function mark() {
+      queued = false;
+      var line = window.innerHeight * 0.3, on = 0;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) on = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) on = heads.length - 1;
+      links.forEach(function (a, i) { a.classList.toggle('active', i === on); });
+    }
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    mark();
   })();
 })();

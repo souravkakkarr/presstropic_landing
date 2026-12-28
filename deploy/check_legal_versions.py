@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LEGAL = ["docs/legal/terms/index.html", "docs/legal/privacy/index.html"]
-FORMS = ["index.html", "erp/index.html", "shopfloor/index.html", "crm/index.html"]
+FORMS = ["index.html", "erp/index.html", "shopfloor/index.html", "crm/index.html", "contact/index.html"]
 
 errors = []
 dates = []
@@ -49,4 +49,4 @@ if errors:
     for e in errors:
         print("  -", e)
     sys.exit(1)
-print(f"Legal version check OK: terms/privacy latest {max(dates)}, all four forms match.")
+print(f"Legal version check OK: terms/privacy latest {max(dates)}, all five forms match.")
