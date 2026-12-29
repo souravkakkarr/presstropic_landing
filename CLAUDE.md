@@ -97,6 +97,14 @@ site.css / site.js must bump its `?v=`.
    Contact, then the theme switch, Sign in and Request a demo (`/contact/#inquiry`). Sections of a page
    (FAQ, how it works) are linked from the footer, never from the header.
 
+10. **Icons** (owner, 29 Dec 2026: no section may be plain text on empty space): every section carries icons, and they are the
+   ERP's own icons, never a stock set. They sit in one file, `assets/icons/set.svg`, used as
+   `<svg class="ico"><use href="/assets/icons/set.svg?v=N#name"/></svg>` and coloured by the text colour. Changing the file bumps
+   its `?v=` in every page. Section spacing is `--gap`: keep it tight.
+11. **"Cut the internet"** (home and ShopFloor, same HTML; script in `site.js`) plays the owner's story exactly: cut, the
+   next process runs, Submitted, Waiting; the third the same; bring it back, Connecting.., Online, then one at a time in order
+   Sending.., Sent, while the next stays Waiting. It must also hold when the visitor clicks in the middle.
+
 ## Contacts used on the site
 sales@ (sales and demos), help@ (support), info@ (general, privacy and deletion requests),
 founder@ (hidden), phones +91 99900 50560 (sales, also in the JSON-LD) / 50561 (support).

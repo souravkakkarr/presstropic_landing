@@ -329,6 +329,9 @@
     if (!wa || !form || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) { wa.classList.toggle('away', es[0].isIntersecting); })
       .observe(form);
+    /* and is only its icon beside the offline scene, so it never covers the office's list */
+    var scene = document.querySelector('.scene');
+    if (scene) new IntersectionObserver(function (es) { wa.classList.toggle('small', es[0].isIntersecting); }).observe(scene);
   })();
 
   /* ── Inquiry form ──────────────────────────────────────────────────────
@@ -508,18 +511,91 @@
 
   /* ── No internet: work waits on the tablet, then goes out ──────────────*/
   (function () {
-    var cut = document.getElementById('cutNet'), log = document.getElementById('netLog');
-    if (!cut || !log) return;
-    var net = log.querySelector('.net'), waits = [].slice.call(log.querySelectorAll('li .live')), late = [];
-    function set(chip, on, text) { chip.classList.toggle('wait', on); roll(chip, text); }
+    var cut = document.getElementById('cutNet'), log = document.getElementById('netLog'), note = document.getElementById('netNote');
+    var link = document.getElementById('netLink'), office = document.getElementById('netOffice');
+    if (!cut || !log || !link || !office || !note) return;
+    var SHEETS = 3500, online = true, sending = false, running = false, round = 0;
+    var there = office.querySelectorAll('.task');
+    var jobs = [].map.call(log.querySelectorAll('.task'), function (li, i) { return { li: li, at: li.dataset.at, name: li.querySelector('b').textContent, far: there[i], state: 'next' }; });
+    var here = log.querySelector('.net'), desk = office.querySelector('.net');
+    function chip(el, kind, text) { el.className = 'st ' + kind + (el.classList.contains('net') ? ' net' : '') + (el.classList.contains('rolls') ? ' rolls' : ''); roll(el, text); }
+    function row(li, kind, text, sheets, time) {
+      chip(li.querySelector('.st'), kind, text); li.querySelector('.q').textContent = sheets;
+      if (time !== undefined) li.querySelector('time').textContent = time;
+    }
+    function count(n) { return n.toLocaleString('en-IN'); }
+    /* every wait belongs to one round: starting over makes the old ones do nothing */
+    function wait(ms, fn) { var r = round; setTimeout(function () { if (r === round) fn(); }, ms); }
+    function has(state) { return jobs.filter(function (j) { return j.state === state; }); }
+
+    /* the tablet: one process after the other, with or without internet */
+    function work() {
+      var j = has('next')[0];
+      if (!j) { running = false; tell(); return; }
+      running = true; j.state = 'run'; tell();
+      var bar = j.li.querySelector('.bar'), took = 2400, t0 = performance.now(), r = round;
+      row(j.li, 'run', 'Running', '0 of ' + count(SHEETS) + ' sheets', '');
+      if (moves()) bar.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'none', opacity: 1, offset: .92 }, { transform: 'none', opacity: 0 }], { duration: took + 300 });
+      (function tick() {
+        if (r !== round) return;
+        var part = Math.min(1, (performance.now() - t0) / took);
+        j.li.querySelector('.q').textContent = count(Math.round(SHEETS * part / 50) * 50) + ' of ' + count(SHEETS) + ' sheets';
+        if (part < 1) { setTimeout(tick, 80); return; }
+        row(j.li, '', 'Submitted', count(SHEETS) + ' sheets', j.at);
+        wait(750, function () { j.state = 'wait'; chip(j.li.querySelector('.st'), 'wait', 'Waiting'); tell(); send(); wait(650, work); });
+      })();
+    }
+
+    /* the link: the oldest waiting work first, the next one only when that one has arrived */
+    function send() {
+      var j = has('wait')[0];
+      if (!online || sending) return;
+      if (!j) { if (!running) chip(desk, '', 'Up to date'); tell(); return; }
+      sending = true; j.state = 'send'; tell();
+      chip(j.li.querySelector('.st'), 'send', 'Sending..'); chip(desk, 'send', 'Receiving..');
+      if (moves()) {
+        var down = link.offsetHeight > link.offsetWidth, far = (down ? link.offsetHeight : link.offsetWidth) - 18, ax = 'translate' + (down ? 'Y' : 'X');
+        j.trip = link.querySelector('.pk').animate([{ transform: ax + '(0)', opacity: 1 }, { transform: ax + '(' + far + 'px)', opacity: 1 }], { duration: 650, iterations: 2, easing: 'cubic-bezier(.4,0,.3,1)' });
+      }
+      wait(1300, function () {
+        sending = false;
+        if (!online) { j.state = 'wait'; chip(j.li.querySelector('.st'), 'wait', 'Waiting'); tell(); return; }   /* cut on the way: it is sent again */
+        j.state = 'sent';
+        chip(j.li.querySelector('.st'), '', 'Sent'); row(j.far, '', 'Complete', count(SHEETS) + ' sheets', j.at);
+        wait(550, send);
+      });
+    }
+
+    function tell() {
+      var run = has('run')[0], held = has('wait').length, going = has('send')[0], text;
+      if (going && online) text = 'Sending ' + going.name.toLowerCase() + (held ? '. One more is waiting its turn.' : '.');
+      else if (!online && run) text = run.name + ' is running, with no internet.';
+      else if (!online && !run && !has('next').length) text = held + ' waiting on the tablet. Now bring it back.';
+      else if (online && !held && !run && !has('next').length) text = 'Nothing lost, nothing typed twice.';
+      else return;
+      if (note.textContent !== text) note.textContent = text;
+    }
+
     cut.addEventListener('click', function () {
-      late.forEach(clearTimeout); late = [];
-      var off = log.classList.toggle('off');
-      roll(cut, off ? 'Bring it back' : 'Cut the internet');
-      set(net, off, off ? 'Offline' : 'Online');
-      /* back online, the waiting work goes out one after the other, in its order */
-      waits.forEach(function (chip, i) {
-        late.push(setTimeout(function () { set(chip, off, off ? 'Waiting' : 'Sent'); }, moves() ? (off ? 90 * (i + 1) : 420 * (i + 1)) : 0));
+      if (online) {
+        /* all sent: start over with the two processes still to do */
+        if (!has('next').length && !has('wait').length && !has('run').length && !has('send').length) {
+          round++; running = sending = false;
+          jobs.forEach(function (j) { j.state = 'next'; row(j.li, 'idle', 'Next', count(SHEETS) + ' sheets to do', ''); row(j.far, 'idle', 'Scheduled', count(SHEETS) + ' sheets to do', ''); });
+        }
+        online = false; link.classList.remove('joining'); link.classList.add('cut');
+        has('send').forEach(function (j) { if (j.trip) j.trip.cancel(); });
+        chip(here, 'wait', 'Offline'); chip(desk, 'wait', 'No signal'); roll(cut, 'Bring it back');
+        note.textContent = 'The internet is gone.';
+        if (!running) { running = true; wait(900, work); }
+        return;
+      }
+      /* back: still offline for a moment, then connected, then the waiting work goes out */
+      cut.disabled = true; link.classList.add('joining'); chip(here, 'wait', 'Connecting..'); note.textContent = 'Connecting again..';
+      wait(1100, function () {
+        online = true; cut.disabled = false; link.classList.remove('joining', 'cut');
+        chip(here, '', 'Online'); chip(desk, '', 'Online'); roll(cut, 'Cut the internet'); note.textContent = 'Connected.';
+        wait(500, send);
       });
     });
   })();
