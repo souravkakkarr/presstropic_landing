@@ -188,13 +188,15 @@
   })();
 
   /* ── Phone field: country flag, dial code and live formatting ──────────
-     The library (about 300 KB, and its stylesheet) is fetched only when the form comes
-     within ~900px of the screen (or the field is focused), not on page load. */
+     The library (about 300 KB, and its stylesheet) is fetched only once the visitor
+     starts on the form or the phone field itself is on screen, never on page load, so
+     it does not compete with the pictures on a slow connection. */
   (function () {
     var input = document.getElementById('phone');
     if (!input) return;
     var started = false;
     function setup() {
+      var typing = document.activeElement === input;
       window.__iti = window.intlTelInput(input, {
         initialCountry: 'in',
         separateDialCode: true,
@@ -203,6 +205,8 @@
         countryOrder: ['in', 'ae', 'us', 'gb', 'np', 'bd', 'pk', 'lk', 'sg'],
         loadUtils: function () { return Promise.resolve(); }
       });
+      /* the library moves the field, which drops the cursor: give it back */
+      if (typing) input.focus();
     }
     function load() {
       if (started) return;
@@ -221,13 +225,14 @@
       s.onload = setup;
       document.head.appendChild(s);
     }
-    input.addEventListener('focus', load, { once: true });
+    (input.form || input).addEventListener('focusin', load, { once: true });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         if (es[0].isIntersecting) { io.disconnect(); load(); }
-      }, { rootMargin: '900px 0px' });
-      io.observe(input);
-    } else load();
+      });
+      if (document.readyState === 'complete') io.observe(input);
+      else window.addEventListener('load', function () { io.observe(input); });
+    }
   })();
 
   /* ── WhatsApp button steps aside while the demo form is on screen ──────*/
