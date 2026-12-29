@@ -112,6 +112,24 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 @media(max-width:560px){.hero-cta{width:100%}.hero-cta .btn{flex:1 1 100%}}
 .hero-dev{margin:clamp(12px,2svh,32px) auto 0;max-width:1560px}
 .hero-dev img{width:100%;height:auto}
+/* wide screens: the whole opening fits one screen. The headline stands in front, the press comes out
+   from behind it, and the picture takes whatever height is left (--h: the screen below the header) */
+@media(min-width:1000px) and (min-height:560px){
+  .hero{--h:clamp(480px,100svh - 80px,900px);--left:calc(max(0px,(100vw - var(--wrap))/2) + var(--pad));--text:min(31vw,400px);position:relative;height:var(--h);padding-top:clamp(8px,2.6svh,40px);overflow:clip}
+  .hero .wrap{position:relative;z-index:1;pointer-events:none}
+  .hero .wrap a,.hero .wrap p{pointer-events:auto}
+  .hero h1{font-size:clamp(76px,min(8.4vw,17svh),150px)}
+  .hero-row{display:block;width:var(--text);margin-top:clamp(18px,3.4svh,40px)}
+  .hero-row p{font-size:clamp(17px,1.35vw,21px)}
+  .hero-cta{margin-top:clamp(18px,3.2svh,36px)}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{padding:16px 21px;font-size:16px}
+  .hero-dev{position:absolute;right:max(16px,(100vw - 1720px)/2);bottom:clamp(8px,2svh,28px);margin:0;width:min(100vw - var(--left) - var(--text) - 16px,(var(--h) - 90px)*1.88,1240px);
+    -webkit-mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.36) 40%,#000);mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.36) 40%,#000)}
+}
+/* too narrow for the press to reach the headline: no fade */
+@media(max-width:1150px){.hero-dev{-webkit-mask-image:none!important;mask-image:none!important}}
+@media(min-width:1000px) and (max-width:1440px){body:has(.hero) .wa-btn{padding:8px}body:has(.hero) .wa-btn span{display:none}}
 /* "connected." is printed once: five colours pass over the word in press order, gold stays */
 .inked{display:inline-block;padding-right:.07em;margin-right:-.07em}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
@@ -347,7 +365,14 @@ html.js .mod+.mod{margin-top:0}
   @view-transition{navigation:auto}
   html:not(.to-theme) header{view-transition-name:site-header}
   ::view-transition-group(*){animation-duration:.22s}
-  html.to-theme::view-transition-old(root),html.to-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  /* the theme circle (site.js): the old page stays still, the new one sits inside a growing round box */
+  html.to-theme *,html.to-theme *::before,html.to-theme *::after{transition:none!important}
+  html.theme-in{view-transition-name:theme-in}
+  html.to-theme::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  html.to-theme::view-transition-group(theme-in){animation:none;left:calc(var(--tx) - var(--tr));top:calc(var(--ty) - var(--tr));width:calc(var(--tr)*2);height:calc(var(--tr)*2);
+    transform:scale(0);transform-origin:50% 50%;border-radius:50%;overflow:clip}
+  html.to-theme::view-transition-image-pair(theme-in){animation:none;isolation:auto}
+  html.to-theme::view-transition-new(theme-in){animation:none;mix-blend-mode:normal;left:calc(var(--tr) - var(--tx));top:calc(var(--tr) - var(--ty));width:100vw;height:auto;transform-origin:var(--tx) var(--ty)}
   .toc a{transition:background .2s,color .2s}
 }
 

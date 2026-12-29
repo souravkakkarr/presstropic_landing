@@ -82,6 +82,9 @@ site.css / site.js must bump its `?v=`.
    2026): use the helpers at the top of `site.js`: `roll()` for a label that changes its words, `pill()` for
    the highlight of a chosen button, `ready()` before showing a picture. The ERP's modules turn into each
    other (`morph()`), the theme opens as a circle from its button, and pages fade into each other.
+   The theme circle moves two finished pictures with transform only; never animate clip-path on a whole page,
+   it repaints everything on every frame. On screens from 1000 px wide the home opening fits one screen
+   (owner, 29 Dec 2026): headline in front, press behind it, checked at 1522x722 (a 1920x1080 laptop at 125%).
    The home headline's "connected." is printed once in five colours (`.inked`): no glitch effect.
 
 8. Themes: **light is the default** on every page; the header switch saves the choice in the browser

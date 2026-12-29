@@ -70,27 +70,42 @@
     }
     show(root.getAttribute('data-theme') === 'dark');
     var busy = false;
+    /* the other theme's pictures that are on screen, loaded and unpacked before they are needed */
+    function pictures(dark, most) {
+      var h = window.innerHeight;
+      return [].filter.call(document.querySelectorAll(dark ? 'main img.on-dark' : 'main img.on-light'), function (i) {
+        var box = i.closest('.shot,.dev,.hero-dev,.lead-pic,.app'), r = box && box.getBoundingClientRect();
+        return r && r.height && r.bottom > 0 && r.top < h;
+      }).map(function (i) { return ready(i, most); });
+    }
+    if (btn) ['pointerenter', 'pointerdown', 'focus'].forEach(function (n) {
+      btn.addEventListener(n, function () { if (!busy) pictures(root.getAttribute('data-theme') !== 'dark', 0); });
+    });
     if (btn) btn.addEventListener('click', function () {
       if (busy) return;
       var dark = root.getAttribute('data-theme') !== 'dark';
       if (!document.startViewTransition || !moves()) show(dark);
       else {
-        /* the new theme opens as a circle from the button, once its pictures on screen are here */
+        /* The new theme opens as a circle from the button. The circle is a round box that grows while
+           the page inside it shrinks by the same amount, so the browser only moves two ready pictures
+           and never repaints the page (an animated clip-path repainted all of it on every frame). */
         busy = true;
-        var h = window.innerHeight, wait = [].filter.call(document.querySelectorAll(dark ? 'main img.on-dark' : 'main img.on-light'), function (i) {
-          var box = i.closest('.shot,.dev,.hero-dev,.lead-pic,.app'), r = box && box.getBoundingClientRect();
-          return r && r.height && r.bottom > 0 && r.top < h;
-        }).map(function (i) { return ready(i, 700); });
-        Promise.all(wait).then(function () {
+        Promise.all(pictures(dark, 350)).then(function () {
           var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-          var far = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, h - y));
+          var far = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))) + 120;
+          root.style.setProperty('--tx', x + 'px'); root.style.setProperty('--ty', y + 'px'); root.style.setProperty('--tr', far + 'px');
           root.classList.add('to-theme');
-          var vt = document.startViewTransition(function () { show(dark); });
+          var vt = document.startViewTransition(function () { root.classList.add('theme-in'); show(dark); });
           vt.ready.then(function () {
-            root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
-              { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+            var box = [], page = [], n = 60, first = 22 / far;
+            for (var i = 0; i <= n; i++) {
+              var t = i / n, k = first + (1 - first) * (t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+              box.push({ transform: 'scale(' + k + ')' }); page.push({ transform: 'scale(' + 1 / k + ')' });
+            }
+            root.animate(box, { duration: 640, fill: 'both', pseudoElement: '::view-transition-group(theme-in)' });
+            root.animate(page, { duration: 640, fill: 'both', pseudoElement: '::view-transition-new(theme-in)' });
           }).catch(function () {});
-          vt.finished.finally(function () { root.classList.remove('to-theme'); busy = false; });
+          vt.finished.finally(function () { root.classList.remove('to-theme', 'theme-in'); busy = false; });
         });
       }
       try { localStorage.setItem('pt-theme', dark ? 'dark' : 'light'); } catch (e) { /* private window: this visit only */ }
