@@ -119,13 +119,17 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
   .hero .wrap{position:relative;z-index:1;pointer-events:none}
   .hero .wrap a,.hero .wrap p{pointer-events:auto}
   .hero h1{font-size:clamp(76px,min(8.4vw,17svh),150px)}
+  /* a soft haze in the page's own colour behind each line, so the press never fights the letters */
+  .hero h1{position:relative;z-index:0}
+  .hero h1 span{position:relative}
+  .hero h1 span::before{content:"";position:absolute;z-index:-1;inset:.1em -.12em -.04em -.1em;border-radius:.4em;background:var(--bg);opacity:.86;filter:blur(.17em)}
   .hero-row{display:block;width:var(--text);margin-top:clamp(18px,3.4svh,40px)}
   .hero-row p{font-size:clamp(17px,1.35vw,21px)}
   .hero-cta{margin-top:clamp(18px,3.2svh,36px)}
   .hero-cta{gap:10px}
   .hero-cta .btn{padding:16px 21px;font-size:16px}
   .hero-dev{position:absolute;right:max(16px,(100vw - 1720px)/2);bottom:clamp(8px,2svh,28px);margin:0;width:min(100vw - var(--left) - var(--text) - 16px,(var(--h) - 90px)*1.88,1240px);
-    -webkit-mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.36) 40%,#000);mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.36) 40%,#000)}
+    -webkit-mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.28) 40%,#000);mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.28) 40%,#000)}
 }
 /* too narrow for the press to reach the headline: no fade */
 @media(max-width:1150px){.hero-dev{-webkit-mask-image:none!important;mask-image:none!important}}
