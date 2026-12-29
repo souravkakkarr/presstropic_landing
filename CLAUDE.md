@@ -17,8 +17,12 @@ built by a script outside this repo; the captions (English + Hinglish) are insid
 `assets/css/site.css`, and one script, `assets/js/site.js` (theme, menus, ERP module list, offline
 example, FAQ, legal index, form); a guide page also has its own small video script inline. Header,
 footer, form and WhatsApp button are the same HTML in every page: change them in all pages together.
-Pictures are in `assets/home/`, `assets/erp/` and `assets/shopfloor/`, one `_light.webp` and one
-`_dark.webp` of each; only the shown theme is downloaded.
+Pictures are in `assets/home/`, `assets/erp/` and `assets/shopfloor/`, each in a light and a dark
+version. Every one is a `<picture>`: AVIF in several widths (`NAME_THEME-WIDTH.avif`; phones get 900 px,
+or 1200 px for the three opening pictures) and one `NAME_THEME.webp` for old browsers. Below-the-fold
+pictures load only when near the screen, in the shown theme only. `press-m` is the home opening picture's
+own version for phones. The phone-number library loads only once the visitor starts on the form or the
+phone field is on screen. Keep it this way: a page should stay under about 250 KB on a phone before scrolling.
 
 ## Deploy
 Served by nginx on the owner's DigitalOcean server, behind Cloudflare
@@ -66,13 +70,22 @@ site.css / site.js must bump its `?v=`.
 4. Footer Legal links on every page: Privacy Policy, T&C of Services, Docs. Account deletion lives
    in Docs → Legal (Google Play gets `https://presstropic.com/docs/legal/account-deletion/`).
 5. Demo data only in screenshots, videos and mockups (e.g. "ACME PACKAGING"), never real customers.
-6. Pictures show the real screens with demo data. Laptops, tablets and phones are 3D renders (Blender,
-   script outside this repo): `assets/home/devices|tablet|phones`, `assets/erp/laptop`,
-   `assets/shopfloor/floor|pin`. The other pictures are captures of the web ERP. When a screen changes,
+6. Pictures show the real screens with demo data. The offset press, laptops, tablets and phones are 3D
+   renders (Blender, script outside this repo): `assets/home/press|press-m|tablet|phones`,
+   `assets/erp/press-laptop`, `assets/shopfloor/press-tablet|pin`. The press is our own generic five colour
+   machine (cyan, magenta, yellow, black, gold): no maker's logo or look. The other pictures are captures of the web ERP. When a screen changes,
    capture and render again in **both themes** and bump the `?v=` on that picture. The guides under
    `docs/erp/` still show the ERP's look from before 28 Dec 2026 and need recording again.
-7. Motion stays light: animate only transform and opacity, never read a size after a write in a
-   loop, and respect `prefers-reduced-motion` (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47).
+7. Motion stays light: animate only transform, opacity and clip-path (the sliding highlight, a small box, is
+   the one exception), never read a size after a write in a loop, and respect `prefers-reduced-motion`
+   (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47). **Nothing a click changes may jump** (owner, 29 Dec
+   2026): use the helpers at the top of `site.js`: `roll()` for a label that changes its words, `pill()` for
+   the highlight of a chosen button, `ready()` before showing a picture. The ERP's modules turn into each
+   other (`morph()`), the theme opens as a circle from its button, and pages fade into each other.
+   The theme circle moves two finished pictures with transform only; never animate clip-path on a whole page,
+   it repaints everything on every frame. On screens from 1000 px wide the home opening fits one screen
+   (owner, 29 Dec 2026): headline in front, press behind it, checked at 1522x722 (a 1920x1080 laptop at 125%).
+   The home headline's "connected." is printed once in five colours (`.inked`): no glitch effect.
 
 8. Themes: **light is the default** on every page; the header switch saves the choice in the browser
    (`localStorage` `pt-theme`) and a small script in `<head>` applies it before the first paint. Every
@@ -94,7 +107,8 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
 2. Product visuals in laptop / tablet / phone frames: home page (3D renders) and ERP Android section done.
-3. Light motion: done (home: "connected." comes into register, sections rise in once).
+3. Light motion: done (home: "connected." is printed in five colours, sections rise in once; everything a click changes, 29 Dec).
 4. Short screen recordings of the real apps (demo company), once the owner records them.
 5. The new look and the theme switch on every page, and the contact page: done (28 Dec 2026).
-6. Record the four ERP guides again in the ERP's new look: not started.
+6. Five colour press on the home, ERP and ShopFloor pages, and lighter pictures: done (29 Dec 2026).
+7. Record the four ERP guides again in the ERP's new look: not started.

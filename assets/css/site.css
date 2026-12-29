@@ -23,6 +23,7 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.5;bac
   font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
+picture{display:contents}
 button,input,select,textarea{font:inherit;color:inherit}
 ul{list-style:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -80,6 +81,10 @@ html[data-theme="dark"] .brand .on-light{display:none}
 .tag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:600;line-height:1.4;background:var(--tag);color:var(--accent)}
 .icon-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--field);color:var(--ink);cursor:pointer}
 .icon-btn:hover{background:var(--line)}
+.bars path{transform-origin:12px 12px;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .16s}
+[aria-expanded="true"]>.bars path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+[aria-expanded="true"]>.bars path:nth-child(2){opacity:0;transform:scaleX(.2)}
+[aria-expanded="true"]>.bars path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .icon-btn .sun,html[data-theme="dark"] .icon-btn .moon{display:none}
 html[data-theme="dark"] .icon-btn .sun{display:block}
 .menu-btn{display:none!important}
@@ -100,20 +105,44 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 /* hero */
 .hero{padding-top:clamp(20px,4svh,64px)}
 .hero h1{font-size:clamp(52px,min(10vw,16svh),144px);line-height:.94;letter-spacing:-.055em}
-.hero h1 .reg{color:var(--big)}
+.hero h1 .inked{color:var(--big)}
 .hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 60px;margin-top:clamp(24px,3.6svh,48px)}
 .hero-row p{flex:1 1 340px;max-width:560px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--soft)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:560px){.hero-cta{width:100%}.hero-cta .btn{flex:1 1 100%}}
 .hero-dev{margin:clamp(12px,2svh,32px) auto 0;max-width:1560px}
 .hero-dev img{width:100%;height:auto}
-/* "connected." comes into register once, like a colour on the press */
-.reg{position:relative;display:inline-block}
-.reg::before,.reg::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:0;opacity:0;pointer-events:none}
-.reg::before{color:#00a0dc;animation:regC 1.5s cubic-bezier(.3,.6,.2,1) .2s both}
-.reg::after{color:#e4007c;animation:regM 1.5s cubic-bezier(.3,.6,.2,1) .2s both}
-@keyframes regC{0%,30%{opacity:.8;transform:translate(-.09em,.04em)}85%{opacity:.5;transform:none}100%{opacity:0;transform:none}}
-@keyframes regM{0%,30%{opacity:.8;transform:translate(.08em,-.03em)}85%{opacity:.5;transform:none}100%{opacity:0;transform:none}}
+/* wide screens: the whole opening fits one screen. The headline stands in front, the press comes out
+   from behind it, and the picture takes whatever height is left (--h: the screen below the header) */
+@media(min-width:1000px) and (min-height:560px){
+  .hero{--h:clamp(480px,100svh - 80px,900px);--left:calc(max(0px,(100vw - var(--wrap))/2) + var(--pad));--text:min(31vw,400px);position:relative;height:var(--h);padding-top:clamp(8px,2.6svh,40px);overflow:clip}
+  .hero .wrap{position:relative;z-index:1;pointer-events:none}
+  .hero .wrap a,.hero .wrap p{pointer-events:auto}
+  .hero h1{font-size:clamp(76px,min(8.4vw,17svh),150px)}
+  /* a soft haze in the page's own colour behind each line, so the press never fights the letters */
+  .hero h1{position:relative;z-index:0}
+  .hero h1 span{position:relative}
+  .hero h1 span::before{content:"";position:absolute;z-index:-1;inset:.1em -.12em -.04em -.1em;border-radius:.4em;background:var(--bg);opacity:.86;filter:blur(.17em)}
+  .hero-row{display:block;width:var(--text);margin-top:clamp(18px,3.4svh,40px)}
+  .hero-row p{font-size:clamp(17px,1.35vw,21px)}
+  .hero-cta{margin-top:clamp(18px,3.2svh,36px)}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{padding:16px 21px;font-size:16px}
+  .hero-dev{position:absolute;right:max(16px,(100vw - 1720px)/2);bottom:clamp(8px,2svh,28px);margin:0;width:min(100vw - var(--left) - var(--text) - 16px,(var(--h) - 90px)*1.88,1240px);
+    -webkit-mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.28) 40%,#000);mask-image:radial-gradient(ellipse 25% 34% at 7% 16%,rgba(0,0,0,.28) 40%,#000)}
+}
+/* too narrow for the press to reach the headline: no fade */
+@media(max-width:1150px){.hero-dev{-webkit-mask-image:none!important;mask-image:none!important}}
+@media(min-width:1000px) and (max-width:1440px){body:has(.hero) .wa-btn{padding:8px}body:has(.hero) .wa-btn span{display:none}}
+/* "connected." is printed once: five colours pass over the word in press order, gold stays */
+.inked{display:inline-block;padding-right:.07em;margin-right:-.07em}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  @media(prefers-reduced-motion:no-preference){
+    .inked{background:linear-gradient(100deg,var(--big) 0 37%,var(--ink) 37% 43%,#ffd400 43% 49%,#e4007c 49% 55%,#00a0dc 55% 61%,transparent 61%) 0 0/300% 100% no-repeat;
+      -webkit-background-clip:text;background-clip:text;animation:ink 1.5s cubic-bezier(.45,.1,.3,1) .25s both}
+  }
+}
+@keyframes ink{0%{background-position:100% 0;-webkit-text-fill-color:transparent}99.9%{background-position:0 0;-webkit-text-fill-color:transparent}100%{background-position:0 0;-webkit-text-fill-color:currentColor}}
 
 /* follow one job */
 .job{padding-top:var(--gap)}
@@ -163,7 +192,13 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .log time{flex:none;width:48px;color:#9aa2b0}
 .log li b{flex:1;font-weight:600;line-height:1.3}
 .st{flex:none;padding:5px 10px;border-radius:6px;background:#10301d;color:#5fd68f;font-size:14px;font-weight:600}
-.log.off .st.live{background:#3a2a0a;color:#fbbf5a}
+.log .st{min-width:82px;text-align:center;transition:background .3s,color .3s}
+.log .st.wait{background:#3a2a0a;color:#fbbf5a}
+@media(max-width:360px){.log{padding:20px}.log li{gap:10px}}
+#cutNet{min-width:190px}
+/* a label whose words roll over when they change (roll() in site.js) */
+.rolls{display:inline-grid;justify-items:center;align-items:center;overflow:clip}
+.roll{grid-area:1/1}
 
 /* owner's phone */
 .owner{display:flex;flex-wrap:wrap;align-items:center;gap:24px 60px;padding-top:var(--gap)}
@@ -317,6 +352,34 @@ html.js .mod+.mod{margin-top:0}
   .mod-tabs img{width:26px;height:26px}
 }
 
+/* the highlight that slides to the chosen button, and a module turning into the next */
+.has-pill{position:relative}
+.has-pill>button{position:relative}
+.pill{position:absolute;left:0;top:0;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--edge)}
+.g-lang .pill{border-radius:9px;background:var(--ink);box-shadow:none}
+.has-pill>button[aria-selected="true"],.g-lang.has-pill>button[aria-pressed="true"]{background:none;box-shadow:none}
+.mod-tabs button,.g-lang button{transition:color .25s}
+@media(prefers-reduced-motion:no-preference){.pill.go{transition:transform .38s cubic-bezier(.3,.7,.2,1),width .38s cubic-bezier(.3,.7,.2,1),height .38s}}
+.morph{position:relative}
+.morph .leaves{position:absolute;inset:0 0 auto}
+.morph .mod:not(.leaves){position:relative;z-index:1}
+
+/* ── moving between pages and themes ───────────────────────────────────── */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  html:not(.to-theme) header{view-transition-name:site-header}
+  ::view-transition-group(*){animation-duration:.22s}
+  /* the theme circle (site.js): the old page stays still, the new one sits inside a growing round box */
+  html.to-theme *,html.to-theme *::before,html.to-theme *::after{transition:none!important}
+  html.theme-in{view-transition-name:theme-in}
+  html.to-theme::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  html.to-theme::view-transition-group(theme-in){animation:none;left:calc(var(--tx) - var(--tr));top:calc(var(--ty) - var(--tr));width:calc(var(--tr)*2);height:calc(var(--tr)*2);
+    transform:scale(0);transform-origin:50% 50%;border-radius:50%;overflow:clip}
+  html.to-theme::view-transition-image-pair(theme-in){animation:none;isolation:auto}
+  html.to-theme::view-transition-new(theme-in){animation:none;mix-blend-mode:normal;left:calc(var(--tr) - var(--tx));top:calc(var(--tr) - var(--ty));width:100vw;height:auto;transform-origin:var(--tx) var(--ty)}
+  .toc a{transition:background .2s,color .2s}
+}
+
 /* ── contact ───────────────────────────────────────────────────────────── */
 .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:clamp(32px,4vw,56px)}
 .talk>div{display:flex;flex-direction:column;padding:28px;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--edge)}
@@ -413,9 +476,10 @@ html.js .mod+.mod{margin-top:0}
 }
 
 /* messages after the form is sent */
-.ov-backdrop{position:fixed;inset:0;z-index:99;display:none;place-items:center;padding:24px;background:rgba(10,10,8,.7)}
-.ov-backdrop.show{display:grid}
-.ov-card{position:relative;width:min(460px,100%);padding:36px 30px 30px;border-radius:24px;background:var(--card);text-align:center}
+.ov-backdrop{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:rgba(10,10,8,.7);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+.ov-backdrop.show{opacity:1;visibility:visible;transition:opacity .2s}
+.ov-card{position:relative;width:min(460px,100%);padding:36px 30px 30px;border-radius:24px;background:var(--card);text-align:center;transform:translateY(14px) scale(.97);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+.show>.ov-card{transform:none}
 .ov-tick{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 18px;border-radius:18px;background:#2f5d4c;color:#fff;font-size:28px}
 .ov-cross{background:#8f2f2b;font-weight:800}
 .ov-card h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
@@ -429,6 +493,5 @@ html.js .mod+.mod{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reg::before,.reg::after{animation:none}
   *{transition:none!important}
 }

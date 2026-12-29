@@ -5,6 +5,59 @@
 (function () {
   'use strict';
 
+  /* ── Motion helpers ────────────────────────────────────────────────────
+     Anything a click changes moves from the old state to the new one. Sizes are read
+     once, before the animation starts; what moves is transform, opacity and clip-path.
+     Visitors who ask for less motion get the plain change. */
+  var EASE = 'cubic-bezier(.3,.7,.2,1)';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function moves() { return !calm.matches && 'animate' in document.documentElement; }
+
+  /* new words roll in as the old ones roll out, inside a box that keeps its size */
+  function roll(el, text) {
+    var old = el.querySelector(':scope > .roll:not(.gone)');
+    var was = old ? old.textContent : el.textContent;
+    if (was === text) return;
+    if (!moves()) { el.textContent = text; return; }
+    [].forEach.call(el.querySelectorAll('.gone'), function (g) { g.remove(); });
+    if (!old) { old = document.createElement('span'); old.className = 'roll'; old.textContent = was; el.textContent = ''; el.appendChild(old); }
+    var now = document.createElement('span'); now.className = 'roll'; now.textContent = text;
+    el.classList.add('rolls'); el.appendChild(now);
+    old.classList.add('gone'); old.setAttribute('aria-hidden', 'true');
+    old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-90%)', opacity: 0 }], { duration: 260, easing: EASE, fill: 'forwards' })
+      .onfinish = function () { old.remove(); };
+    now.animate([{ transform: 'translateY(90%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: EASE });
+  }
+
+  /* the highlight behind the chosen button slides to the next one */
+  function pill(row, attr) {
+    var mark = document.createElement('i'); mark.className = 'pill'; mark.setAttribute('aria-hidden', 'true');
+    row.insertBefore(mark, row.firstChild); row.classList.add('has-pill');
+    function place() {
+      var on = row.querySelector('[' + attr + '="true"]');
+      if (!on || !on.offsetWidth) return;
+      mark.style.width = on.offsetWidth + 'px'; mark.style.height = on.offsetHeight + 'px';
+      mark.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
+    }
+    place();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { mark.classList.add('go'); }); });
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(row);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    return place;
+  }
+
+  /* waits for a picture that is about to be shown, but never longer than `most` ms */
+  function ready(img, most) {
+    if (!img) return Promise.resolve();
+    img.loading = 'eager';
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    return Promise.race([
+      img.decode ? img.decode().catch(function () {}) : new Promise(function (ok) { img.onload = img.onerror = ok; }),
+      new Promise(function (ok) { setTimeout(ok, most); })
+    ]);
+  }
+  function themed(box) { return box.querySelector(document.documentElement.getAttribute('data-theme') === 'dark' ? 'img.on-dark' : 'img.on-light'); }
+
   /* ── Theme ─────────────────────────────────────────────────────────────
      Light is the default; a visitor's own choice is remembered on their device. */
   (function () {
@@ -16,9 +69,45 @@
       if (btn) { btn.title = dark ? 'Switch to light theme' : 'Switch to dark theme'; btn.setAttribute('aria-label', btn.title); }
     }
     show(root.getAttribute('data-theme') === 'dark');
+    var busy = false;
+    /* the other theme's pictures that are on screen, loaded and unpacked before they are needed */
+    function pictures(dark, most) {
+      var h = window.innerHeight;
+      return [].filter.call(document.querySelectorAll(dark ? 'main img.on-dark' : 'main img.on-light'), function (i) {
+        var box = i.closest('.shot,.dev,.hero-dev,.lead-pic,.app'), r = box && box.getBoundingClientRect();
+        return r && r.height && r.bottom > 0 && r.top < h;
+      }).map(function (i) { return ready(i, most); });
+    }
+    if (btn) ['pointerenter', 'pointerdown', 'focus'].forEach(function (n) {
+      btn.addEventListener(n, function () { if (!busy) pictures(root.getAttribute('data-theme') !== 'dark', 0); });
+    });
     if (btn) btn.addEventListener('click', function () {
+      if (busy) return;
       var dark = root.getAttribute('data-theme') !== 'dark';
-      show(dark);
+      if (!document.startViewTransition || !moves()) show(dark);
+      else {
+        /* The new theme opens as a circle from the button. The circle is a round box that grows while
+           the page inside it shrinks by the same amount, so the browser only moves two ready pictures
+           and never repaints the page (an animated clip-path repainted all of it on every frame). */
+        busy = true;
+        Promise.all(pictures(dark, 350)).then(function () {
+          var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          var far = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))) + 120;
+          root.style.setProperty('--tx', x + 'px'); root.style.setProperty('--ty', y + 'px'); root.style.setProperty('--tr', far + 'px');
+          root.classList.add('to-theme');
+          var vt = document.startViewTransition(function () { root.classList.add('theme-in'); show(dark); });
+          vt.ready.then(function () {
+            var box = [], page = [], n = 60, first = 22 / far;
+            for (var i = 0; i <= n; i++) {
+              var t = i / n, k = first + (1 - first) * (t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+              box.push({ transform: 'scale(' + k + ')' }); page.push({ transform: 'scale(' + 1 / k + ')' });
+            }
+            root.animate(box, { duration: 640, fill: 'both', pseudoElement: '::view-transition-group(theme-in)' });
+            root.animate(page, { duration: 640, fill: 'both', pseudoElement: '::view-transition-new(theme-in)' });
+          }).catch(function () {});
+          vt.finished.finally(function () { root.classList.remove('to-theme', 'theme-in'); busy = false; });
+        });
+      }
       try { localStorage.setItem('pt-theme', dark ? 'dark' : 'light'); } catch (e) { /* private window: this visit only */ }
     });
     /* a hairline under the header once the page has moved */
@@ -89,11 +178,10 @@
     if (!sheet || !menuBtn) return;
     sheet.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.innerHTML = open
-      ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-      : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   }
   if (menuBtn) {
+    /* three lines that fold into a cross (site.css) */
+    menuBtn.innerHTML = '<svg class="bars" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>';
     menuBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       setSheet(!sheet.classList.contains('open'));
@@ -188,13 +276,15 @@
   })();
 
   /* ── Phone field: country flag, dial code and live formatting ──────────
-     The library (about 300 KB, and its stylesheet) is fetched only when the form comes
-     within ~900px of the screen (or the field is focused), not on page load. */
+     The library (about 300 KB, and its stylesheet) is fetched only once the visitor
+     starts on the form or the phone field itself is on screen, never on page load, so
+     it does not compete with the pictures on a slow connection. */
   (function () {
     var input = document.getElementById('phone');
     if (!input) return;
     var started = false;
     function setup() {
+      var typing = document.activeElement === input;
       window.__iti = window.intlTelInput(input, {
         initialCountry: 'in',
         separateDialCode: true,
@@ -203,6 +293,8 @@
         countryOrder: ['in', 'ae', 'us', 'gb', 'np', 'bd', 'pk', 'lk', 'sg'],
         loadUtils: function () { return Promise.resolve(); }
       });
+      /* the library moves the field, which drops the cursor: give it back */
+      if (typing) input.focus();
     }
     function load() {
       if (started) return;
@@ -221,13 +313,14 @@
       s.onload = setup;
       document.head.appendChild(s);
     }
-    input.addEventListener('focus', load, { once: true });
+    (input.form || input).addEventListener('focusin', load, { once: true });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) {
         if (es[0].isIntersecting) { io.disconnect(); load(); }
-      }, { rootMargin: '900px 0px' });
-      io.observe(input);
-    } else load();
+      });
+      if (document.readyState === 'complete') io.observe(input);
+      else window.addEventListener('load', function () { io.observe(input); });
+    }
   })();
 
   /* ── WhatsApp button steps aside while the demo form is on screen ──────*/
@@ -306,7 +399,7 @@
       }
       var btn = form.querySelector('button[type="submit"]');
       var original = btn ? btn.textContent : '';
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (btn) { btn.disabled = true; roll(btn, 'Sending…'); }
       fetch(form.getAttribute('action') || '/submit', {
         method: 'POST',
         body: new FormData(form),
@@ -326,7 +419,7 @@
         showError("Sorry — we couldn't reach the server. Please check your connection and try again, or email info@presstropic.com.");
       }).finally(function () {
         resetTurnstile();
-        if (btn) { btn.disabled = false; btn.textContent = original; }
+        if (btn) { btn.disabled = false; roll(btn, original); }
       });
     });
   })();
@@ -336,35 +429,98 @@
   (function () {
     var tabs = [].slice.call(document.querySelectorAll('.mod-tabs [role="tab"]'));
     if (!tabs.length) return;
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var row = tabs[0].parentElement, section = row.closest('section'), slide = null, at = -1, turn = 0, stop = null;
     function pick(i, focus) {
-      tabs.forEach(function (t, k) {
-        t.setAttribute('aria-selected', String(k === i));
-        t.tabIndex = k === i ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i;
+      if (i === at) return;
+      var from = at, mine = ++turn; at = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      if (focus) tabs[i].focus({ preventScroll: true });
+      if (slide) slide();
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[i].offsetLeft - 20, behavior: moves() ? 'smooth' : 'auto' });
+      if (from < 0 || !moves()) { swap(i); return; }
+      ready(themed(panels[i]), 500).then(function () { if (mine === turn) morph(i); });
+    }
+    function swap(i) { panels.forEach(function (p, k) { p.hidden = k !== i; }); }
+    /* The old module's heading, screen and list turn into the new one's: each part travels
+       from the old place to the new, the screen's frame grows or shrinks, and the page
+       below glides instead of jumping. */
+    function morph(i) {
+      if (stop) stop();
+      var from = panels.filter(function (p) { return !p.hidden; })[0], to = panels[i];
+      if (!from || from === to) { swap(i); return; }
+      var parts = ['h3', '.say', '.shot', 'ul'], box = from.parentElement, runs = [];
+      function rects(p) { return parts.map(function (q) { return p.querySelector(q).getBoundingClientRect(); }); }
+      var a = rects(from), h0 = section.getBoundingClientRect().height;
+      box.classList.add('morph'); from.classList.add('leaves'); from.inert = true; to.hidden = false;
+      var b = rects(to), d = h0 - section.getBoundingClientRect().height;
+      function run(el, frames, ms, delay, ease) { runs.push(el.animate(frames, { duration: ms, delay: delay || 0, easing: ease || EASE, fill: 'both' })); }
+      parts.forEach(function (q, k) {
+        var o = from.querySelector(q), n = to.querySelector(q), dy = a[k].top - b[k].top;
+        if (q === '.shot') {
+          var grow = b[k].height - a[k].height, round = getComputedStyle(n).borderRadius;
+          var whole = 'inset(-1px -1px -1px -1px round ' + round + ')';
+          var cut = 'inset(-1px -1px ' + (Math.abs(grow) - 1) + 'px -1px round ' + round + ')';
+          run(o, [{ transform: 'none', clipPath: whole }, { transform: 'translateY(' + -dy + 'px)', clipPath: grow < 0 ? cut : whole }], 420);
+          run(n, [{ transform: 'translateY(' + dy + 'px)', clipPath: grow > 0 ? cut : whole }, { transform: 'none', clipPath: whole }], 420);
+          run(themed(n), [{ opacity: 0 }, { opacity: 1 }], 320, 0, 'ease-in-out');
+        } else {
+          run(o, [{ opacity: 1 }, { opacity: 0 }], 130, 0, 'ease-out');
+          run(n, [{ opacity: 0, transform: 'translateY(' + (q === 'ul' ? dy : 12) + 'px)' }, { opacity: 1, transform: 'none' }], 360, 70);
+        }
       });
-      if (focus) tabs[i].focus();
-      var row = tabs[i].parentElement;
-      if (row.scrollWidth > row.clientWidth) row.scrollLeft = tabs[i].offsetLeft - row.offsetLeft - 20;
+      if (d) for (var el = section.nextElementSibling; el; el = el.nextElementSibling) run(el, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], 420);
+      var foot = document.querySelector('footer');
+      if (d && foot) run(foot, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], 420);
+      stop = function () {
+        stop = null; runs.forEach(function (r) { r.cancel(); });
+        box.classList.remove('morph'); from.classList.remove('leaves'); from.inert = false; swap(i);
+      };
+      var done = stop;
+      Promise.all(runs.map(function (r) { return r.finished; })).then(function () { if (stop === done) stop(); }, function () {});
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(i); });
+      /* the screen starts loading as soon as the pointer or finger reaches its name */
+      ['pointerenter', 'pointerdown', 'focus'].forEach(function (n) { t.addEventListener(n, function () { ready(themed(panels[i]), 0); }); });
       t.addEventListener('keydown', function (e) {
         var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
       });
     });
     pick(0);
+    slide = pill(row, 'aria-selected');
+  })();
+
+  /* ── Guides: the language switch ───────────────────────────────────────*/
+  (function () {
+    var row = document.querySelector('.g-lang');
+    if (!row) return;
+    var slide = pill(row, 'aria-pressed');
+    row.addEventListener('click', function (e) {
+      if (!e.target.closest('button')) return;
+      slide();
+      if (moves()) [].forEach.call(document.querySelectorAll('[data-hi]'), function (p) {
+        p.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE });
+      });
+    });
   })();
 
   /* ── No internet: work waits on the tablet, then goes out ──────────────*/
   (function () {
     var cut = document.getElementById('cutNet'), log = document.getElementById('netLog');
     if (!cut || !log) return;
+    var net = log.querySelector('.net'), waits = [].slice.call(log.querySelectorAll('li .live')), late = [];
+    function set(chip, on, text) { chip.classList.toggle('wait', on); roll(chip, text); }
     cut.addEventListener('click', function () {
+      late.forEach(clearTimeout); late = [];
       var off = log.classList.toggle('off');
-      cut.textContent = off ? 'Bring it back' : 'Cut the internet';
-      log.querySelector('.net').textContent = off ? 'Offline' : 'Online';
-      [].forEach.call(log.querySelectorAll('li .live'), function (s) { s.textContent = off ? 'Waiting' : 'Sent'; });
+      roll(cut, off ? 'Bring it back' : 'Cut the internet');
+      set(net, off, off ? 'Offline' : 'Online');
+      /* back online, the waiting work goes out one after the other, in its order */
+      waits.forEach(function (chip, i) {
+        late.push(setTimeout(function () { set(chip, off, off ? 'Waiting' : 'Sent'); }, moves() ? (off ? 90 * (i + 1) : 420 * (i + 1)) : 0));
+      });
     });
   })();
 
