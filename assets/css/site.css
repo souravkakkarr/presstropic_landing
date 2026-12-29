@@ -81,6 +81,10 @@ html[data-theme="dark"] .brand .on-light{display:none}
 .tag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:600;line-height:1.4;background:var(--tag);color:var(--accent)}
 .icon-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--field);color:var(--ink);cursor:pointer}
 .icon-btn:hover{background:var(--line)}
+.bars path{transform-origin:12px 12px;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .16s}
+[aria-expanded="true"]>.bars path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+[aria-expanded="true"]>.bars path:nth-child(2){opacity:0;transform:scaleX(.2)}
+[aria-expanded="true"]>.bars path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .icon-btn .sun,html[data-theme="dark"] .icon-btn .moon{display:none}
 html[data-theme="dark"] .icon-btn .sun{display:block}
 .menu-btn{display:none!important}
@@ -101,20 +105,22 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 /* hero */
 .hero{padding-top:clamp(20px,4svh,64px)}
 .hero h1{font-size:clamp(52px,min(10vw,16svh),144px);line-height:.94;letter-spacing:-.055em}
-.hero h1 .reg{color:var(--big)}
+.hero h1 .inked{color:var(--big)}
 .hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 60px;margin-top:clamp(24px,3.6svh,48px)}
 .hero-row p{flex:1 1 340px;max-width:560px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--soft)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:560px){.hero-cta{width:100%}.hero-cta .btn{flex:1 1 100%}}
 .hero-dev{margin:clamp(12px,2svh,32px) auto 0;max-width:1560px}
 .hero-dev img{width:100%;height:auto}
-/* "connected." comes into register once, like a colour on the press */
-.reg{position:relative;display:inline-block}
-.reg::before,.reg::after{content:attr(data-text);content:attr(data-text) / "";position:absolute;left:0;top:0;opacity:0;pointer-events:none}
-.reg::before{color:#00a0dc;animation:regC 1.5s cubic-bezier(.3,.6,.2,1) .2s both}
-.reg::after{color:#e4007c;animation:regM 1.5s cubic-bezier(.3,.6,.2,1) .2s both}
-@keyframes regC{0%,30%{opacity:.8;transform:translate(-.09em,.04em)}85%{opacity:.5;transform:none}100%{opacity:0;transform:none}}
-@keyframes regM{0%,30%{opacity:.8;transform:translate(.08em,-.03em)}85%{opacity:.5;transform:none}100%{opacity:0;transform:none}}
+/* "connected." is printed once: five colours pass over the word in press order, gold stays */
+.inked{display:inline-block;padding-right:.07em;margin-right:-.07em}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  @media(prefers-reduced-motion:no-preference){
+    .inked{background:linear-gradient(100deg,var(--big) 0 37%,var(--ink) 37% 43%,#ffd400 43% 49%,#e4007c 49% 55%,#00a0dc 55% 61%,transparent 61%) 0 0/300% 100% no-repeat;
+      -webkit-background-clip:text;background-clip:text;animation:ink 1.5s cubic-bezier(.45,.1,.3,1) .25s both}
+  }
+}
+@keyframes ink{0%{background-position:100% 0;-webkit-text-fill-color:transparent}99.9%{background-position:0 0;-webkit-text-fill-color:transparent}100%{background-position:0 0;-webkit-text-fill-color:currentColor}}
 
 /* follow one job */
 .job{padding-top:var(--gap)}
@@ -164,7 +170,12 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .log time{flex:none;width:48px;color:#9aa2b0}
 .log li b{flex:1;font-weight:600;line-height:1.3}
 .st{flex:none;padding:5px 10px;border-radius:6px;background:#10301d;color:#5fd68f;font-size:14px;font-weight:600}
-.log.off .st.live{background:#3a2a0a;color:#fbbf5a}
+.log .st{min-width:82px;text-align:center;transition:background .3s,color .3s}
+.log .st.wait{background:#3a2a0a;color:#fbbf5a}
+#cutNet{min-width:190px}
+/* a label whose words roll over when they change (roll() in site.js) */
+.rolls{display:inline-grid;justify-items:center;align-items:center;overflow:clip}
+.roll{grid-area:1/1}
 
 /* owner's phone */
 .owner{display:flex;flex-wrap:wrap;align-items:center;gap:24px 60px;padding-top:var(--gap)}
@@ -318,6 +329,27 @@ html.js .mod+.mod{margin-top:0}
   .mod-tabs img{width:26px;height:26px}
 }
 
+/* the highlight that slides to the chosen button, and a module turning into the next */
+.has-pill{position:relative}
+.has-pill>button{position:relative}
+.pill{position:absolute;left:0;top:0;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--edge)}
+.g-lang .pill{border-radius:9px;background:var(--ink);box-shadow:none}
+.has-pill>button[aria-selected="true"],.g-lang.has-pill>button[aria-pressed="true"]{background:none;box-shadow:none}
+.mod-tabs button,.g-lang button{transition:color .25s}
+@media(prefers-reduced-motion:no-preference){.pill.go{transition:transform .38s cubic-bezier(.3,.7,.2,1),width .38s cubic-bezier(.3,.7,.2,1),height .38s}}
+.morph{position:relative}
+.morph .leaves{position:absolute;inset:0 0 auto}
+.morph .mod:not(.leaves){position:relative;z-index:1}
+
+/* ── moving between pages and themes ───────────────────────────────────── */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  html:not(.to-theme) header{view-transition-name:site-header}
+  ::view-transition-group(*){animation-duration:.22s}
+  html.to-theme::view-transition-old(root),html.to-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  .toc a{transition:background .2s,color .2s}
+}
+
 /* ── contact ───────────────────────────────────────────────────────────── */
 .talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:clamp(32px,4vw,56px)}
 .talk>div{display:flex;flex-direction:column;padding:28px;border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--edge)}
@@ -414,9 +446,10 @@ html.js .mod+.mod{margin-top:0}
 }
 
 /* messages after the form is sent */
-.ov-backdrop{position:fixed;inset:0;z-index:99;display:none;place-items:center;padding:24px;background:rgba(10,10,8,.7)}
-.ov-backdrop.show{display:grid}
-.ov-card{position:relative;width:min(460px,100%);padding:36px 30px 30px;border-radius:24px;background:var(--card);text-align:center}
+.ov-backdrop{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:rgba(10,10,8,.7);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+.ov-backdrop.show{opacity:1;visibility:visible;transition:opacity .2s}
+.ov-card{position:relative;width:min(460px,100%);padding:36px 30px 30px;border-radius:24px;background:var(--card);text-align:center;transform:translateY(14px) scale(.97);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+.show>.ov-card{transform:none}
 .ov-tick{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 18px;border-radius:18px;background:#2f5d4c;color:#fff;font-size:28px}
 .ov-cross{background:#8f2f2b;font-weight:800}
 .ov-card h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
@@ -430,6 +463,5 @@ html.js .mod+.mod{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reg::before,.reg::after{animation:none}
   *{transition:none!important}
 }

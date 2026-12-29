@@ -76,8 +76,13 @@ site.css / site.js must bump its `?v=`.
    machine (cyan, magenta, yellow, black, gold): no maker's logo or look. The other pictures are captures of the web ERP. When a screen changes,
    capture and render again in **both themes** and bump the `?v=` on that picture. The guides under
    `docs/erp/` still show the ERP's look from before 28 Dec 2026 and need recording again.
-7. Motion stays light: animate only transform and opacity, never read a size after a write in a
-   loop, and respect `prefers-reduced-motion` (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47).
+7. Motion stays light: animate only transform, opacity and clip-path (the sliding highlight, a small box, is
+   the one exception), never read a size after a write in a loop, and respect `prefers-reduced-motion`
+   (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47). **Nothing a click changes may jump** (owner, 29 Dec
+   2026): use the helpers at the top of `site.js`: `roll()` for a label that changes its words, `pill()` for
+   the highlight of a chosen button, `ready()` before showing a picture. The ERP's modules turn into each
+   other (`morph()`), the theme opens as a circle from its button, and pages fade into each other.
+   The home headline's "connected." is printed once in five colours (`.inked`): no glitch effect.
 
 8. Themes: **light is the default** on every page; the header switch saves the choice in the browser
    (`localStorage` `pt-theme`) and a small script in `<head>` applies it before the first paint. Every
@@ -99,7 +104,7 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 ## Planned (Dec 2026)
 1. Play-Store-ready pages (privacy for the apps, account deletion, ERP as Web & Android): done.
 2. Product visuals in laptop / tablet / phone frames: home page (3D renders) and ERP Android section done.
-3. Light motion: done (home: "connected." comes into register, sections rise in once).
+3. Light motion: done (home: "connected." is printed in five colours, sections rise in once; everything a click changes, 29 Dec).
 4. Short screen recordings of the real apps (demo company), once the owner records them.
 5. The new look and the theme switch on every page, and the contact page: done (28 Dec 2026).
 6. Five colour press on the home, ERP and ShopFloor pages, and lighter pictures: done (29 Dec 2026).
