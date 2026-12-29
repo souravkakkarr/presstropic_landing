@@ -172,6 +172,7 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .st{flex:none;padding:5px 10px;border-radius:6px;background:#10301d;color:#5fd68f;font-size:14px;font-weight:600}
 .log .st{min-width:82px;text-align:center;transition:background .3s,color .3s}
 .log .st.wait{background:#3a2a0a;color:#fbbf5a}
+@media(max-width:360px){.log{padding:20px}.log li{gap:10px}}
 #cutNet{min-width:190px}
 /* a label whose words roll over when they change (roll() in site.js) */
 .rolls{display:inline-grid;justify-items:center;align-items:center;overflow:clip}
