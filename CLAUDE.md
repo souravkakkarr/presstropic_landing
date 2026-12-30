@@ -104,10 +104,12 @@ site.css / site.js must bump its `?v=`.
    its `?v=` in every page. Section spacing is `--gap`: keep it tight.
 12. **Logo** (owner, 29 Dec 2026): the P of four flat pieces with gaps, "Presstropic" beside it in Inter (bold, set tight) and Solutions / ERP /
    ShopFloor / CRM below it. Inter is the only typeface; Space Grotesk is gone and must not come back. Logos, product pictures, tab icon,
-   phone icon and `og-image.png` are made by one script outside this repo: replace them all together and bump their `?v=`.
-   **The share picture and the logo that Google and social sites read are `/presstropic-share.png` and `/presstropic-logo.png`, at the
+   phone icon are made by one script outside this repo: replace them all together and bump their `?v=`.
+   **The share pictures and the logo that Google and social sites read are `/presstropic-share.jpg` (1200x630, og:image),
+   `/presstropic-share-square.jpg` (1200x1200, the home page's `primaryImageOfPage`) and `/presstropic-logo.png`, at the
    site root, never in `/assets/`** (30 Dec 2026): everything under `/assets/` is sent with `noindex`, so Google may not show it and kept
-   the old picture. `assets/og-image.png` is only a copy for links shared earlier. When the picture changes, bump `?v=` in every page.
+   the old picture. `assets/og-image.png` is only a copy for links shared earlier. Design:
+   the owner's choice "Day press" (30 Dec 2026), a 3D render of our five colour press with "The whole press, connected." When the picture changes, bump `?v=` in every page.
 11. **"Cut the internet"** (home and ShopFloor, same HTML; script in `site.js`) plays the owner's story exactly: cut, the
    next process runs, Submitted, Waiting; the third the same; bring it back, Connecting.., Online, then one at a time in order
    Sending.., Sent, while the next stays Waiting. It must also hold when the visitor clicks in the middle.
