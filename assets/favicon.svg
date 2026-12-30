@@ -1,5 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000px" height="1000px" viewBox="0 0 1000 1000">
-<title>Presstropic Solutions</title>
-<g><path fill="#F5C518" stroke="#F5C518" stroke-width="1.2" stroke-linejoin="round" d="M500 125c0,138.07 -111.93,250 -250,250l0 -250 250 0z"/><path fill="#C9A318" stroke="#C9A318" stroke-width="1.2" stroke-linejoin="round" d="M750 375c0,-138.07 -111.93,-250 -250,-250l0 250 250 0z"/><path fill="#887019" stroke="#887019" stroke-width="1.2" stroke-linejoin="round" d="M750 375c0,138.07 -111.93,250 -250,250l0 -250 250 0z"/><path fill="#5C4D19" stroke="#5C4D19" stroke-width="1.2" stroke-linejoin="round" d="M250.01 625c0,-138.07 111.92,-250 249.99,-250l0 250 -249.99 0z"/><path fill="#887019" stroke="#887019" stroke-width="1.2" stroke-linejoin="round" d="M500 625c0,138.07 -111.93,250 -250,250l0 -250 250 0z"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7.5 0 48 48" width="1000" height="1000"><title>Presstropic Solutions</title><path d="M0 0H17V24H0Z" fill="#F5C518"/><path d="M19 17L36 17A17 17 0 0 0 19 0Z" fill="#C9A318"/><path d="M19 19L36 19A17 17 0 0 1 19 36Z" fill="#887019"/><path d="M0 26H17V31A17 17 0 0 1 0 48Z" fill="#5C4D19"/></svg>

@@ -75,7 +75,7 @@ site.css / site.js must bump its `?v=`.
    `assets/erp/press-laptop`, `assets/shopfloor/press-tablet|pin`. The press is our own generic five colour
    machine (cyan, magenta, yellow, black, gold): no maker's logo or look. The other pictures are captures of the web ERP. When a screen changes,
    capture and render again in **both themes** and bump the `?v=` on that picture. The guides under
-   `docs/erp/` still show the ERP's look from before 28 Dec 2026 and need recording again.
+   `docs/erp/` still show the ERP's look from before 28 Dec 2026 (old logo and icons too) and need recording again.
 7. Motion stays light: animate only transform, opacity and clip-path (the sliding highlight, a small box, is
    the one exception), never read a size after a write in a loop, and respect `prefers-reduced-motion`
    (see the web ERP's CLAUDE-INSTRUCTIONS §13 item 47). **Nothing a click changes may jump** (owner, 29 Dec
@@ -98,9 +98,13 @@ site.css / site.js must bump its `?v=`.
    (FAQ, how it works) are linked from the footer, never from the header.
 
 10. **Icons** (owner, 29 Dec 2026: no section may be plain text on empty space): every section carries icons, and they are the
-   ERP's own icons, never a stock set. They sit in one file, `assets/icons/set.svg`, used as
-   `<svg class="ico"><use href="/assets/icons/set.svg?v=N#name"/></svg>` and coloured by the text colour. Changing the file bumps
+   ERP's own icons (the "Quarter" family), never a stock set. They sit in one file, `assets/icons/set.svg`, used as
+   `<svg class="ico"><use href="/assets/icons/set.svg?v=N#name"/></svg>`. Two colours: the ink is `color`, the accent is `--ico2`
+   (gold on dark, bronze on light). Each drawing is centred by how it looks, not only by its outline. Changing the file bumps
    its `?v=` in every page. Section spacing is `--gap`: keep it tight.
+12. **Logo** (owner, 29 Dec 2026): the P of four flat pieces with gaps, "Presstropic" beside it in Inter (bold, set tight) and Solutions / ERP /
+   ShopFloor / CRM below it. Inter is the only typeface; Space Grotesk is gone and must not come back. Logos, product pictures, tab icon,
+   phone icon and `og-image.png` are made by one script outside this repo: replace them all together and bump their `?v=`.
 11. **"Cut the internet"** (home and ShopFloor, same HTML; script in `site.js`) plays the owner's story exactly: cut, the
    next process runs, Submitted, Waiting; the third the same; bring it back, Connecting.., Online, then one at a time in order
    Sending.., Sent, while the next stays Waiting. It must also hold when the visitor clicks in the middle.
@@ -119,4 +123,5 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 4. Short screen recordings of the real apps (demo company), once the owner records them.
 5. The new look and the theme switch on every page, and the contact page: done (28 Dec 2026).
 6. Five colour press on the home, ERP and ShopFloor pages, and lighter pictures: done (29 Dec 2026).
-7. Record the four ERP guides again in the ERP's new look: not started.
+7. New logo, two-colour icons and all pictures in the ERP's newest look: done (30 Dec 2026).
+8. Record the four ERP guides again in the ERP's new look: not started.

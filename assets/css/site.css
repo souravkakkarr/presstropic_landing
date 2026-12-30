@@ -35,8 +35,8 @@ ul{list-style:none}
 html[data-theme="dark"] .on-dark{display:block}
 
 h1,h2,h3{font-weight:700;text-wrap:balance}
-/* the ERP's own icons, one file: assets/icons/set.svg */
-.ico{flex:none;width:24px;height:24px;color:var(--accent);overflow:visible}
+/* the ERP's own icons, one file: assets/icons/set.svg. Two colours: the ink is `color`, the accent is --ico2 */
+.ico{flex:none;width:24px;height:24px;color:var(--ink);--ico2:var(--accent);overflow:visible}
 h2{font-size:clamp(36px,4.6vw,66px);line-height:1;letter-spacing:-.045em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;padding:12px 20px;
@@ -55,7 +55,7 @@ header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:
 header.stuck::after{opacity:1}
 .nav{display:flex;align-items:center;gap:20px;height:80px}
 .brand{margin-right:auto;flex:none}
-.brand img{height:36px;width:157px}
+.brand img{height:36px;width:155px}
 html[data-theme="dark"] .brand .on-light{display:none}
 .nav-links{display:flex;align-items:center;gap:clamp(12px,2vw,30px);font-size:15px;font-weight:500}
 .navlink,.nav-dd>button:not(.btn){color:var(--soft)}
@@ -164,7 +164,7 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .step:first-of-type .rail::before,.step:first-of-type .rail::after{top:50%}
 .step:last-of-type .rail::before,.step:last-of-type .rail::after{bottom:50%}
 .rail span{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--gold);color:var(--on-gold);box-shadow:0 0 0 8px var(--bg)}
-.rail .ico{width:32px;height:32px;color:inherit}
+.rail .ico{width:32px;height:32px;color:inherit;--ico2:rgba(26,20,0,.32)}
 .step h3{font-size:clamp(28px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em}
 .step p{margin-top:10px;color:var(--soft)}
 .facts{margin-top:18px;display:grid;gap:10px}
@@ -215,7 +215,7 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .log{padding:24px 26px;border-radius:24px;background:#0b0d10;color:#eceef1}
 .log-top{display:flex;gap:12px;align-items:center;font-size:18px}
 .log-top b{flex:1;font-weight:600}
-.log .ico{color:var(--gold)}
+.log .ico{color:#f3eee2;--ico2:var(--gold)}
 .log-top .ico{width:28px;height:28px}
 .log ul{margin-top:16px}
 .log li{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;border-top:1px solid #2a303a}
@@ -236,7 +236,7 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .link>i:first-child{transform-origin:left}
 .link>i:nth-of-type(2){transform-origin:right}
 .hub{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#1a1400}
-.hub .ico{grid-area:1/1;width:34px;height:34px;color:var(--gold);transition:opacity .25s,transform .25s}
+.hub .ico{grid-area:1/1;width:34px;height:34px;color:#f3eee2;--ico2:var(--gold);transition:opacity .25s,transform .25s}
 .hub .no{opacity:0;transform:scale(.6)}
 .link.cut>i{transform:scaleX(.42)}
 .link.joining .hub{animation:join .5s ease-in-out infinite alternate}
@@ -409,8 +409,8 @@ footer{background:var(--foot);padding:clamp(56px,6vw,84px) 0 32px;font-size:15px
 .mod-tabs button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:none;text-align:left;font-size:17px;font-weight:600;color:var(--soft);cursor:pointer}
 .mod-tabs img{width:32px;height:32px;flex:none}
 .mi{flex:none;width:32px;height:32px;background:var(--accent);-webkit-mask:center/24px no-repeat;mask:center/24px no-repeat}
-.mi-report{-webkit-mask-image:url(/assets/icons/report.svg);mask-image:url(/assets/icons/report.svg)}
-.mi-database{-webkit-mask-image:url(/assets/icons/database.svg);mask-image:url(/assets/icons/database.svg)}
+.mi-report{-webkit-mask-image:url(/assets/icons/report.svg?v=2);mask-image:url(/assets/icons/report.svg?v=2)}
+.mi-database{-webkit-mask-image:url(/assets/icons/database.svg?v=2);mask-image:url(/assets/icons/database.svg?v=2)}
 .mod-tabs button:hover{color:var(--ink)}
 .mod-tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 0 0 1px var(--edge);color:var(--ink)}
 .mod+.mod{margin-top:72px}
