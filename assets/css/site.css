@@ -408,9 +408,6 @@ footer{background:var(--foot);padding:clamp(56px,6vw,84px) 0 32px;font-size:15px
 .mod-tabs{display:grid;gap:4px}
 .mod-tabs button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:none;text-align:left;font-size:17px;font-weight:600;color:var(--soft);cursor:pointer}
 .mod-tabs img{width:32px;height:32px;flex:none}
-.mi{flex:none;width:32px;height:32px;background:var(--accent);-webkit-mask:center/24px no-repeat;mask:center/24px no-repeat}
-.mi-report{-webkit-mask-image:url(/assets/icons/report.svg?v=2);mask-image:url(/assets/icons/report.svg?v=2)}
-.mi-database{-webkit-mask-image:url(/assets/icons/database.svg?v=2);mask-image:url(/assets/icons/database.svg?v=2)}
 .mod-tabs button:hover{color:var(--ink)}
 .mod-tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 0 0 1px var(--edge);color:var(--ink)}
 .mod+.mod{margin-top:72px}
