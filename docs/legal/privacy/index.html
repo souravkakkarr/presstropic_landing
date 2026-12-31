@@ -10,7 +10,7 @@
 <meta name="author" content="Presstropic Solutions">
 <!-- legal-version: the date in "Last updated" (YYYY-MM-DD). The inquiry service reads it to record which
      version a visitor accepted; deploy/check_legal_versions.py keeps it in step. Change both together. -->
-<meta name="legal-version" content="2026-12-26">
+<meta name="legal-version" content="2026-12-31">
 <meta name="theme-color" content="#fbfaf7">
 <meta name="keywords" content="printing press ERP, printing press software, print job management, job card software, plate management, paper stock register, dispatch challan software, printing MIS, print workflow software, press management system, Presstropic">
 
@@ -109,7 +109,7 @@
     <p class="lede">Presstropic is used to run a printing press. That means we hold your production
       records and, through them, information about your customers. This page sets out plainly what we
       collect, why, how long we keep it, and what you can ask us to do with it.</p>
-    <p class="updated">Last updated: <time datetime="2026-12-26">26 December 2026</time> &middot; Applies to presstropic.com, erp.presstropic.com (formerly app.presstropic.com) and the Presstropic ERP and ShopFloor Android apps</p>
+    <p class="updated">Last updated: <time datetime="2026-12-31">31 December 2026</time> &middot; Applies to presstropic.com, erp.presstropic.com (formerly app.presstropic.com) and the Presstropic ERP and ShopFloor Android apps</p>
 
     <div class="legal-layout">
     <aside class="toc" aria-label="On this page">
@@ -232,7 +232,8 @@
           <td>So you do not have to type your password each time. Android asks you before anything is saved or
           filled in.</td>
           <td>In your own password manager account, under its provider's terms, until you delete it there. The
-          app does not keep your password on the device.</td></tr>
+          app does not keep your password on the device. It keeps only a one-way code, from which the password cannot be
+          read, so that it does not offer to save the same sign-in twice.</td></tr>
         <tr><td><strong>Push notifications</strong> (ERP app only): a push token from Google's Firebase
           Cloud Messaging, linked to the user signed in on that phone. Firebase also creates an installation
           identifier for this. A notification carries a short title and message about your records, such
@@ -243,8 +244,9 @@
           <td>The token is kept on our server until you sign out, turn notifications off for the phone, or
           Google replaces it.</td></tr>
         <tr><td><strong>Photos</strong> (ERP app): only a picture you choose to take or pick for a record,
-          such as a job's reference image. The app uses Android's own camera and photo picker and does not
-          ask for permission to your camera or your files. The picture is reduced in size on the phone
+          such as a job's reference image. The app asks for permission to use the camera, on its
+          first start or when you first take a photo, and opens the camera only when you tap Camera. Pictures from the
+          gallery come through Android's own photo picker, so the app never sees your other photos or files. The picture is reduced in size on the phone
           before it is sent.</td>
           <td>It becomes part of the record you attached it to.</td>
           <td>On our server, as part of your operational records (section 8).</td></tr>
@@ -259,9 +261,9 @@
           tablet is online.</td></tr>
       </tbody>
     </table>
-    <p>Permissions: the ERP app uses the internet and network state, and asks to show notifications. The
-      ShopFloor app uses the internet and network state only. Neither app uses your location, contacts,
-      microphone, camera permission or phone storage, and neither contains advertising, analytics or
+    <p>Permissions: the ERP app uses the internet and network state, and asks to use the camera (for photos you
+      take) and to show notifications; you can say no to either and still use the app. The ShopFloor app uses the internet
+      and network state only. Neither app uses your location, contacts, microphone or phone storage, and neither contains advertising, analytics or
       tracking code.</p>
     <p>Uninstalling an app removes everything it kept on the device. To have your user account deleted,
       see <a href="/docs/legal/account-deletion/" style="color:var(--gold-deep)">Account and data deletion</a>.</p>
