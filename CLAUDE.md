@@ -130,3 +130,5 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 6. Five colour press on the home, ERP and ShopFloor pages, and lighter pictures: done (29 Dec 2026).
 7. New logo, two-colour icons and all pictures in the ERP's newest look: done (30 Dec 2026).
 8. Record the four ERP guides again in the ERP's new look: not started.
+9. Press Analytics on the ERP page (module tab, picture, FAQ, Android list) and in the app cards: done (31 Dec 2026). Its icon is
+   `assets/analytics.svg`, its picture `assets/erp/analytics_*`.
