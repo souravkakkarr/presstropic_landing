@@ -181,7 +181,7 @@
   }
   if (menuBtn) {
     /* three lines that fold into a cross (site.css) */
-    menuBtn.innerHTML = '<svg class="bars" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>';
+    menuBtn.innerHTML = '<svg class="bars" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 12h16"/><path d="M4 12h16"/></svg>';
     menuBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       setSheet(!sheet.classList.contains('open'));

@@ -99,7 +99,8 @@ site.css / site.js must bump its `?v=`.
 
 15. **The line beside the home page's steps** is one line behind all five steps (`.steps::before`, filled part `.steps::after`), never one
    piece per step, and it never moves with a step (only the text and the picture rise in). The filled part always ends at 60% of the
-   screen's height. On phones the pictures stay beside the line, never across it. Icon boxes use `--node`: bronze on light, gold on dark.
+   screen's height. On phones the pictures stay beside the line, never across it. The line is the accent colour. Icon boxes take the opposite
+   theme (owner, 31 Dec 2026): a black box with the dark theme's icon on light, a light box with the light theme's icon on dark (`--node`).
 13. **Design first, every time** (owner, 31 Dec 2026): a change to how a page looks, even a small one, is drawn in Claude Design first
    (canvas "Presstropic landing page redesign": desktop light and dark, and phone), then built.
 14. **The ERP page's module list** has one entry per module, with the module's own name and icon, never a single screen's name or icon.

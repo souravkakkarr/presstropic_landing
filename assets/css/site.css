@@ -7,7 +7,7 @@
   --bg:#fbfaf7;--ink:#1b1d1f;--soft:#4b5157;--mute:#5b6167;
   --gold:#f5c518;--gold-hover:#ffd84a;--on-gold:#1a1400;--accent:#8a6500;--big:#b08800;
   --card:#fff;--edge:#e6e2d7;--field:#f0ede5;--line:#ddd8cb;--foot:#f1eee6;
-  --letter:#fff;--press:#ddd8cb;--tag:#fdefc8;--node:#8a6500;--on-node:#fff;--node2:#f5c518;--ok:#1e6b2a;--done:#4f9a72;--bad:#b91c1c;--drop:rgba(60,48,10,.2);
+  --letter:#fff;--press:#ddd8cb;--tag:#fdefc8;--node:#141414;--on-node:#f0f0f0;--node2:#f5c518;--ok:#1e6b2a;--done:#4f9a72;--bad:#b91c1c;--drop:rgba(60,48,10,.2);
   --wrap:1360px;--pad:clamp(20px,3vw,40px);--gap:clamp(72px,7.6vw,116px);
 }
 html[data-theme="dark"]{
@@ -15,7 +15,7 @@ html[data-theme="dark"]{
   --bg:#0d0d0d;--ink:#f0f0f0;--soft:#b8b8b8;--mute:#a8a8a8;
   --accent:#f5c518;--big:#f5c518;
   --card:#1e1e1e;--edge:#2a2a2a;--field:#2b2b2b;--line:#323232;--foot:#141414;
-  --letter:#f3eee2;--press:#414141;--tag:#3a3210;--node:#f5c518;--on-node:#1a1400;--node2:rgba(26,20,0,.32);--ok:#9be3a1;--bad:#ff9a9a;--drop:rgba(0,0,0,.6);
+  --letter:#f3eee2;--press:#414141;--tag:#3a3210;--node:#f3eee2;--on-node:#1b1d1f;--node2:#8a6500;--ok:#9be3a1;--bad:#ff9a9a;--drop:rgba(0,0,0,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -83,10 +83,13 @@ html[data-theme="dark"] .brand .on-light{display:none}
 .tag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:600;line-height:1.4;background:var(--tag);color:var(--accent)}
 .icon-btn{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--field);color:var(--ink);cursor:pointer}
 .icon-btn:hover{background:var(--line)}
+/* all three lines are drawn through the middle and only moved up and down, so they turn around one centre */
 .bars path{transform-origin:12px 12px;transition:transform .28s cubic-bezier(.3,.7,.2,1),opacity .16s}
-[aria-expanded="true"]>.bars path:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.bars path:nth-child(1){transform:translateY(-5px) rotate(0)}
+.bars path:nth-child(3){transform:translateY(5px) rotate(0)}
+[aria-expanded="true"]>.bars path:nth-child(1){transform:translateY(0) rotate(45deg)}
 [aria-expanded="true"]>.bars path:nth-child(2){opacity:0;transform:scaleX(.2)}
-[aria-expanded="true"]>.bars path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+[aria-expanded="true"]>.bars path:nth-child(3){transform:translateY(0) rotate(-45deg)}
 .icon-btn .sun,html[data-theme="dark"] .icon-btn .moon{display:none}
 html[data-theme="dark"] .icon-btn .sun{display:block}
 .menu-btn{display:none!important}
@@ -159,7 +162,7 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
    .rail cover what is above the first icon and below the last one. The line itself never moves with a step */
 .steps{--col:64px;--pb:clamp(22px,2.3vw,34px);position:relative;margin-top:clamp(20px,2.4vw,36px)}
 .steps::before,.steps::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--col)/2 - 1px);width:2px;background:var(--line)}
-.steps::after{background:var(--node);transform:scaleY(var(--fill,0));transform-origin:top}
+.steps::after{background:var(--accent);transform:scaleY(var(--fill,0));transform-origin:top}
 .step{display:grid;grid-template-columns:var(--col) minmax(250px,1fr) minmax(0,2.35fr);align-items:center;gap:0 clamp(28px,3vw,48px);padding-block:var(--pb)}
 .rail{position:relative;z-index:1;align-self:stretch;margin-block:calc(var(--pb)*-1);display:grid;place-items:center}
 .step:first-of-type .rail{background:linear-gradient(var(--bg) 50%,transparent 50%)}
@@ -192,6 +195,7 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
   .step .letter dd{font-size:17px}
   .letter .send{padding:12px 16px;font-size:15px;white-space:nowrap}
 }
+@media(max-width:374px){.step .letter dl{grid-template-columns:minmax(0,1fr)}}
 .step-pic{min-width:0}
 .shot{border-radius:clamp(12px,1.6vw,22px);padding:clamp(8px,1.2vw,16px);box-shadow:0 0 0 1px var(--line);overflow:hidden}
 .shot img{width:100%;height:auto}
@@ -318,7 +322,9 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-item summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:20px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:"+";flex:none;font-size:28px;font-weight:400;line-height:1;color:var(--accent);transition:transform .2s}
+/* the plus is drawn in its own square, as tall as one line of the question: it turns in place however long the question is */
+.faq-item summary::after{content:"";flex:none;width:16px;height:16px;margin:calc((1.35em - 16px)/2) 2px 0 0;transition:transform .25s ease;
+  background:linear-gradient(var(--accent) 0 0) center/16px 2px no-repeat,linear-gradient(var(--accent) 0 0) center/2px 16px no-repeat}
 .faq-item[open] summary::after{transform:rotate(45deg)}
 .faq-item p{max-width:720px;padding-bottom:20px;color:var(--soft);overflow:hidden;transition:height .3s ease,opacity .28s ease,padding-bottom .3s ease}
 
