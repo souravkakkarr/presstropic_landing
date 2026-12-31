@@ -224,6 +224,25 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ── The line beside the job's steps ───────────────────────────────────
+     Filled down to 60% of the screen's height. CSS does this by itself (site.css, .steps::after);
+     this is only for browsers without scroll timelines. */
+  (function () {
+    var box = document.querySelector('.steps');
+    if (!box || (window.CSS && CSS.supports('animation-timeline:view()')) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var waiting = false;
+    function draw() {
+      waiting = false;
+      var r = box.getBoundingClientRect();
+      box.style.setProperty('--fill', Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)).toFixed(4));
+    }
+    function ask() { if (!waiting) { waiting = true; requestAnimationFrame(draw); } }
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    draw();
+  })();
+
   /* ── FAQ accordion ─────────────────────────────────────────────────────
      Animates <details> open and close; only one answer is open at a time. */
   (function () {

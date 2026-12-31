@@ -7,7 +7,7 @@
   --bg:#fbfaf7;--ink:#1b1d1f;--soft:#4b5157;--mute:#5b6167;
   --gold:#f5c518;--gold-hover:#ffd84a;--on-gold:#1a1400;--accent:#8a6500;--big:#b08800;
   --card:#fff;--edge:#e6e2d7;--field:#f0ede5;--line:#ddd8cb;--foot:#f1eee6;
-  --letter:#fff;--press:#ddd8cb;--tag:#fdefc8;--ok:#1e6b2a;--done:#4f9a72;--bad:#b91c1c;--drop:rgba(60,48,10,.2);
+  --letter:#fff;--press:#ddd8cb;--tag:#fdefc8;--node:#8a6500;--on-node:#fff;--node2:#f5c518;--ok:#1e6b2a;--done:#4f9a72;--bad:#b91c1c;--drop:rgba(60,48,10,.2);
   --wrap:1360px;--pad:clamp(20px,3vw,40px);--gap:clamp(72px,7.6vw,116px);
 }
 html[data-theme="dark"]{
@@ -15,7 +15,7 @@ html[data-theme="dark"]{
   --bg:#0d0d0d;--ink:#f0f0f0;--soft:#b8b8b8;--mute:#a8a8a8;
   --accent:#f5c518;--big:#f5c518;
   --card:#1e1e1e;--edge:#2a2a2a;--field:#2b2b2b;--line:#323232;--foot:#141414;
-  --letter:#f3eee2;--press:#414141;--tag:#3a3210;--ok:#9be3a1;--bad:#ff9a9a;--drop:rgba(0,0,0,.6);
+  --letter:#f3eee2;--press:#414141;--tag:#3a3210;--node:#f5c518;--on-node:#1a1400;--node2:rgba(26,20,0,.32);--ok:#9be3a1;--bad:#ff9a9a;--drop:rgba(0,0,0,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -155,16 +155,17 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .ticket b{display:block;font-size:21px;line-height:1.25}
 .ticket span{display:block;margin-top:4px;font-size:15px;color:var(--mute)}
 .ticket .id{font-weight:600;color:var(--accent)}
-/* a rail runs down through the five steps, one icon each */
-.steps{margin-top:clamp(20px,2.4vw,36px)}
-.step{display:grid;grid-template-columns:64px minmax(250px,1fr) minmax(0,2.35fr);align-items:center;gap:0 clamp(28px,3vw,48px);padding-block:clamp(22px,2.3vw,34px)}
-.rail{position:relative;align-self:stretch;margin-block:calc(clamp(22px,2.3vw,34px)*-1);display:grid;place-items:center}
-.rail::before,.rail::after{content:"";position:absolute;left:50%;width:2px;margin-left:-1px;top:0;bottom:0;background:var(--line)}
-.rail::after{background:var(--gold);transform:scaleY(0);transform-origin:top}
-.step:first-of-type .rail::before,.step:first-of-type .rail::after{top:50%}
-.step:last-of-type .rail::before,.step:last-of-type .rail::after{bottom:50%}
-.rail span{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--gold);color:var(--on-gold);box-shadow:0 0 0 8px var(--bg)}
-.rail .ico{width:32px;height:32px;color:inherit;--ico2:rgba(26,20,0,.32)}
+/* one single line runs behind all the steps (.steps::before, and its filled part ::after); the first and the last
+   .rail cover what is above the first icon and below the last one. The line itself never moves with a step */
+.steps{--col:64px;--pb:clamp(22px,2.3vw,34px);position:relative;margin-top:clamp(20px,2.4vw,36px)}
+.steps::before,.steps::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--col)/2 - 1px);width:2px;background:var(--line)}
+.steps::after{background:var(--node);transform:scaleY(var(--fill,0));transform-origin:top}
+.step{display:grid;grid-template-columns:var(--col) minmax(250px,1fr) minmax(0,2.35fr);align-items:center;gap:0 clamp(28px,3vw,48px);padding-block:var(--pb)}
+.rail{position:relative;z-index:1;align-self:stretch;margin-block:calc(var(--pb)*-1);display:grid;place-items:center}
+.step:first-of-type .rail{background:linear-gradient(var(--bg) 50%,transparent 50%)}
+.step:last-of-type .rail{background:linear-gradient(transparent 50%,var(--bg) 50%)}
+.rail span{display:grid;place-items:center;width:var(--col);height:var(--col);border-radius:20px;background:var(--node);color:var(--on-node)}
+.rail .ico{width:32px;height:32px;color:inherit;--ico2:var(--node2)}
 .step h3{font-size:clamp(28px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em}
 .step p{margin-top:10px;color:var(--soft)}
 .facts{margin-top:18px;display:grid;gap:10px}
@@ -172,20 +173,24 @@ html[data-theme="dark"] .icon-btn .sun{display:block}
 .facts .ico{width:22px;height:22px}
 .step .by{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;font-weight:600;color:var(--mute)}
 .by img{border-radius:7px}
+/* the filled part always ends at 60% of the screen's height. site.js does the same where the browser has no scroll timeline */
 @supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-  .rail::after{animation:fill linear both;animation-timeline:view();animation-range:cover 20% cover 58%}
+  .steps::after{animation:fill linear both;animation-timeline:view(block 60% 39.9%);animation-range:cover 0% cover 100%}
 }}
-@keyframes fill{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.steps::after{transform:none}}
+@keyframes fill{from{transform:scaleY(0)}to{transform:none}}
 @media(max-width:860px){
-  .step{grid-template-columns:52px minmax(0,1fr);gap:0 18px}
-  .rail{align-items:start}
-  .step:first-of-type .rail::before,.step:first-of-type .rail::after{top:30px}
-  .step:last-of-type .rail::before,.step:last-of-type .rail::after{display:none}
-  .rail span{width:52px;height:52px;border-radius:16px;margin-top:clamp(22px,2.3vw,34px)}
-  .rail .ico{width:26px;height:26px}
-  .step-pic{grid-column:1/-1;margin-top:24px}
+  .steps{--col:46px}
+  .step{grid-template-columns:var(--col) minmax(0,1fr);gap:0 16px}
+  .rail{grid-row:1/3;align-items:start}
+  .step:first-of-type .rail{background:linear-gradient(var(--bg) 46px,transparent 46px)}
+  .step:last-of-type .rail{background:linear-gradient(transparent 46px,var(--bg) 46px)}
+  .rail span{border-radius:14px;margin-top:var(--pb)}
+  .rail .ico{width:24px;height:24px}
+  .step-pic{grid-column:2;margin-top:22px}
   .step .letter dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .step .letter dd{font-size:17px}
+  .letter .send{padding:12px 16px;font-size:15px;white-space:nowrap}
 }
 .step-pic{min-width:0}
 .shot{border-radius:clamp(12px,1.6vw,22px);padding:clamp(8px,1.2vw,16px);box-shadow:0 0 0 1px var(--line);overflow:hidden}

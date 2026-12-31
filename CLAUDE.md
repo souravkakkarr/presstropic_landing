@@ -97,6 +97,9 @@ site.css / site.js must bump its `?v=`.
    Contact, then the theme switch, Sign in and Request a demo (`/contact/#inquiry`). Sections of a page
    (FAQ, how it works) are linked from the footer, never from the header.
 
+15. **The line beside the home page's steps** is one line behind all five steps (`.steps::before`, filled part `.steps::after`), never one
+   piece per step, and it never moves with a step (only the text and the picture rise in). The filled part always ends at 60% of the
+   screen's height. On phones the pictures stay beside the line, never across it. Icon boxes use `--node`: bronze on light, gold on dark.
 13. **Design first, every time** (owner, 31 Dec 2026): a change to how a page looks, even a small one, is drawn in Claude Design first
    (canvas "Presstropic landing page redesign": desktop light and dark, and phone), then built.
 14. **The ERP page's module list** has one entry per module, with the module's own name and icon, never a single screen's name or icon.
