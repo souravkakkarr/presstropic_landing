@@ -181,7 +181,7 @@
   }
   if (menuBtn) {
     /* three lines that fold into a cross (site.css) */
-    menuBtn.innerHTML = '<svg class="bars" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>';
+    menuBtn.innerHTML = '<svg class="bars" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 12h16"/><path d="M4 12h16"/></svg>';
     menuBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       setSheet(!sheet.classList.contains('open'));
@@ -223,6 +223,25 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
+
+  /* ── The line beside the job's steps ───────────────────────────────────
+     Filled down to 60% of the screen's height. CSS does this by itself (site.css, .steps::after);
+     this is only for browsers without scroll timelines. */
+  (function () {
+    var box = document.querySelector('.steps');
+    if (!box || (window.CSS && CSS.supports('animation-timeline:view()')) ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var waiting = false;
+    function draw() {
+      waiting = false;
+      var r = box.getBoundingClientRect();
+      box.style.setProperty('--fill', Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height)).toFixed(4));
+    }
+    function ask() { if (!waiting) { waiting = true; requestAnimationFrame(draw); } }
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    draw();
+  })();
 
   /* ── FAQ accordion ─────────────────────────────────────────────────────
      Animates <details> open and close; only one answer is open at a time. */

@@ -97,6 +97,15 @@ site.css / site.js must bump its `?v=`.
    Contact, then the theme switch, Sign in and Request a demo (`/contact/#inquiry`). Sections of a page
    (FAQ, how it works) are linked from the footer, never from the header.
 
+15. **The line beside the home page's steps** is one line behind all five steps (`.steps::before`, filled part `.steps::after`), never one
+   piece per step, and it never moves with a step (only the text and the picture rise in). The filled part always ends at 60% of the
+   screen's height. On phones the pictures stay beside the line, never across it. The line is the accent colour. Icon boxes take the opposite
+   theme (owner, 31 Dec 2026): a black box with the dark theme's icon on light, a light box with the light theme's icon on dark (`--node`).
+13. **Design first, every time** (owner, 31 Dec 2026): a change to how a page looks, even a small one, is drawn in Claude Design first
+   (canvas "Presstropic landing page redesign": desktop light and dark, and phone), then built.
+14. **The ERP page's module list** has one entry per module, with the module's own name and icon, never a single screen's name or icon.
+   Each icon is two files, `assets/NAME_light.svg` (bronze, class `on-light`) and `assets/NAME.svg` (gold, class `on-dark`), copied from the
+   web ERP. GlobalData shows Audit Reports, AdminControls shows Roles & Permissions.
 10. **Icons** (owner, 29 Dec 2026: no section may be plain text on empty space): every section carries icons, and they are the
    ERP's own icons (the "Quarter" family), never a stock set. They sit in one file, `assets/icons/set.svg`, used as
    `<svg class="ico"><use href="/assets/icons/set.svg?v=N#name"/></svg>`. Two colours: the ink is `color`, the accent is `--ico2`
@@ -130,3 +139,4 @@ of each product page) opens a chat with 919990050561, the number that has WhatsA
 6. Five colour press on the home, ERP and ShopFloor pages, and lighter pictures: done (29 Dec 2026).
 7. New logo, two-colour icons and all pictures in the ERP's newest look: done (30 Dec 2026).
 8. Record the four ERP guides again in the ERP's new look: not started.
+9. Press Analytics on the ERP page (module tab, picture, FAQ, Android list) and in the app cards: done (31 Dec 2026). Its picture is `assets/erp/analytics_*`.

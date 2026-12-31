@@ -45,7 +45,7 @@
   "@type": "Organization",
   "name": "Presstropic Solutions"
  },
- "description": "Print-first ERP for paper, plates, job cards, store, production and dispatch."
+ "description": "Print-first ERP for paper, plates, job cards, store, production, dispatch and press analytics."
 }
 </script>
 <script type="application/ld+json">
@@ -99,6 +99,14 @@
   },
   {
    "@type": "Question",
+   "name": "Can I see how the press is doing without asking everyone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Press Analytics shows where jobs are waiting, how many hours each machine really ran, work that is finished but not billed, and customers who have gone quiet, for a day, a week, a month or the whole year. It works on the web and in the Android app, and amounts are shown only to people you allow."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Does it replace registers and spreadsheets?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -134,7 +142,7 @@
 </script>
 <link rel="preload" href="/assets/fonts/Inter-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/inter.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=21">
+<link rel="stylesheet" href="/assets/css/site.css?v=24">
 <script>
 /* before the first paint: the visitor's saved theme (light unless they chose dark) */
 (function(){
@@ -216,13 +224,14 @@
     <p class="sec-in reveal">Issue stock to a job, track its plates, run it on the floor, bill it and dispatch it. One thread of data.</p>
     <div class="mods">
       <div class="mod-tabs" role="tablist" aria-label="Modules">
-        <button type="button" role="tab" id="mt0" aria-controls="mp0"><img src="/assets/paperbuddy.svg?v=2" alt="" width="32" height="32">PaperBuddy</button>
-        <button type="button" role="tab" id="mt1" aria-controls="mp1"><img src="/assets/rackbuddy.svg?v=2" alt="" width="32" height="32">RackBuddy</button>
-        <button type="button" role="tab" id="mt2" aria-controls="mp2"><img src="/assets/jobbuddy.svg?v=2" alt="" width="32" height="32">JobBuddy</button>
-        <button type="button" role="tab" id="mt3" aria-controls="mp3"><img src="/assets/storebuddy.svg?v=2" alt="" width="32" height="32">StoreBuddy</button>
-        <button type="button" role="tab" id="mt4" aria-controls="mp4"><img src="/assets/dispatchbuddy.svg?v=2" alt="" width="32" height="32">DispatchBuddy</button>
-        <button type="button" role="tab" id="mt5" aria-controls="mp5"><i class="mi mi-report" aria-hidden="true"></i>Audit Reports</button>
-        <button type="button" role="tab" id="mt6" aria-controls="mp6"><i class="mi mi-database" aria-hidden="true"></i>Master Management</button>
+        <button type="button" role="tab" id="mt0" aria-controls="mp0"><img class="on-light" src="/assets/paperbuddy_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/paperbuddy.svg?v=3" alt="" width="32" height="32">PaperBuddy</button>
+        <button type="button" role="tab" id="mt1" aria-controls="mp1"><img class="on-light" src="/assets/rackbuddy_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/rackbuddy.svg?v=3" alt="" width="32" height="32">RackBuddy</button>
+        <button type="button" role="tab" id="mt2" aria-controls="mp2"><img class="on-light" src="/assets/jobbuddy_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/jobbuddy.svg?v=3" alt="" width="32" height="32">JobBuddy</button>
+        <button type="button" role="tab" id="mt3" aria-controls="mp3"><img class="on-light" src="/assets/storebuddy_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/storebuddy.svg?v=3" alt="" width="32" height="32">StoreBuddy</button>
+        <button type="button" role="tab" id="mt4" aria-controls="mp4"><img class="on-light" src="/assets/dispatchbuddy_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/dispatchbuddy.svg?v=3" alt="" width="32" height="32">DispatchBuddy</button>
+        <button type="button" role="tab" id="mt7" aria-controls="mp7"><img class="on-light" src="/assets/analytics_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/analytics.svg?v=3" alt="" width="32" height="32">Press Analytics</button>
+        <button type="button" role="tab" id="mt5" aria-controls="mp5"><img class="on-light" src="/assets/globaldata_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/globaldata.svg?v=3" alt="" width="32" height="32">GlobalData</button>
+        <button type="button" role="tab" id="mt6" aria-controls="mp6"><img class="on-light" src="/assets/admincontrols_light.svg?v=1" alt="" width="32" height="32"><img class="on-dark" src="/assets/admincontrols.svg?v=3" alt="" width="32" height="32">AdminControls</button>
       </div>
       <div>
         <div class="mod" role="tabpanel" id="mp0" aria-labelledby="mt0">
@@ -255,17 +264,23 @@
           <div class="shot"><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/home/dispatch_light-900.avif?v=3" width="1700" height="923"><source type="image/avif" srcset="/assets/home/dispatch_light-900.avif?v=3 900w, /assets/home/dispatch_light-1400.avif?v=3 1400w, /assets/home/dispatch_light-1700.avif?v=3 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-light" src="/assets/home/dispatch_light.webp?v=3" width="1700" height="923" alt="Dispatch Register: challans of one party, shipped and invoiced" loading="lazy" decoding="async"></picture><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/home/dispatch_dark-900.avif?v=3" width="1700" height="923"><source type="image/avif" srcset="/assets/home/dispatch_dark-900.avif?v=3 900w, /assets/home/dispatch_dark-1400.avif?v=3 1400w, /assets/home/dispatch_dark-1700.avif?v=3 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-dark" src="/assets/home/dispatch_dark.webp?v=3" width="1700" height="923" alt="Dispatch Register: challans of one party, shipped and invoiced" loading="lazy" decoding="async"></picture></div>
           <ul><li>One challan can bill several jobs of a party, grouped job by job</li><li>Charge a set of processes together at one rate, or bill on a minimum rate, minimum order quantity or minimum order value</li><li>Job status follows the work: complete, ready-to-ship, shipped, and invoiced</li><li>Un-invoiced Jobs screen shows work that has been dispatched but never billed</li><li>Party ledger: billed, dispatched, awaiting dispatch and unbilled, per customer</li><li>Pivot-style dispatch analysis — slice billed quantity and value by party, process or month</li></ul>
         </div>
+        <div class="mod" role="tabpanel" id="mp7" aria-labelledby="mt7">
+          <h3>Press Analytics</h3>
+          <p class="say">Where the work waits, and what the machines, money and customers are doing.</p>
+          <div class="shot"><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/analytics_light-900.avif?v=1" width="1700" height="1067"><source type="image/avif" srcset="/assets/erp/analytics_light-900.avif?v=1 900w, /assets/erp/analytics_light-1400.avif?v=1 1400w, /assets/erp/analytics_light-1700.avif?v=1 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-light" src="/assets/erp/analytics_light.webp?v=1" width="1700" height="1067" alt="Press Overview: where jobs are waiting now, four figures against last month, and a list of what needs you" loading="lazy" decoding="async"></picture><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/analytics_dark-900.avif?v=1" width="1700" height="1067"><source type="image/avif" srcset="/assets/erp/analytics_dark-900.avif?v=1 900w, /assets/erp/analytics_dark-1400.avif?v=1 1400w, /assets/erp/analytics_dark-1700.avif?v=1 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-dark" src="/assets/erp/analytics_dark.webp?v=1" width="1700" height="1067" alt="Press Overview: where jobs are waiting now, four figures against last month, and a list of what needs you" loading="lazy" decoding="async"></picture></div>
+          <ul><li>Press Overview: jobs waiting at every stage, and a list of what needs you today</li><li>Job Flow: the days an average job takes, and how many of them it only waits</li><li>Machines: hours run each day, real speed against the Machine Master, planned against real time</li><li>Money: work finished without a challan, shipped but not invoiced, or charged below your rates</li><li>Customers: who brings the work, and which regular customers have gone quiet</li><li>Any day, week, month or the whole year, on the web and in the Android app</li></ul>
+        </div>
         <div class="mod" role="tabpanel" id="mp5" aria-labelledby="mt5">
-          <h3>Audit Reports</h3>
-          <p class="say">The questions an auditor asks first, answered from the data you already have.</p>
+          <h3>GlobalData</h3>
+          <p class="say">Defined once, used everywhere, and ready for the auditor.</p>
           <div class="shot"><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/audit_light-900.avif?v=3" width="1700" height="1090"><source type="image/avif" srcset="/assets/erp/audit_light-900.avif?v=3 900w, /assets/erp/audit_light-1400.avif?v=3 1400w, /assets/erp/audit_light-1700.avif?v=3 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-light" src="/assets/erp/audit_light.webp?v=3" width="1700" height="1090" alt="Audit Reports: stock reconciled and every document number accounted for" loading="lazy" decoding="async"></picture><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/audit_dark-900.avif?v=3" width="1700" height="1090"><source type="image/avif" srcset="/assets/erp/audit_dark-900.avif?v=3 900w, /assets/erp/audit_dark-1400.avif?v=3 1400w, /assets/erp/audit_dark-1700.avif?v=3 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-dark" src="/assets/erp/audit_dark.webp?v=3" width="1700" height="1090" alt="Audit Reports: stock reconciled and every document number accounted for" loading="lazy" decoding="async"></picture></div>
-          <ul><li>Document numbering gaps found and cross-checked against the audit trail</li><li>Stock reconciliation: received less issued equals closing, on every line</li><li>Audit trail recording who changed what, with each field's old and new value</li><li>Financial year close that freezes a completed year against further edits</li><li>Every register searchable, sortable, filterable, printable and exportable</li></ul>
+          <ul><li>Parties, processes, machines, tools, operators and paper types in one place</li><li>Rate lists down to each process, subtype and finish, per party, with a default</li><li>Any master downloaded as a spreadsheet, edited and uploaded back</li><li>Document numbering gaps found and cross-checked against the audit trail</li><li>Stock reconciliation: received less issued equals closing, on every line</li><li>Financial year close that freezes a completed year against further edits</li></ul>
         </div>
         <div class="mod" role="tabpanel" id="mp6" aria-labelledby="mt6">
-          <h3>Master Management</h3>
-          <p class="say">Everything defined once, and changed in bulk when it needs to change.</p>
-          <div class="shot"><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/rates_light-900.avif?v=3" width="1700" height="1090"><source type="image/avif" srcset="/assets/erp/rates_light-900.avif?v=3 900w, /assets/erp/rates_light-1400.avif?v=3 1400w, /assets/erp/rates_light-1700.avif?v=3 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-light" src="/assets/erp/rates_light.webp?v=3" width="1700" height="1090" alt="Rate Master: a rate for each process and tool, with the minimums beside it" loading="lazy" decoding="async"></picture><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/rates_dark-900.avif?v=3" width="1700" height="1090"><source type="image/avif" srcset="/assets/erp/rates_dark-900.avif?v=3 900w, /assets/erp/rates_dark-1400.avif?v=3 1400w, /assets/erp/rates_dark-1700.avif?v=3 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-dark" src="/assets/erp/rates_dark.webp?v=3" width="1700" height="1090" alt="Rate Master: a rate for each process and tool, with the minimums beside it" loading="lazy" decoding="async"></picture></div>
-          <ul><li>Parties, processes, machines, tools, operators and paper types</li><li>Rate lists down to each process, subtype and finish — per party, with a default</li><li>Download a master as a spreadsheet, edit it, upload it back</li><li>Permissions per screen and per action — view, create, edit, delete, print, export</li><li>Every screen reachable from both the sidebar and its module home</li></ul>
+          <h3>AdminControls</h3>
+          <p class="say">You decide who sees what, and who may change it.</p>
+          <div class="shot"><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/roles_light-900.avif?v=1" width="1700" height="1090"><source type="image/avif" srcset="/assets/erp/roles_light-900.avif?v=1 900w, /assets/erp/roles_light-1400.avif?v=1 1400w, /assets/erp/roles_light-1700.avif?v=1 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-light" src="/assets/erp/roles_light.webp?v=1" width="1700" height="1090" alt="Roles and Permissions: each ready role with its level in every module" loading="lazy" decoding="async"></picture><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/erp/roles_dark-900.avif?v=1" width="1700" height="1090"><source type="image/avif" srcset="/assets/erp/roles_dark-900.avif?v=1 900w, /assets/erp/roles_dark-1400.avif?v=1 1400w, /assets/erp/roles_dark-1700.avif?v=1 1700w" sizes="(min-width:1400px) 1320px, 100vw"><img class="on-dark" src="/assets/erp/roles_dark.webp?v=1" width="1700" height="1090" alt="Roles and Permissions: each ready role with its level in every module" loading="lazy" decoding="async"></picture></div>
+          <ul><li>Ready roles from Admin to Viewer; copy one to make your own</li><li>Rights per screen and per action: view, create, edit, delete, print, export</li><li>One person can differ from the role on a single screen</li><li>Company sign-in with authenticator codes, and devices you can revoke</li><li>Activity logs: who created, changed or deleted what, and when</li><li>Database backup, for the owner only</li></ul>
         </div>
       </div>
     </div>
@@ -292,7 +307,7 @@
     <div class="reveal">
       <h2>The office, in your pocket.</h2>
       <p>The ERP's Android app uses the same sign-in, users and permissions as the web, so the owner and the staff see the same records wherever they are.</p>
-      <ul class="points"><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#register"/></svg>Registers, documents and forms you are allowed to open, on any Android phone</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#bell"/></svg>Push alerts for low stock and shop floor issues, with each module switched on or off</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#phone"/></svg>Photos from the phone's camera attached straight to a job</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#wifi_off"/></svg>Screens you opened stay readable when the signal drops</li></ul>
+      <ul class="points"><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#register"/></svg>Registers, documents and forms you are allowed to open, on any Android phone</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#analytics"/></svg>Press Analytics: waiting jobs, machines, money and customers at a glance</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#bell"/></svg>Push alerts for low stock and shop floor issues, with each module switched on or off</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#phone"/></svg>Photos from the phone's camera attached straight to a job</li><li><svg class="ico" aria-hidden="true"><use href="/assets/icons/set.svg?v=2#wifi_off"/></svg>Screens you opened stay readable when the signal drops</li></ul>
     </div>
     <div class="dev reveal"><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/home/phones_light-900.avif?v=3" width="1400" height="1162"><source type="image/avif" srcset="/assets/home/phones_light-900.avif?v=3 900w, /assets/home/phones_light-1400.avif?v=3 1400w" sizes="(min-width:1000px) 62vw, 100vw"><img class="on-light" src="/assets/home/phones_light.webp?v=3" width="1400" height="1162" alt="The ERP Android app on two phones: new alerts, and JOB-00731 in progress" loading="lazy" decoding="async"></picture><picture><source media="(max-width:640px)" type="image/avif" srcset="/assets/home/phones_dark-900.avif?v=3" width="1400" height="1162"><source type="image/avif" srcset="/assets/home/phones_dark-900.avif?v=3 900w, /assets/home/phones_dark-1400.avif?v=3 1400w" sizes="(min-width:1000px) 62vw, 100vw"><img class="on-dark" src="/assets/home/phones_dark.webp?v=3" width="1400" height="1162" alt="The ERP Android app on two phones: new alerts, and JOB-00731 in progress" loading="lazy" decoding="async"></picture></div>
   </div>
@@ -327,6 +342,8 @@
         <p>Yes. Every job gets a job card with its processes, sizes, quantities, machines and operators. You can track production and wastage per process, see live floor status, and know exactly where each job stands — from scheduling to finishing.</p></details>
       <details class="faq-item"><summary>Can it generate dispatch challans?</summary>
         <p>Yes. The ERP creates delivery challans with party, job and rate details, tracks ready-to-ship and dispatched status, and lets you revise rates on existing challans party-wise — for one challan or in bulk. Party-, process- and month-wise dispatch reports are built in.</p></details>
+      <details class="faq-item"><summary>Can I see how the press is doing without asking everyone?</summary>
+        <p>Yes. Press Analytics shows where jobs are waiting, how many hours each machine really ran, work that is finished but not billed, and customers who have gone quiet, for a day, a week, a month or the whole year. It works on the web and in the Android app, and amounts are shown only to people you allow.</p></details>
       <details class="faq-item"><summary>Does it replace registers and spreadsheets?</summary>
         <p>That is the point. Masters, paper stock, plates, jobs, production and dispatch live in one place with activity logs, role-based access and backups, so nothing is lost and everyone sees the same numbers.</p></details>
       <details class="faq-item"><summary>Can we adopt one module at a time?</summary>
@@ -501,6 +518,6 @@
   <span>Chat on WhatsApp</span>
 </a>
 </aside>
-<script src="/assets/js/site.js?v=12" defer></script>
+<script src="/assets/js/site.js?v=14" defer></script>
 </body>
 </html>
