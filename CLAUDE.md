@@ -104,7 +104,7 @@ site.css / site.js must bump its `?v=`.
 13. **Design first, every time** (owner, 31 Dec 2026): a change to how a page looks, even a small one, is drawn in Claude Design first
    (canvas "Presstropic landing page redesign": desktop light and dark, and phone), then built.
 14. **The ERP page's module list** has one entry per module, with the module's own name and icon, never a single screen's name or icon.
-   Each icon is two files, `assets/NAME_light.svg` (bronze, class `on-light`) and `assets/NAME.svg` (gold, class `on-dark`), copied from the
+   Each icon is two files, `assets/NAME_light.svg` (bronze `#997400`, one step lighter than the text accent `#8A6500`: owner, 1 Jan 2027; class `on-light`) and `assets/NAME.svg` (gold, class `on-dark`), copied from the
    web ERP. GlobalData shows Audit Reports, AdminControls shows Roles & Permissions.
 10. **Icons** (owner, 29 Dec 2026: no section may be plain text on empty space): every section carries icons, and they are the
    ERP's own icons (the "Quarter" family), never a stock set. They sit in one file, `assets/icons/set.svg`, used as
